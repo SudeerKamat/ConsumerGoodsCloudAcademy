@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1A56DB" />
+  <meta name="description" content="Assortment Planning in CG Cloud: master assortments, must-stock lists, distribution rules, void analysis." />
+  <title>Assortment Planning — CG Cloud Academy</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A56DB'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='38' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="appbar">
+    <button class="appbar__menu-btn" aria-label="Open navigation"><span class="material-symbols-outlined">menu</span></button>
+    <a href="index.html" class="appbar__brand" style="text-decoration:none;">
+      <span class="appbar__brand-mark">CG</span><span>CG Cloud Academy</span>
+    </a>
+    <div class="appbar__spacer"></div>
+    <label class="appbar__search">
+      <span class="material-symbols-outlined" style="font-size:20px; color:var(--md-on-surface-muted);">search</span>
+      <input type="text" placeholder="Search topics… (press Enter)" aria-label="Search" />
+    </label>
+    <div class="appbar__progress">
+      <span class="material-symbols-outlined" style="font-size:18px;">trending_up</span>
+      <span>0% complete</span>
+    </div>
+  </header>
+
+  <div class="drawer-scrim"></div>
+
+  <div class="layout">
+    <aside class="drawer">
+      <div class="drawer__group-title">Get started</div>
+      <a class="drawer__link" href="index.html"><span class="material-symbols-outlined">home</span>Home<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="introduction.html"><span class="material-symbols-outlined">menu_book</span>Introduction<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Core concepts</div>
+      <a class="drawer__link" href="data-model.html"><span class="material-symbols-outlined">schema</span>Data Model<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="retail-execution.html"><span class="material-symbols-outlined">storefront</span>Retail Execution<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="visit-management.html"><span class="material-symbols-outlined">event_available</span>Visit Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="order-management.html"><span class="material-symbols-outlined">shopping_cart</span>Order Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="assortment.html"><span class="material-symbols-outlined">inventory_2</span>Assortment<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="promotions.html"><span class="material-symbols-outlined">local_offer</span>Trade Promotions<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Advanced</div>
+      <a class="drawer__link" href="mobile-offline.html"><span class="material-symbols-outlined">smartphone</span>Mobile & Offline<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="einstein.html"><span class="material-symbols-outlined">auto_awesome</span>Einstein for CG<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Hands-on</div>
+      <a class="drawer__link" href="implementation.html"><span class="material-symbols-outlined">build</span>Implementation<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="architect-guide.html"><span class="material-symbols-outlined">architecture</span>Architect Guide<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Practice</div>
+      <a class="drawer__link" href="trailhead.html"><span class="material-symbols-outlined">hiking</span>Trailhead</a>
+      <a class="drawer__link" href="quiz.html"><span class="material-symbols-outlined">quiz</span>Quizzes</a>
+      <a class="drawer__link" href="glossary.html"><span class="material-symbols-outlined">menu_book</span>Glossary</a>
+    </aside>
+
+    <main class="main">
+
+      <nav class="crumbs"><a href="index.html">Home</a><span>›</span>Assortment Planning</nav>
+
+      <section class="page-hero">
+        <span class="page-hero__eyebrow">Chapter 6 · Intermediate</span>
+        <h1>Assortment Planning</h1>
+        <p>"Which products belong on which shelf, in which store, during which season?" That's the assortment question — and answering it well drives more revenue than any other CG Cloud feature.</p>
+      </section>
+
+      <h2 id="why">Why assortment is a hard problem</h2>
+      <p>A CG manufacturer might have 800 SKUs. A specific store has space for 80. Choosing <em>which 80</em> is the assortment decision, and it changes by:</p>
+      <ul>
+        <li><strong>Store format</strong> — a Costco vs a Bodega need different mixes</li>
+        <li><strong>Region</strong> — coffee in Seattle, sweet tea in Atlanta</li>
+        <li><strong>Season</strong> — pumpkin spice exists for 8 weeks</li>
+        <li><strong>Promotion windows</strong> — temporary additions for a campaign</li>
+        <li><strong>Customer agreements</strong> — "Walmart gets 2 exclusive SKUs"</li>
+      </ul>
+
+      <div class="callout callout--memory">
+        <span class="material-symbols-outlined callout__icon">psychology</span>
+        <div class="callout__body">
+          <strong>Memory hook — "Assortment is a contract"</strong>
+          <p>HQ + retailer agree: "These 80 SKUs go in this store between Mar 1 – Aug 31." That's the assortment. CG Cloud's job is to <em>store</em>, <em>distribute</em>, and <em>verify</em> that contract.</p>
+        </div>
+      </div>
+
+      <h2 id="model">The assortment data model</h2>
+      <p>Three objects — review them from the <a href="data-model.html#layer-5">Data Model chapter</a>:</p>
+
+      <div class="dm-diagram">
+        <div class="dm-object">
+          <div class="dm-object__title">Assortment</div>
+          <div class="dm-object__field">Name <span>"Summer 2026 Core"</span></div>
+          <div class="dm-object__field">EffectiveStartDate <span>Date</span></div>
+          <div class="dm-object__field">EffectiveEndDate <span>Date</span></div>
+          <div class="dm-object__field">AccountId <span>Lookup→Chain</span></div>
+          <div class="dm-object__field">Status <span>Draft/Active/Archived</span></div>
+        </div>
+        <div class="dm-object">
+          <div class="dm-object__title">AssortmentProduct</div>
+          <div class="dm-object__field">AssortmentId <span>Master-Detail</span></div>
+          <div class="dm-object__field">ProductId <span>Lookup</span></div>
+          <div class="dm-object__field">IsMandatory <span>Boolean</span></div>
+          <div class="dm-object__field">SuggestedFacings <span>Number</span></div>
+        </div>
+        <div class="dm-object">
+          <div class="dm-object__title">AccountProduct</div>
+          <div class="dm-object__field">AccountId <span>Master-Detail (Store)</span></div>
+          <div class="dm-object__field">ProductId <span>Lookup</span></div>
+          <div class="dm-object__field">IsCarried <span>Boolean</span></div>
+          <div class="dm-object__field">FirstStockedDate <span>Date</span></div>
+        </div>
+      </div>
+
+      <p><strong>The mental separation is critical:</strong></p>
+      <ul>
+        <li><code>Assortment</code> + <code>AssortmentProduct</code> = <em>the plan</em> at chain level</li>
+        <li><code>AccountProduct</code> = <em>the reality</em> at store level</li>
+      </ul>
+
+      <h2 id="distribution">Two-tier distribution</h2>
+      <p>You don't manually create <code>AccountProduct</code> for 200,000 stores. You distribute the assortment.</p>
+
+      <pre><code>HQ-LEVEL                                  STORE-LEVEL
+Assortment "Summer Core"                  AccountProduct rows
+  ├─ Coke 12oz   (mandatory)              Walmart #1234 → Coke 12oz, Coke 16oz
+  ├─ Coke 16oz   (mandatory)              Walmart #5678 → Coke 12oz, Sprite 12oz
+  └─ Sprite 12oz (optional)                  …
+                                          Tesco #999  → Coke 12oz, Coke 16oz, Sprite 12oz</code></pre>
+
+      <p>Distribution is a one-way generator: change the assortment → re-run distribution → <code>AccountProduct</code> rows are upserted for every store covered.</p>
+
+      <h3>How distribution actually runs</h3>
+      <ol class="stepper">
+        <li><h4>Identify target stores</h4><p>Stores under the chain Account where the Assortment lives, optionally filtered by store format / region.</p></li>
+        <li><h4>For each target store</h4><p>Loop the AssortmentProducts.</p></li>
+        <li><h4>Upsert AccountProduct rows</h4><p>If row exists → update <code>IsCarried = true</code>, refresh dates. If not → insert.</p></li>
+        <li><h4>Mark exits</h4><p>Products that <em>used to be</em> in this assortment but no longer are → set <code>IsCarried = false</code> (don't delete; you'll need history).</p></li>
+      </ol>
+
+      <h2 id="voids">Voids — the rep's gold mine</h2>
+      <p>A <strong>void</strong> is a mandatory product that should be in the store but isn't being carried, or is out of stock. Voids are the single highest-value insight CG Cloud generates.</p>
+
+      <div class="callout callout--pro">
+        <span class="material-symbols-outlined callout__icon">workspace_premium</span>
+        <div class="callout__body">
+          <strong>Architect insight — surface voids on the visit</strong>
+          <p>Don't bury void analysis in a dashboard. Put it on the <em>Visit page itself</em>, ideally on the mobile app, as a "Today's Opportunities" panel. The rep sees: <em>"This store is missing Coke 16oz — pitch it."</em> Visit-time visibility = same-day order. Email-the-manager visibility = forgotten.</p>
+        </div>
+      </div>
+
+      <h3>SOQL for the void list at a store</h3>
+<pre><code>SELECT Product.Name, Product.ProductCode, AssortmentProduct.SuggestedFacings
+FROM AssortmentProduct
+WHERE Assortment.AccountId = :chainId
+  AND Assortment.Status = 'Active'
+  AND IsMandatory = TRUE
+  AND ProductId NOT IN (
+    SELECT ProductId
+    FROM AccountProduct
+    WHERE AccountId = :storeId AND IsCarried = TRUE
+  )</code></pre>
+
+      <h2 id="lifecycle">Assortment lifecycle</h2>
+      <p>Treat assortments like contracts — versioned, dated, auditable.</p>
+
+      <pre><code>Draft  ──►  Approved  ──►  Active  ──►  Archived
+                              │
+                              └─ overlaps in time with the next Active version
+                                 (overlap is when reps see "transition" notes)</code></pre>
+
+      <h3>Effective dating done right</h3>
+      <p>Two assortments can be Active at the same time if they overlap in dates — that's how you transition. The <em>active assortment for a store on a given date</em> is found by:</p>
+
+      <pre><code>SELECT Id FROM Assortment
+WHERE AccountId = :chainId
+  AND Status = 'Active'
+  AND EffectiveStartDate &lt;= :asOfDate
+  AND EffectiveEndDate   &gt;= :asOfDate
+ORDER BY EffectiveStartDate DESC
+LIMIT 1</code></pre>
+
+      <h2 id="practice">Practice example: build a void-detection report</h2>
+      <div class="card card--accent">
+        <p><strong>Scenario.</strong> Sales Director wants a report: "By store, which mandatory products are not carried?"</p>
+
+        <p><strong>Salesforce build:</strong></p>
+        <ol>
+          <li>Create a custom report type: primary = <code>AssortmentProduct</code>, related = <code>Assortment</code>, related = <code>Product2</code>.</li>
+          <li>Filter: <code>IsMandatory = TRUE AND Assortment.Status = 'Active'</code>.</li>
+          <li>For each row, add a formula field <code>Is_Void__c</code> (built on AssortmentProduct):
+            <pre><code>NOT(IF(
+  // there exists an AccountProduct for THIS product+store with IsCarried = true
+  ...,
+  TRUE,
+  FALSE
+))</code></pre>
+            <strong>Catch:</strong> SOQL formula fields can't traverse "is there an N-M relationship match". You'll need a <em>scheduled flow</em> to write a <code>Is_Void__c</code> Boolean directly on <code>AccountProduct</code>.
+          </li>
+          <li>Easier path: build a custom "Voids" object (or reuse <code>AccountProduct</code> with <code>Is_Void__c</code>) and refresh it nightly via Apex batch.</li>
+        </ol>
+
+<pre><code>// Apex batch sketch
+public class CG_VoidScanner implements Database.Batchable&lt;sObject&gt; {
+  public Database.QueryLocator start(Database.BatchableContext ctx){
+    return Database.getQueryLocator(
+      'SELECT Id, ParentId FROM Account WHERE RecordType.Name = \'Retail Store\''
+    );
+  }
+  public void execute(Database.BatchableContext ctx, List&lt;Account&gt; stores){
+    Set&lt;Id&gt; chainIds = new Set&lt;Id&gt;();
+    for (Account s : stores) chainIds.add(s.ParentId);
+
+    Map&lt;Id, List&lt;AssortmentProduct&gt;&gt; chainAssort = mapMandatoryByChain(chainIds);
+
+    List&lt;AccountProduct&gt; toUpsert = new List&lt;AccountProduct&gt;();
+    for (Account s : stores){
+      for (AssortmentProduct ap : chainAssort.get(s.ParentId)){
+        toUpsert.add(new AccountProduct(
+          AccountId = s.Id,
+          ProductId = ap.ProductId,
+          Is_Void__c = !isCarried(s.Id, ap.ProductId)
+        ));
+      }
+    }
+    upsert toUpsert AccountId_ProductId__c;  // external id of the composite key
+  }
+  public void finish(Database.BatchableContext ctx){}
+}</code></pre>
+      </div>
+
+      <h2 id="advanced">Advanced patterns</h2>
+
+      <h3>Tiered assortments</h3>
+      <p>"Core" (must-stock everywhere), "Plus" (bigger stores only), "Premium" (top 100 stores). Model as separate Assortments with different store filters in distribution.</p>
+
+      <h3>Seasonal swap</h3>
+      <p>Two assortments: "Winter Core" (Sep – Mar) and "Summer Core" (Mar – Sep). Each Mar 1, distribution job runs and adds new SKUs / removes old ones. Reps see the transition list at their next visit.</p>
+
+      <h3>Customer-specific exclusives</h3>
+      <p>One SKU is exclusive to one retailer. Add an Account filter on the Assortment, or move that SKU to a separate "Walmart Exclusive" assortment.</p>
+
+      <h3>Listing fees & deletion windows</h3>
+      <p>Some retailers charge to list a new SKU and require notice to delist. Add custom fields <code>ListingFee</code>, <code>DelistingNoticeWeeks</code> on AssortmentProduct. Create approval flows when these change.</p>
+
+      <h2 id="kpis">Assortment KPIs</h2>
+      <table>
+        <thead><tr><th>Metric</th><th>How to compute</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Distribution %</strong></td><td>(Stores carrying SKU / Total target stores) × 100</td></tr>
+          <tr><td><strong>Void rate</strong></td><td>(Mandatory SKUs not carried / Total mandatory SKUs) per store</td></tr>
+          <tr><td><strong>Time-to-list</strong></td><td>Avg days between AssortmentProduct created and AccountProduct.IsCarried becoming true</td></tr>
+          <tr><td><strong>Transition compliance</strong></td><td>% of stores fully transitioned 30 days after a new assortment goes live</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="try">🛠️ Try in Salesforce</h2>
+      <ol class="stepper">
+        <li><h4>Create a chain Account</h4><p>"Acme Markets HQ" — Parent for store records.</p></li>
+        <li><h4>Create 3 store Accounts under it</h4><p>"Acme #1", "Acme #2", "Acme #3", with ParentId = chain HQ.</p></li>
+        <li><h4>Create 5 Products + a standard Pricebook</h4></li>
+        <li><h4>Create an Assortment for the chain</h4><p>"Q1 Core 2026", Active, dates this quarter, AccountId = HQ.</p></li>
+        <li><h4>Add 4 AssortmentProducts</h4><p>Mark 3 as mandatory.</p></li>
+        <li><h4>Create AccountProducts manually for 2 stores</h4><p>Skip a mandatory SKU on purpose.</p></li>
+        <li><h4>Run the void query</h4><p>Developer Console → query the gap. The skipped SKU appears.</p></li>
+      </ol>
+
+      <h2>Chapter recap</h2>
+      <div class="card card--accent">
+        <ul>
+          <li>Assortment = chain-level plan. AccountProduct = store-level reality.</li>
+          <li>Distribution is a one-way generator: assortment → store rows.</li>
+          <li>Voids = mandatory SKUs missing in a store. Surface them on the Visit page.</li>
+          <li>Use effective dating for seamless transitions.</li>
+          <li>Cancel, don't delete, AccountProducts — keep history.</li>
+        </ul>
+      </div>
+
+      <div class="u-flex u-gap-2 u-mt-6" style="flex-wrap:wrap;">
+        <button class="btn btn--primary" data-mark-complete>Mark as complete</button>
+        <a class="btn btn--outline" href="promotions.html">Next: Trade Promotions
+          <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+        </a>
+        <a class="btn btn--text" href="quiz.html#assortment">Take the chapter quiz</a>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div>Built as a learning project · Material Design 3 · Works offline (PWA)</div>
+    <div class="footer__nav">
+      <a href="index.html">Home</a>
+      <a href="data-model.html">Data Model</a>
+      <a href="architect-guide.html">Architect Guide</a>
+      <a href="quiz.html">Quizzes</a>
+      <a href="glossary.html">Glossary</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

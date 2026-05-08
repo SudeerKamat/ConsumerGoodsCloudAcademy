@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1A56DB" />
+  <meta name="description" content="Curated Salesforce Trailhead resources for Consumer Goods Cloud — modules, projects, superbadges, and trailmixes." />
+  <title>Trailhead — CG Cloud Academy</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A56DB'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='38' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="appbar">
+    <button class="appbar__menu-btn" aria-label="Open navigation"><span class="material-symbols-outlined">menu</span></button>
+    <a href="index.html" class="appbar__brand" style="text-decoration:none;">
+      <span class="appbar__brand-mark">CG</span><span>CG Cloud Academy</span>
+    </a>
+    <div class="appbar__spacer"></div>
+    <label class="appbar__search">
+      <span class="material-symbols-outlined" style="font-size:20px; color:var(--md-on-surface-muted);">search</span>
+      <input type="text" placeholder="Search topics… (press Enter)" aria-label="Search" />
+    </label>
+    <div class="appbar__progress">
+      <span class="material-symbols-outlined" style="font-size:18px;">trending_up</span>
+      <span>0% complete</span>
+    </div>
+  </header>
+
+  <div class="drawer-scrim"></div>
+
+  <div class="layout">
+    <aside class="drawer">
+      <div class="drawer__group-title">Get started</div>
+      <a class="drawer__link" href="index.html"><span class="material-symbols-outlined">home</span>Home<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="introduction.html"><span class="material-symbols-outlined">menu_book</span>Introduction<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Core concepts</div>
+      <a class="drawer__link" href="data-model.html"><span class="material-symbols-outlined">schema</span>Data Model<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="retail-execution.html"><span class="material-symbols-outlined">storefront</span>Retail Execution<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="visit-management.html"><span class="material-symbols-outlined">event_available</span>Visit Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="order-management.html"><span class="material-symbols-outlined">shopping_cart</span>Order Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="assortment.html"><span class="material-symbols-outlined">inventory_2</span>Assortment<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="promotions.html"><span class="material-symbols-outlined">local_offer</span>Trade Promotions<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Advanced</div>
+      <a class="drawer__link" href="mobile-offline.html"><span class="material-symbols-outlined">smartphone</span>Mobile & Offline<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="einstein.html"><span class="material-symbols-outlined">auto_awesome</span>Einstein for CG<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Hands-on</div>
+      <a class="drawer__link" href="implementation.html"><span class="material-symbols-outlined">build</span>Implementation<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="architect-guide.html"><span class="material-symbols-outlined">architecture</span>Architect Guide<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Practice</div>
+      <a class="drawer__link" href="trailhead.html"><span class="material-symbols-outlined">hiking</span>Trailhead</a>
+      <a class="drawer__link" href="quiz.html"><span class="material-symbols-outlined">quiz</span>Quizzes</a>
+      <a class="drawer__link" href="glossary.html"><span class="material-symbols-outlined">menu_book</span>Glossary</a>
+    </aside>
+
+    <main class="main">
+
+      <nav class="crumbs"><a href="index.html">Home</a><span>›</span>Trailhead</nav>
+
+      <section class="page-hero">
+        <span class="page-hero__eyebrow">Practice</span>
+        <h1>Salesforce Trailhead — Consumer Goods Cloud</h1>
+        <p>Curated learning paths from Salesforce's official Trailhead platform. Pair these with the chapters of this site for hands-on certification-grade practice.</p>
+      </section>
+
+      <div class="callout callout--note">
+        <span class="material-symbols-outlined callout__icon">info</span>
+        <div class="callout__body">
+          <strong>About these links</strong>
+          <p>Each link below opens Trailhead's search for that topic on <a href="https://trailhead.salesforce.com" target="_blank" rel="noopener">trailhead.salesforce.com</a>. Salesforce occasionally renames or replaces modules — the search approach lets you always find the latest version. Bookmark Trailhead modules you start; you can resume them later from your profile.</p>
+        </div>
+      </div>
+
+      <h2 id="getting-started">Getting started — your first hour</h2>
+      <p>If you've never touched Trailhead, do these in order:</p>
+
+      <ol class="stepper">
+        <li>
+          <h4>Create a Trailhead account</h4>
+          <p>Sign up free at <a href="https://trailhead.salesforce.com" target="_blank" rel="noopener">trailhead.salesforce.com</a>. Use a personal email so the profile stays with you across employers.</p>
+        </li>
+        <li>
+          <h4>Launch a Trailhead Playground</h4>
+          <p>From any module, click "Launch". Trailhead provisions a free Salesforce org with the relevant features pre-enabled. CG Cloud modules launch CG-enabled orgs.</p>
+        </li>
+        <li>
+          <h4>Start with "Consumer Goods Cloud Basics"</h4>
+          <p>The official starting point. Search and you'll find it. Plan ~1 hour. Pair it with our <a href="introduction.html">Introduction chapter</a>.</p>
+        </li>
+        <li>
+          <h4>Earn your first badge</h4>
+          <p>Each module ends with a hands-on challenge graded by Trailhead. Pass to earn a badge — visible on your public Trailhead profile.</p>
+        </li>
+      </ol>
+
+      <h2 id="learning-path">The recommended learning path</h2>
+      <p>Follow this order. Each stage maps to chapters in this academy.</p>
+
+      <div class="card-grid">
+        <div class="feature-card" style="cursor:default;">
+          <div class="feature-card__icon"><span class="material-symbols-outlined">looks_one</span></div>
+          <h3>Stage 1: Foundations</h3>
+          <p><strong>Search Trailhead for:</strong></p>
+          <ul style="font-size:.9rem; padding-left:1.25rem;">
+            <li>"Consumer Goods Cloud Basics"</li>
+            <li>"Sales Cloud Basics"</li>
+            <li>"Salesforce Platform Basics"</li>
+          </ul>
+          <p style="font-size:.85rem;"><em>Maps to: <a href="introduction.html">Introduction</a> + <a href="data-model.html">Data Model</a></em></p>
+          <div class="feature-card__meta">
+            <a class="btn btn--text" href="https://trailhead.salesforce.com/search?keywords=consumer+goods+cloud+basics" target="_blank" rel="noopener">Open Trailhead search →</a>
+          </div>
+        </div>
+
+        <div class="feature-card" style="cursor:default;">
+          <div class="feature-card__icon"><span class="material-symbols-outlined">looks_two</span></div>
+          <h3>Stage 2: Retail Execution</h3>
+          <p><strong>Search Trailhead for:</strong></p>
+          <ul style="font-size:.9rem; padding-left:1.25rem;">
+            <li>"Retail Execution"</li>
+            <li>"Action Plans"</li>
+            <li>"Field Sales Mobile"</li>
+          </ul>
+          <p style="font-size:.85rem;"><em>Maps to: <a href="retail-execution.html">Retail Execution</a> + <a href="visit-management.html">Visit Management</a></em></p>
+          <div class="feature-card__meta">
+            <a class="btn btn--text" href="https://trailhead.salesforce.com/search?keywords=retail+execution" target="_blank" rel="noopener">Open Trailhead search →</a>
+          </div>
+        </div>
+
+        <div class="feature-card" style="cursor:default;">
+          <div class="feature-card__icon"><span class="material-symbols-outlined">looks_3</span></div>
+          <h3>Stage 3: Order Mgmt &amp; Pricing</h3>
+          <p><strong>Search Trailhead for:</strong></p>
+          <ul style="font-size:.9rem; padding-left:1.25rem;">
+            <li>"Penny Perfect Pricing"</li>
+            <li>"Order Management Salesforce"</li>
+            <li>"Direct Store Delivery"</li>
+          </ul>
+          <p style="font-size:.85rem;"><em>Maps to: <a href="order-management.html">Order Management</a></em></p>
+          <div class="feature-card__meta">
+            <a class="btn btn--text" href="https://trailhead.salesforce.com/search?keywords=penny+perfect+pricing" target="_blank" rel="noopener">Open Trailhead search →</a>
+          </div>
+        </div>
+
+        <div class="feature-card" style="cursor:default;">
+          <div class="feature-card__icon"><span class="material-symbols-outlined">looks_4</span></div>
+          <h3>Stage 4: Assortment &amp; Promotions</h3>
+          <p><strong>Search Trailhead for:</strong></p>
+          <ul style="font-size:.9rem; padding-left:1.25rem;">
+            <li>"Trade Promotion Management"</li>
+            <li>"Assortment Planning"</li>
+            <li>"Consumer Goods TPM"</li>
+          </ul>
+          <p style="font-size:.85rem;"><em>Maps to: <a href="assortment.html">Assortment</a> + <a href="promotions.html">Promotions</a></em></p>
+          <div class="feature-card__meta">
+            <a class="btn btn--text" href="https://trailhead.salesforce.com/search?keywords=trade+promotion+management" target="_blank" rel="noopener">Open Trailhead search →</a>
+          </div>
+        </div>
+
+        <div class="feature-card" style="cursor:default;">
+          <div class="feature-card__icon"><span class="material-symbols-outlined">looks_5</span></div>
+          <h3>Stage 5: Mobile &amp; Einstein</h3>
+          <p><strong>Search Trailhead for:</strong></p>
+          <ul style="font-size:.9rem; padding-left:1.25rem;">
+            <li>"Briefcase Builder"</li>
+            <li>"Salesforce Mobile App"</li>
+            <li>"Einstein for Consumer Goods"</li>
+            <li>"Image Recognition"</li>
+          </ul>
+          <p style="font-size:.85rem;"><em>Maps to: <a href="mobile-offline.html">Mobile</a> + <a href="einstein.html">Einstein</a></em></p>
+          <div class="feature-card__meta">
+            <a class="btn btn--text" href="https://trailhead.salesforce.com/search?keywords=briefcase+builder" target="_blank" rel="noopener">Open Trailhead search →</a>
+          </div>
+        </div>
+
+        <div class="feature-card" style="cursor:default;">
+          <div class="feature-card__icon"><span class="material-symbols-outlined">looks_6</span></div>
+          <h3>Stage 6: Architect track</h3>
+          <p><strong>Search Trailhead for:</strong></p>
+          <ul style="font-size:.9rem; padding-left:1.25rem;">
+            <li>"Application Architect"</li>
+            <li>"Integration Architect"</li>
+            <li>"Industries CPQ" (overlap)</li>
+            <li>"Apex / Flow Best Practices"</li>
+          </ul>
+          <p style="font-size:.85rem;"><em>Maps to: <a href="architect-guide.html">Architect Guide</a></em></p>
+          <div class="feature-card__meta">
+            <a class="btn btn--text" href="https://trailhead.salesforce.com/search?keywords=application+architect" target="_blank" rel="noopener">Open Trailhead search →</a>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="content-types">Trailhead content types — what to expect</h2>
+      <table>
+        <thead><tr><th>Type</th><th>What it is</th><th>Time</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Module</strong></td><td>3–5 short units with concept + hands-on challenge → earn a badge</td><td>~1 hour each</td></tr>
+          <tr><td><strong>Project</strong></td><td>Build something end-to-end with step-by-step guidance</td><td>1–3 hours</td></tr>
+          <tr><td><strong>Superbadge</strong></td><td>Capstone scenario — minimal hand-holding, you must figure it out</td><td>4–10 hours</td></tr>
+          <tr><td><strong>Trailmix</strong></td><td>A curated playlist of modules + projects on a theme</td><td>10–40 hours</td></tr>
+          <tr><td><strong>Trail</strong></td><td>An official Salesforce-curated learning path</td><td>Varies, often 5–20 hours</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="certifications">Salesforce certifications relevant to CG Cloud</h2>
+      <p>There isn't (yet) a CG-Cloud-specific certification, but these are highly relevant:</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3 style="margin-top:0;">📜 Salesforce Administrator</h3>
+          <p>The foundation. Profiles, sharing, automation, declarative tools. You need this regardless of cloud.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">📜 Platform App Builder</h3>
+          <p>Custom objects, formulas, validation rules, Lightning App Builder. Critical for CG Cloud config work.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">📜 Sales Cloud Consultant</h3>
+          <p>Since CG Cloud sits on Sales Cloud, this is the most directly relevant consultant cert.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">📜 Platform Developer I &amp; II</h3>
+          <p>For Apex, LWC, and the bits where Flow can't reach.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">📜 Application Architect</h3>
+          <p>The cumulative cert covering App Builder + Sharing + Data + Designer. The architect's track.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">📜 Integration Architect</h3>
+          <p>Critical because CG Cloud always integrates to ERP, EDI, image-recognition services.</p>
+        </div>
+      </div>
+
+      <div class="callout callout--warning">
+        <span class="material-symbols-outlined callout__icon">warning</span>
+        <div class="callout__body">
+          <strong>Always verify on the Salesforce site</strong>
+          <p>Salesforce updates certifications, exam guides, and pricing regularly. Confirm the current exam name, fee, and prerequisite list at <a href="https://trailhead.salesforce.com/credentials" target="_blank" rel="noopener">trailhead.salesforce.com/credentials</a> before scheduling.</p>
+        </div>
+      </div>
+
+      <h2 id="hands-on-projects">Hands-on projects to build yourself</h2>
+      <p>Beyond official Trailhead, build these for your portfolio:</p>
+
+      <ol>
+        <li><strong>The "FAPP-VAOI" demo org.</strong> Set up Foundation → Assortment → Promotions → Plans → Visits → Assessments → Orders → Inventory in a single playground. Walk a hiring manager through it.</li>
+        <li><strong>A KPI rollup.</strong> Implement the cooler-facings example from the <a href="retail-execution.html">Retail Execution chapter</a> end-to-end with Flow.</li>
+        <li><strong>A void-detection batch job.</strong> The Apex sketch from the <a href="assortment.html">Assortment chapter</a>, fully working.</li>
+        <li><strong>A promotion engine.</strong> The simplified Penny-Perfect from the <a href="promotions.html">Promotions chapter</a>.</li>
+        <li><strong>A mobile briefcase pilot.</strong> Configure briefcase scope, test on a real device offline, document conflict policy.</li>
+      </ol>
+
+      <h2>Chapter recap</h2>
+      <div class="card card--accent">
+        <ul>
+          <li>Start with "Consumer Goods Cloud Basics" — pair it with our Introduction chapter.</li>
+          <li>Six learning stages map to the chapters of this academy.</li>
+          <li>Trailhead content types: Module, Project, Superbadge, Trailmix, Trail.</li>
+          <li>No CG-specific cert exists yet; Sales Cloud Consultant + App Builder + Integration Architect cover the ground.</li>
+          <li>Build portfolio projects in your playground — they outweigh theoretical knowledge in interviews.</li>
+        </ul>
+      </div>
+
+      <div class="u-flex u-gap-2 u-mt-6" style="flex-wrap:wrap;">
+        <a class="btn btn--primary" href="https://trailhead.salesforce.com" target="_blank" rel="noopener">
+          Open Trailhead
+          <span class="material-symbols-outlined" style="font-size:18px;">open_in_new</span>
+        </a>
+        <a class="btn btn--outline" href="quiz.html">Take a quiz</a>
+        <a class="btn btn--text" href="glossary.html">Browse the glossary</a>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div>Built as a learning project · Material Design 3 · Works offline (PWA)</div>
+    <div class="footer__nav">
+      <a href="index.html">Home</a>
+      <a href="data-model.html">Data Model</a>
+      <a href="architect-guide.html">Architect Guide</a>
+      <a href="quiz.html">Quizzes</a>
+      <a href="glossary.html">Glossary</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1A56DB" />
+  <meta name="description" content="Retail Execution in Salesforce CG Cloud: Perfect Store, KPI definitions, scoring, compliance audits, and coaching." />
+  <title>Retail Execution — CG Cloud Academy</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A56DB'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='38' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="appbar">
+    <button class="appbar__menu-btn" aria-label="Open navigation"><span class="material-symbols-outlined">menu</span></button>
+    <a href="index.html" class="appbar__brand" style="text-decoration:none;">
+      <span class="appbar__brand-mark">CG</span><span>CG Cloud Academy</span>
+    </a>
+    <div class="appbar__spacer"></div>
+    <label class="appbar__search">
+      <span class="material-symbols-outlined" style="font-size:20px; color:var(--md-on-surface-muted);">search</span>
+      <input type="text" placeholder="Search topics… (press Enter)" aria-label="Search" />
+    </label>
+    <div class="appbar__progress">
+      <span class="material-symbols-outlined" style="font-size:18px;">trending_up</span>
+      <span>0% complete</span>
+    </div>
+  </header>
+
+  <div class="drawer-scrim"></div>
+
+  <div class="layout">
+    <aside class="drawer">
+      <div class="drawer__group-title">Get started</div>
+      <a class="drawer__link" href="index.html"><span class="material-symbols-outlined">home</span>Home<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="introduction.html"><span class="material-symbols-outlined">menu_book</span>Introduction<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Core concepts</div>
+      <a class="drawer__link" href="data-model.html"><span class="material-symbols-outlined">schema</span>Data Model<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="retail-execution.html"><span class="material-symbols-outlined">storefront</span>Retail Execution<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="visit-management.html"><span class="material-symbols-outlined">event_available</span>Visit Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="order-management.html"><span class="material-symbols-outlined">shopping_cart</span>Order Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="assortment.html"><span class="material-symbols-outlined">inventory_2</span>Assortment<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="promotions.html"><span class="material-symbols-outlined">local_offer</span>Trade Promotions<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Advanced</div>
+      <a class="drawer__link" href="mobile-offline.html"><span class="material-symbols-outlined">smartphone</span>Mobile & Offline<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="einstein.html"><span class="material-symbols-outlined">auto_awesome</span>Einstein for CG<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Hands-on</div>
+      <a class="drawer__link" href="implementation.html"><span class="material-symbols-outlined">build</span>Implementation<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="architect-guide.html"><span class="material-symbols-outlined">architecture</span>Architect Guide<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Practice</div>
+      <a class="drawer__link" href="trailhead.html"><span class="material-symbols-outlined">hiking</span>Trailhead</a>
+      <a class="drawer__link" href="quiz.html"><span class="material-symbols-outlined">quiz</span>Quizzes</a>
+      <a class="drawer__link" href="glossary.html"><span class="material-symbols-outlined">menu_book</span>Glossary</a>
+    </aside>
+
+    <main class="main">
+
+      <nav class="crumbs"><a href="index.html">Home</a><span>›</span>Retail Execution</nav>
+
+      <section class="page-hero">
+        <span class="page-hero__eyebrow">Chapter 3 · Intermediate</span>
+        <h1>Retail Execution & "Perfect Store"</h1>
+        <p>Retail Execution is the <em>scoring system</em> for a store visit. It turns "Was the shelf stocked correctly?" from a gut feel into a measurable, comparable, coachable number.</p>
+      </section>
+
+      <h2 id="what-is">What is Retail Execution?</h2>
+      <p>Imagine you make Coca-Cola. You sell to 200,000 stores. You want to know: <em>"Is my product in the cooler? Is the price tag correct? Is the endcap built? Are competitors taking my space?"</em> You can't fly out and check yourself. So you send field reps — and you need a way to grade what they find.</p>
+      <p>Retail Execution is the framework. It defines:</p>
+      <ul>
+        <li><strong>What to measure</strong> at each store (KPIs).</li>
+        <li><strong>How to measure it</strong> (surveys, photos, counts).</li>
+        <li><strong>The threshold for "good"</strong> (target value vs actual).</li>
+        <li><strong>How to roll up</strong> dozens of measurements into a single 0–100 score.</li>
+      </ul>
+
+      <div class="callout callout--memory">
+        <span class="material-symbols-outlined callout__icon">psychology</span>
+        <div class="callout__body">
+          <strong>Memory hook — "Perfect Store = report card"</strong>
+          <p>Each KPI is a subject (Maths, English…). Each store gets a grade. Stores trending below 80% get coaching. Reps with consistently low stores get retraining. Same logic.</p>
+        </div>
+      </div>
+
+      <h2 id="five-ps">The "Five Ps" of Perfect Store</h2>
+      <p>Most CG companies measure execution along five universal dimensions. Memorise these — they show up in every implementation.</p>
+
+      <table>
+        <thead><tr><th>Dimension</th><th>What it measures</th><th>Sample KPI</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Presence</strong></td><td>Are the right products there?</td><td>"% of must-stock SKUs available"</td></tr>
+          <tr><td><strong>Position</strong></td><td>Where are they on the shelf?</td><td>"Eye-level facings vs target"</td></tr>
+          <tr><td><strong>Price</strong></td><td>Correct price tag, no overcharging?</td><td>"% of SKUs with correct price strip"</td></tr>
+          <tr><td><strong>Promotion</strong></td><td>Are running promotions visible?</td><td>"Endcap built (Y/N)"</td></tr>
+          <tr><td><strong>Pack/Stock</strong></td><td>Sufficient quantity, no out-of-stock?</td><td>"Days of stock on shelf"</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="kpi-anatomy">Anatomy of a KPI in CG Cloud</h2>
+      <p>A KPI is not just a single field. It's a small system of objects working together.</p>
+
+      <div class="dm-diagram">
+        <div class="dm-object">
+          <div class="dm-object__title">RetailVisitKpiDefinition</div>
+          <div class="dm-object__field">Name <span>"Coke Cooler Facings"</span></div>
+          <div class="dm-object__field">TargetValue <span>8</span></div>
+          <div class="dm-object__field">Weight <span>15 (out of 100)</span></div>
+          <div class="dm-object__field">Formula <span>How to compute</span></div>
+        </div>
+        <div class="dm-object">
+          <div class="dm-object__title">AssessmentIndDefinition</div>
+          <div class="dm-object__field">Question <span>"Count Coke facings"</span></div>
+          <div class="dm-object__field">DataType <span>Integer</span></div>
+        </div>
+        <div class="dm-object">
+          <div class="dm-object__title">AssessmentInd (filled)</div>
+          <div class="dm-object__field">Value <span>6</span></div>
+          <div class="dm-object__field">VisitId <span>Lookup</span></div>
+        </div>
+        <div class="dm-object">
+          <div class="dm-object__title">RetailVisitKpi (computed)</div>
+          <div class="dm-object__field">VisitId <span>Lookup</span></div>
+          <div class="dm-object__field">ActualValue <span>6</span></div>
+          <div class="dm-object__field">TargetValue <span>8</span></div>
+          <div class="dm-object__field">ScorePct <span>75%</span></div>
+        </div>
+      </div>
+
+      <p><strong>How they connect:</strong></p>
+      <ol>
+        <li>The admin defines a <code>RetailVisitKpiDefinition</code> (template) — "Coke Cooler Facings", target 8, weight 15.</li>
+        <li>Behind it sits one or more <code>AssessmentIndDefinition</code>s — the actual question(s) reps answer.</li>
+        <li>During a visit, the rep fills in the survey → records get created on <code>AssessmentInd</code>.</li>
+        <li>A formula or Apex/Flow rolls those answers up into a <code>RetailVisitKpi</code> with score and pass/fail.</li>
+      </ol>
+
+      <div class="callout callout--pro">
+        <span class="material-symbols-outlined callout__icon">workspace_premium</span>
+        <div class="callout__body">
+          <strong>Architect insight — where to put the rollup logic</strong>
+          <p>You have three options: (1) Formula fields (simplest, but limited to one record context), (2) Flow (great for medium complexity, declarative), (3) Apex trigger (when you need cross-object aggregation or complex conditions). <em>Default to Flow.</em> Reach for Apex only when Flow can't express what you need — for example, weighted scoring across many indicators with conditional weights.</p>
+        </div>
+      </div>
+
+      <h2 id="lifecycle">The Retail Execution lifecycle</h2>
+      <p>Every implementation runs through four stages, every cycle (typically weekly):</p>
+
+      <ol class="stepper">
+        <li>
+          <h4>1. Define what "perfect" means</h4>
+          <p>HQ team sets <code>RetailVisitKpiDefinition</code>s for the upcoming cycle. They might be different per channel: convenience stores get a smaller KPI set than supermarkets.</p>
+        </li>
+        <li>
+          <h4>2. Plan the visits</h4>
+          <p>Admin (or scheduling rules) generates <code>Visit</code> records for the next week, attaches an <code>ActionPlan</code> from a template, syncs them down to mobile.</p>
+        </li>
+        <li>
+          <h4>3. Execute & capture</h4>
+          <p>Rep visits each store. Performs surveys, takes photos, places orders. <code>AssessmentInd</code> records are created in the mobile app — offline if needed.</p>
+        </li>
+        <li>
+          <h4>4. Score & coach</h4>
+          <p>Sync to server. Rollup logic computes <code>RetailVisitKpi</code> records. Sales managers see dashboards. Underperforming stores trigger coaching tasks for next week.</p>
+        </li>
+      </ol>
+
+      <h2 id="practice-example">Practice example: build a "Cooler Compliance" KPI</h2>
+      <div class="card card--accent">
+        <p><strong>Scenario.</strong> You're a CG Cloud admin for a beverage company. Your VP wants every store visit to capture: are 8 facings of Brand X visible in the front cooler? Score must be on the visit summary.</p>
+
+        <p><strong>Design (think first, click second):</strong></p>
+        <ol>
+          <li>Decide the KPI: <em>"Front Cooler Facings — Brand X"</em>, target 8, weight 20.</li>
+          <li>Decide the question: <em>"Count visible Brand X facings in front cooler"</em> (Integer).</li>
+          <li>Decide the rollup: <code>ScorePct = MIN(ActualValue / TargetValue, 1) * 100</code>.</li>
+          <li>Decide the trigger: when an <code>AssessmentInd</code> is saved, upsert the matching <code>RetailVisitKpi</code> on its Visit.</li>
+        </ol>
+
+        <p><strong>Implementation in Salesforce:</strong></p>
+<pre><code>// 1. Create AssessmentIndDefinition (Setup → CG Cloud → Assessments)
+//    Name: "Brand X Front Cooler Facings"
+//    Data Type: Integer
+
+// 2. Create RetailVisitKpiDefinition
+//    Name: "Front Cooler Facings — Brand X"
+//    Target: 8, Weight: 20
+
+// 3. Build a record-triggered Flow on AssessmentInd:
+//    Trigger:  After Save
+//    Filter:   AssessmentIndDefinitionId equals the one above
+//    Action 1: Get RetailVisitKpiDefinition by name
+//    Action 2: Upsert RetailVisitKpi
+//              VisitId   = $Record.Visit.Id
+//              KpiDefId  = step 1 output Id
+//              Actual    = $Record.ValueInteger
+//              Target    = step 1 TargetValue
+//              ScorePct  = MIN(Actual/Target, 1) * 100</code></pre>
+
+        <p><strong>Verify it works:</strong></p>
+        <ol>
+          <li>Open a Visit, go to Assessments tab, fill in the Brand X facings field with <code>6</code>.</li>
+          <li>Save. Refresh the Visit page.</li>
+          <li>The <em>Retail Visit KPIs</em> related list now shows: <em>Front Cooler Facings — 6/8 — 75%</em>.</li>
+        </ol>
+      </div>
+
+      <h2 id="advanced">Advanced patterns</h2>
+
+      <h3>Weighted multi-question KPIs</h3>
+      <p>Sometimes one KPI is computed from <em>several</em> questions. Example: "Cooler Compliance" = <em>40% facings + 30% planogram + 30% no out-of-stock</em>. Build this with a Flow that aggregates child <code>AssessmentInd</code>s and computes a weighted average.</p>
+
+      <h3>Channel-specific KPIs</h3>
+      <p>A 7-Eleven and a Costco shouldn't be measured the same way. Use record-type-specific KPI templates: tie <code>RetailVisitKpiDefinition</code> to an Account record type or store format, and have the visit auto-pick the relevant set.</p>
+
+      <h3>Photo audits with Einstein Vision</h3>
+      <p>Reps take a photo of the cooler. Einstein for CG Cloud auto-counts SKUs and pre-fills the <code>AssessmentInd</code>. The rep just confirms. Covered in the <a href="einstein.html">Einstein chapter</a>.</p>
+
+      <div class="callout callout--warning">
+        <span class="material-symbols-outlined callout__icon">warning</span>
+        <div class="callout__body">
+          <strong>Common pitfall — KPI sprawl</strong>
+          <p>Brands love asking for "just one more KPI". Six months in, reps face a 60-question survey at every visit. Visit times double, data quality plummets. <strong>Hard rule:</strong> cap at 10–15 KPIs per visit. Force tradeoffs at design.</p>
+        </div>
+      </div>
+
+      <h2 id="reporting">Reporting on execution</h2>
+      <p>Standard reports & dashboards are sufficient for 80% of the need. The two reports every implementation should ship with:</p>
+
+      <table>
+        <thead><tr><th>Report</th><th>Source object</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Perfect Store Score by Store</strong></td><td>RetailVisitKpi</td><td>Identify worst-performing stores for coaching.</td></tr>
+          <tr><td><strong>Score by Rep</strong></td><td>RetailVisitKpi grouped by Visit.OwnerId</td><td>Identify reps needing retraining.</td></tr>
+          <tr><td><strong>KPI trend (4-week)</strong></td><td>RetailVisitKpi w/ time grouping</td><td>Did execution improve?</td></tr>
+          <tr><td><strong>Out-of-Stock heatmap</strong></td><td>AssessmentInd of OOS questions</td><td>Logistics insight to prevent stockouts.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="try">🛠️ Try in Salesforce</h2>
+      <ol class="stepper">
+        <li><h4>Open a CG-enabled playground</h4><p>Launch from any CG Trailhead module so the org has the licence.</p></li>
+        <li><h4>Setup → Assessments</h4><p>Find <em>Assessment Indicator Definitions</em>. Create one: "Cooler Facings", Integer, range 0–20.</p></li>
+        <li><h4>Setup → Retail Visit KPI Definitions</h4><p>Create "Cooler Facings KPI" with Target 8, Weight 20.</p></li>
+        <li><h4>Build the rollup Flow</h4><p>Setup → Flow → New → Record-triggered on AssessmentInd. Use the recipe from the practice example above.</p></li>
+        <li><h4>Open a Visit, fill the assessment, observe the KPI</h4><p>You should see the score appear on the visit's KPI related list within a couple of seconds.</p></li>
+      </ol>
+
+      <h2>Chapter recap</h2>
+      <div class="card card--accent">
+        <ul>
+          <li>Retail Execution = scoring how well the store reflects the brand plan.</li>
+          <li>Five Ps: Presence, Position, Price, Promotion, Pack/Stock.</li>
+          <li>KPI = Definition (template) + AssessmentInd (data) + RetailVisitKpi (computed score).</li>
+          <li>Default to Flow for rollups; Apex only when Flow can't express it.</li>
+          <li>Cap KPIs per visit — fewer, sharper measurements beat dozens of weak ones.</li>
+        </ul>
+      </div>
+
+      <div class="u-flex u-gap-2 u-mt-6" style="flex-wrap:wrap;">
+        <button class="btn btn--primary" data-mark-complete>Mark as complete</button>
+        <a class="btn btn--outline" href="visit-management.html">Next: Visit Management
+          <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+        </a>
+        <a class="btn btn--text" href="quiz.html#retail-execution">Take the chapter quiz</a>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div>Built as a learning project · Material Design 3 · Works offline (PWA)</div>
+    <div class="footer__nav">
+      <a href="index.html">Home</a>
+      <a href="data-model.html">Data Model</a>
+      <a href="architect-guide.html">Architect Guide</a>
+      <a href="quiz.html">Quizzes</a>
+      <a href="glossary.html">Glossary</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1A56DB" />
+  <meta name="description" content="What is Salesforce Consumer Goods Cloud? Who uses it, what problems it solves, and how it differs from Sales Cloud." />
+  <title>Introduction — CG Cloud Academy</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A56DB'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='38' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- TOP APP BAR -->
+  <header class="appbar">
+    <button class="appbar__menu-btn" aria-label="Open navigation"><span class="material-symbols-outlined">menu</span></button>
+    <a href="index.html" class="appbar__brand" style="text-decoration:none;">
+      <span class="appbar__brand-mark">CG</span><span>CG Cloud Academy</span>
+    </a>
+    <div class="appbar__spacer"></div>
+    <label class="appbar__search">
+      <span class="material-symbols-outlined" style="font-size:20px; color:var(--md-on-surface-muted);">search</span>
+      <input type="text" placeholder="Search topics… (press Enter)" aria-label="Search" />
+    </label>
+    <div class="appbar__progress">
+      <span class="material-symbols-outlined" style="font-size:18px;">trending_up</span>
+      <span>0% complete</span>
+    </div>
+  </header>
+
+  <div class="drawer-scrim"></div>
+
+  <div class="layout">
+
+    <!-- SIDE NAV -->
+    <aside class="drawer">
+      <div class="drawer__group-title">Get started</div>
+      <a class="drawer__link" href="index.html"><span class="material-symbols-outlined">home</span>Home<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="introduction.html"><span class="material-symbols-outlined">menu_book</span>Introduction<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Core concepts</div>
+      <a class="drawer__link" href="data-model.html"><span class="material-symbols-outlined">schema</span>Data Model<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="retail-execution.html"><span class="material-symbols-outlined">storefront</span>Retail Execution<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="visit-management.html"><span class="material-symbols-outlined">event_available</span>Visit Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="order-management.html"><span class="material-symbols-outlined">shopping_cart</span>Order Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="assortment.html"><span class="material-symbols-outlined">inventory_2</span>Assortment<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="promotions.html"><span class="material-symbols-outlined">local_offer</span>Trade Promotions<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Advanced</div>
+      <a class="drawer__link" href="mobile-offline.html"><span class="material-symbols-outlined">smartphone</span>Mobile & Offline<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="einstein.html"><span class="material-symbols-outlined">auto_awesome</span>Einstein for CG<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Hands-on</div>
+      <a class="drawer__link" href="implementation.html"><span class="material-symbols-outlined">build</span>Implementation<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="architect-guide.html"><span class="material-symbols-outlined">architecture</span>Architect Guide<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Practice</div>
+      <a class="drawer__link" href="trailhead.html"><span class="material-symbols-outlined">hiking</span>Trailhead</a>
+      <a class="drawer__link" href="quiz.html"><span class="material-symbols-outlined">quiz</span>Quizzes</a>
+      <a class="drawer__link" href="glossary.html"><span class="material-symbols-outlined">menu_book</span>Glossary</a>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <nav class="crumbs">
+        <a href="index.html">Home</a><span>›</span>Introduction
+      </nav>
+
+      <section class="page-hero">
+        <span class="page-hero__eyebrow">Chapter 1 · Beginner</span>
+        <h1>What is Consumer Goods Cloud?</h1>
+        <p>Salesforce Consumer Goods Cloud (CG Cloud) is an industry product built on top of Sales Cloud for <strong>consumer goods manufacturers</strong> — companies that make products and sell them through retail stores.</p>
+      </section>
+
+      <!-- 30-second answer -->
+      <div class="callout callout--note">
+        <span class="material-symbols-outlined callout__icon">timer</span>
+        <div class="callout__body">
+          <strong>The 30-second answer</strong>
+          <p>If you make Coke, Pepsi, Unilever soaps, Nestlé snacks, or Kellogg's cereal, you don't sell directly to shoppers — you sell to <em>retailers</em> (Walmart, Tesco, 7-Eleven, mom-and-pop stores). Field reps and merchandisers visit those stores every week to take orders, fix shelves, run promotions, and check competitors. <strong>CG Cloud is the platform that runs all of that.</strong></p>
+        </div>
+      </div>
+
+      <h2 id="the-problem">Why a special cloud?</h2>
+      <p>You might wonder: can't we just use Sales Cloud? You can — but you'd rebuild a lot of the same wheels. CG Cloud ships with these out-of-the-box capabilities that standard Sales Cloud lacks:</p>
+
+      <table>
+        <thead><tr><th>Capability</th><th>Sales Cloud alone</th><th>Consumer Goods Cloud</th></tr></thead>
+        <tbody>
+          <tr><td>Plan a recurring schedule of <strong>store visits</strong></td><td>Build it yourself</td><td>Native: visit cadence, route optimization</td></tr>
+          <tr><td><strong>"Perfect Store"</strong> KPI scoring</td><td>Custom dev</td><td>Native: KPI definitions + scoring engine</td></tr>
+          <tr><td><strong>Action plans</strong> (tasks attached to a visit)</td><td>Tasks only</td><td>Native: templated plans with order, conditions</td></tr>
+          <tr><td><strong>Surveys / shelf audits</strong> with photos</td><td>Custom dev</td><td>Native: Assessment Indicators</td></tr>
+          <tr><td>Offline mobile for field reps</td><td>Limited</td><td>Native: full offline app + sync</td></tr>
+          <tr><td>Image recognition of shelves</td><td>Not available</td><td>Einstein for CG (add-on)</td></tr>
+          <tr><td>Trade Promotion Management (TPM)</td><td>Custom or 3rd-party</td><td>Native module</td></tr>
+          <tr><td>Penny-Perfect Pricing</td><td>Not available</td><td>Native pricing engine</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout--memory">
+        <span class="material-symbols-outlined callout__icon">psychology</span>
+        <div class="callout__body">
+          <strong>Memory hook</strong>
+          <p>Remember CG Cloud as <strong>"Sales Cloud with the field-rep day-in-a-life baked in."</strong> Visit → Audit → Order → Score → Repeat.</p>
+        </div>
+      </div>
+
+      <h2 id="who-uses-it">Who uses CG Cloud?</h2>
+      <p>Six personas drive nearly every requirement. When you design, ask <em>"which persona?"</em> first.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3 style="margin-top:0;">🚐 Field Sales Rep / Merchandiser</h3>
+          <p>Drives a route. Visits 8–15 stores per day. Their day is the <strong>Visit</strong>. Lives in the mobile app — often offline.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">📊 District / Sales Manager</h3>
+          <p>Manages reps. Cares about <strong>KPI compliance</strong> across territory, route effectiveness, and coaching.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">🤝 Key Account Manager (KAM)</h3>
+          <p>Handles big retail chains (e.g. Walmart, Tesco). Negotiates trade promotions and assortments at HQ level.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">📣 Trade Marketing Manager</h3>
+          <p>Plans <strong>promotions</strong>: budget, mechanic (BOGO, discount), targets, ROI. Lives in the Promotions module.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">🗂️ Category / Assortment Planner</h3>
+          <p>Decides which products belong on the shelf in which store. Builds <strong>assortments</strong> and must-stock lists.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">🏛️ Salesforce Admin / Architect</h3>
+          <p>Configures objects, KPIs, action plan templates, mobile layouts, integrations to ERP/SAP and DSD systems.</p>
+        </div>
+      </div>
+
+      <h2 id="modules">The eight functional modules</h2>
+      <p>CG Cloud is best understood as eight cooperating modules. Each chapter of this site dives into one.</p>
+
+      <div class="card-grid">
+        <a class="feature-card" href="retail-execution.html">
+          <div class="feature-card__icon"><span class="material-symbols-outlined">storefront</span></div>
+          <h3>Retail Execution</h3>
+          <p>"Perfect Store" KPI scoring at every visit.</p>
+        </a>
+        <a class="feature-card" href="visit-management.html">
+          <div class="feature-card__icon"><span class="material-symbols-outlined">event_available</span></div>
+          <h3>Visit Management</h3>
+          <p>Plan, schedule, execute, and review visits.</p>
+        </a>
+        <a class="feature-card" href="order-management.html">
+          <div class="feature-card__icon"><span class="material-symbols-outlined">shopping_cart</span></div>
+          <h3>Order Management</h3>
+          <p>Direct Store Delivery (DSD), returns, invoices, pricing.</p>
+        </a>
+        <a class="feature-card" href="assortment.html">
+          <div class="feature-card__icon"><span class="material-symbols-outlined">inventory_2</span></div>
+          <h3>Assortment Planning</h3>
+          <p>Which SKUs belong where — store-level lists.</p>
+        </a>
+        <a class="feature-card" href="promotions.html">
+          <div class="feature-card__icon"><span class="material-symbols-outlined">local_offer</span></div>
+          <h3>Trade Promotions (TPM)</h3>
+          <p>Plan, execute, settle, and measure promotions.</p>
+        </a>
+        <a class="feature-card" href="mobile-offline.html">
+          <div class="feature-card__icon"><span class="material-symbols-outlined">smartphone</span></div>
+          <h3>Mobile & Offline</h3>
+          <p>The CG Cloud mobile app for field reps.</p>
+        </a>
+        <a class="feature-card" href="einstein.html">
+          <div class="feature-card__icon"><span class="material-symbols-outlined">auto_awesome</span></div>
+          <h3>Einstein for CG</h3>
+          <p>Image recognition + visit recommendations.</p>
+        </a>
+        <div class="feature-card" style="cursor:default;">
+          <div class="feature-card__icon" style="background:#FCE4EC; color:#AD1457;"><span class="material-symbols-outlined">analytics</span></div>
+          <h3>Analytics</h3>
+          <p>CRM Analytics templates for CG (compliance, growth, white-space).</p>
+        </div>
+      </div>
+
+      <h2 id="architecture">How it sits on the Salesforce platform</h2>
+      <p>CG Cloud isn't a separate org or product — it's a <strong>licensed feature set</strong> activated on top of Sales Cloud. That means everything you know already applies: profiles, permission sets, flows, Apex, Lightning components, Reports, etc.</p>
+
+      <pre><code>┌──────────────────────────────────────────────────────────┐
+│   Consumer Goods Cloud (industry objects + features)     │  ← licensed add-on
+├──────────────────────────────────────────────────────────┤
+│              Sales Cloud (Account, Contact, …)           │  ← base
+├──────────────────────────────────────────────────────────┤
+│        Salesforce Platform (data model, security,        │
+│           flow, Apex, Lightning, mobile)                 │
+└──────────────────────────────────────────────────────────┘</code></pre>
+
+      <div class="callout callout--pro">
+        <span class="material-symbols-outlined callout__icon">workspace_premium</span>
+        <div class="callout__body">
+          <strong>Architect insight</strong>
+          <p>Because CG Cloud is layered on Sales Cloud, every CG object is just another sObject. You can use Flow, Apex triggers, Reports, and Permission Sets exactly the same way. <em>This is huge.</em> When CG Cloud doesn't do what you need, you fall back to platform features — no special API.</p>
+        </div>
+      </div>
+
+      <h2 id="licensing">Editions & licensing (essentials)</h2>
+      <ul>
+        <li><strong>Consumer Goods Cloud</strong> license — given to field reps, KAMs, sales managers. Includes the mobile offline app.</li>
+        <li><strong>Einstein for Consumer Goods</strong> — separate add-on for image recognition / visit recommendations.</li>
+        <li><strong>Trade Promotion Management</strong> — sometimes a separate SKU; check current Salesforce pricing pages.</li>
+        <li><strong>Sales Cloud</strong> base license is <em>required</em> underneath.</li>
+      </ul>
+      <div class="callout callout--warning">
+        <span class="material-symbols-outlined callout__icon">warning</span>
+        <div class="callout__body">
+          <strong>Pricing changes</strong>
+          <p>Salesforce updates its industry-cloud pricing and packaging frequently. Always confirm current SKUs and per-user costs with your Salesforce account executive — never quote them from memory.</p>
+        </div>
+      </div>
+
+      <h2 id="vs-other-clouds">CG Cloud vs neighbouring clouds</h2>
+      <table>
+        <thead><tr><th>Cloud</th><th>For whom</th><th>Key difference</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Sales Cloud</strong></td><td>Generic B2B sales</td><td>No retail visits, KPIs, or assortment.</td></tr>
+          <tr><td><strong>Consumer Goods Cloud</strong></td><td>CG manufacturers selling <em>to</em> retailers</td><td>Visits, Perfect Store, TPM, mobile offline.</td></tr>
+          <tr><td><strong>Retail Cloud</strong> (Salesforce + AppExchange)</td><td><em>Retailers</em> themselves</td><td>POS, clienteling, store ops — opposite side of the supply chain.</td></tr>
+          <tr><td><strong>Commerce Cloud</strong></td><td>Direct-to-consumer eCommerce</td><td>Online storefronts, not field reps.</td></tr>
+          <tr><td><strong>Field Service</strong></td><td>Service technicians</td><td>Work orders & technicians, not sales visits.</td></tr>
+          <tr><td><strong>Health Cloud / Financial Services Cloud</strong></td><td>Other industries</td><td>Different vertical entirely.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="try-it">🛠️ Try it: get a free Salesforce org</h2>
+      <p>Throughout this academy you'll see "Try in Salesforce" exercises. To do them you need a free Developer Edition org. <em>Important:</em> a basic Developer Edition org won't have CG Cloud licensed — that's only available in production orgs with a paid contract or in a Trailhead Playground configured for CG.</p>
+
+      <ol class="stepper">
+        <li><h4>Sign up for a Trailhead account</h4><p>Go to <a href="https://trailhead.salesforce.com" target="_blank" rel="noopener">trailhead.salesforce.com</a> and create a free profile.</p></li>
+        <li><h4>Launch the Consumer Goods playground</h4><p>Open any official CG Cloud module (we list them on the <a href="trailhead.html">Trailhead page</a>) and click <em>Launch</em>. Trailhead provisions a playground that already has CG features turned on.</p></li>
+        <li><h4>Bookmark the playground</h4><p>From <em>Hands-On Orgs</em> in your profile, log in directly. This is where you'll do every "Try in Salesforce" exercise on this site.</p></li>
+        <li><h4>Verify CG Cloud is enabled</h4><p>In Setup, search for <code>Consumer Goods Cloud</code>. You should see settings like <em>Retail Execution</em>, <em>Action Plan Templates</em>, <em>Visit Settings</em>. If you don't, you're not in a CG-enabled org.</p></li>
+      </ol>
+
+      <h2 id="recap">Chapter recap</h2>
+      <div class="card card--accent">
+        <ul>
+          <li>CG Cloud = Sales Cloud + a CG-specific data model + retail-execution features.</li>
+          <li>It's for <strong>manufacturers</strong> selling through <strong>retailers</strong>, not for retailers themselves.</li>
+          <li>Six personas; the field rep's <strong>Visit</strong> is the heart of the platform.</li>
+          <li>Eight modules; you'll learn each in its own chapter.</li>
+          <li>Everything platform-native (Flow, Apex, Permission Sets) still applies.</li>
+        </ul>
+      </div>
+
+      <div class="u-flex u-gap-2 u-mt-6" style="flex-wrap:wrap;">
+        <button class="btn btn--primary" data-mark-complete>Mark as complete</button>
+        <a class="btn btn--outline" href="data-model.html">Next: Data Model
+          <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+        </a>
+        <a class="btn btn--text" href="quiz.html#beginner">Take the beginner quiz</a>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div>Built as a learning project · Material Design 3 · Works offline (PWA)</div>
+    <div class="footer__nav">
+      <a href="index.html">Home</a>
+      <a href="data-model.html">Data Model</a>
+      <a href="architect-guide.html">Architect Guide</a>
+      <a href="quiz.html">Quizzes</a>
+      <a href="glossary.html">Glossary</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

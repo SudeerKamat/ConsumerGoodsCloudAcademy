@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1A56DB" />
+  <meta name="description" content="Architect's guide to Consumer Goods Cloud: design principles, integration architecture, scale, security, and decision frameworks." />
+  <title>Architect Guide — CG Cloud Academy</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A56DB'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='38' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="appbar">
+    <button class="appbar__menu-btn" aria-label="Open navigation"><span class="material-symbols-outlined">menu</span></button>
+    <a href="index.html" class="appbar__brand" style="text-decoration:none;">
+      <span class="appbar__brand-mark">CG</span><span>CG Cloud Academy</span>
+    </a>
+    <div class="appbar__spacer"></div>
+    <label class="appbar__search">
+      <span class="material-symbols-outlined" style="font-size:20px; color:var(--md-on-surface-muted);">search</span>
+      <input type="text" placeholder="Search topics… (press Enter)" aria-label="Search" />
+    </label>
+    <div class="appbar__progress">
+      <span class="material-symbols-outlined" style="font-size:18px;">trending_up</span>
+      <span>0% complete</span>
+    </div>
+  </header>
+
+  <div class="drawer-scrim"></div>
+
+  <div class="layout">
+    <aside class="drawer">
+      <div class="drawer__group-title">Get started</div>
+      <a class="drawer__link" href="index.html"><span class="material-symbols-outlined">home</span>Home<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="introduction.html"><span class="material-symbols-outlined">menu_book</span>Introduction<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Core concepts</div>
+      <a class="drawer__link" href="data-model.html"><span class="material-symbols-outlined">schema</span>Data Model<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="retail-execution.html"><span class="material-symbols-outlined">storefront</span>Retail Execution<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="visit-management.html"><span class="material-symbols-outlined">event_available</span>Visit Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="order-management.html"><span class="material-symbols-outlined">shopping_cart</span>Order Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="assortment.html"><span class="material-symbols-outlined">inventory_2</span>Assortment<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="promotions.html"><span class="material-symbols-outlined">local_offer</span>Trade Promotions<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Advanced</div>
+      <a class="drawer__link" href="mobile-offline.html"><span class="material-symbols-outlined">smartphone</span>Mobile & Offline<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="einstein.html"><span class="material-symbols-outlined">auto_awesome</span>Einstein for CG<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Hands-on</div>
+      <a class="drawer__link" href="implementation.html"><span class="material-symbols-outlined">build</span>Implementation<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="architect-guide.html"><span class="material-symbols-outlined">architecture</span>Architect Guide<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Practice</div>
+      <a class="drawer__link" href="trailhead.html"><span class="material-symbols-outlined">hiking</span>Trailhead</a>
+      <a class="drawer__link" href="quiz.html"><span class="material-symbols-outlined">quiz</span>Quizzes</a>
+      <a class="drawer__link" href="glossary.html"><span class="material-symbols-outlined">menu_book</span>Glossary</a>
+    </aside>
+
+    <main class="main">
+
+      <nav class="crumbs"><a href="index.html">Home</a><span>›</span>Architect Guide</nav>
+
+      <section class="page-hero">
+        <span class="page-hero__eyebrow">Chapter 11 · Architect</span>
+        <h1>The Architect's Guide to Consumer Goods Cloud</h1>
+        <p>Patterns, anti-patterns, and decision frameworks for designing CG Cloud implementations that scale to thousands of reps and millions of records.</p>
+      </section>
+
+      <h2 id="principles">The seven design principles</h2>
+      <p>Every decision should reduce to one of these.</p>
+
+      <ol>
+        <li><strong>Visit-first thinking.</strong> The Visit is the heart. Every model decision should make the rep's visit experience faster, clearer, or more accurate.</li>
+        <li><strong>Configure before code.</strong> Action Plans, KPI Definitions, Assessment Definitions, Approval Processes, Flows — exhaust them before you write Apex.</li>
+        <li><strong>One source of truth per field.</strong> Decide upfront whether Salesforce, ERP, or another system owns each piece of data. Document it.</li>
+        <li><strong>Scope ruthlessly for mobile.</strong> Only what the rep needs offline goes in the briefcase. Everything else requires connectivity.</li>
+        <li><strong>Design for change.</strong> Quarterly assortment refreshes, new SKUs, KPI tweaks, promotion launches — the system must absorb these without re-implementation.</li>
+        <li><strong>Surface insights at the moment of action.</strong> A void displayed during a visit is a sale. The same void in an end-of-month report is a regret.</li>
+        <li><strong>Measure the system itself.</strong> Track adoption, sync time, KPI completion rate, AI accuracy. If you don't measure it, you can't improve it.</li>
+      </ol>
+
+      <div class="callout callout--memory">
+        <span class="material-symbols-outlined callout__icon">psychology</span>
+        <div class="callout__body">
+          <strong>The architect's mantra</strong>
+          <p>"<em>Make the rep's day shorter, the manager's view sharper, and the IT team's life easier.</em>" If a feature doesn't serve at least one of these, drop it.</p>
+        </div>
+      </div>
+
+      <h2 id="data-arch">Data architecture decisions</h2>
+
+      <h3>Account hierarchy</h3>
+      <p>Always model retailers as multi-level Account hierarchies:</p>
+
+      <pre><code>Retailer Group  (e.g., Ahold Delhaize)
+   └─ Banner / Brand   (e.g., Stop & Shop)
+        └─ Region        (e.g., New England)
+             └─ Store    (e.g., Stop & Shop #1234)</code></pre>
+
+      <p>Why four levels? Because:</p>
+      <ul>
+        <li>Trade promotions are negotiated at <strong>Banner</strong> level</li>
+        <li>Assortments often vary by <strong>Region</strong></li>
+        <li>Visits and orders happen at <strong>Store</strong> level</li>
+        <li>Reporting rolls up to all four</li>
+      </ul>
+
+      <h3>Visit storage growth</h3>
+      <p>Math: 50 reps × 12 visits/day × 250 days/year = <strong>150,000 visits/year</strong>. Each Visit has ~20 child records (tasks, assessments, KPIs). That's 3M child records/year. Plan for it.</p>
+
+      <p>Tactics:</p>
+      <ul>
+        <li>Archive Visits older than 18 months to Big Objects or external storage.</li>
+        <li>Aggregate KPI data weekly into a <code>Visit_Weekly_Summary__c</code> object — your dashboards query that, not the raw records.</li>
+        <li>Use Field Audit Trail only on the fields that legally require it.</li>
+      </ul>
+
+      <h3>Photo storage</h3>
+      <p>Photos blow up storage faster than any other data. Three options ranked by cost:</p>
+
+      <table>
+        <thead><tr><th>Option</th><th>Pros</th><th>Cons</th></tr></thead>
+        <tbody>
+          <tr><td>Salesforce Files</td><td>Simple, native, secure</td><td>Storage cost adds up; 2GB/photo cap</td></tr>
+          <tr><td>External Files (Files Connect → S3 / Azure)</td><td>Cheap storage, scales</td><td>Latency, more pieces to manage</td></tr>
+          <tr><td>Image processing pipeline → store thumbnails only</td><td>Lowest cost, easiest mobile sync</td><td>Originals stored elsewhere, audit complexity</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="integration">Integration architecture</h2>
+
+      <p>A real CG Cloud lives in an ecosystem. Here's the typical map:</p>
+
+      <pre><code>          ┌───────────────┐    ┌────────────────┐
+          │ ERP (SAP/D365)│    │   Mid-tier:    │
+          │  Master data  │◄───│   MuleSoft /   │◄──── CG Cloud
+          │  Pricing      │    │   Boomi /      │      (Salesforce)
+          │  Inventory    │    │   custom ESB   │      ▲
+          │  Finance      │    └────────────────┘      │
+          └───────────────┘             ▲              │
+                                        │              │
+                          ┌─────────────┴──────────┐   │
+                          │  Image Recognition API │───┘
+                          │  Routing (SFMaps)      │
+                          │  EDI from retailers    │
+                          │  Dist. mgmt / DSD      │
+                          │  POS sell-through      │
+                          └────────────────────────┘</code></pre>
+
+      <h3>Five integration patterns and when to use each</h3>
+
+      <table>
+        <thead><tr><th>Pattern</th><th>Use when</th><th>Tools</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Real-time API (sync)</strong></td><td>Order submission needs ERP confirmation; pricing must be authoritative</td><td>Apex callout; MuleSoft API</td></tr>
+          <tr><td><strong>Event-driven (async)</strong></td><td>Order placed → ERP picks it up; KPI delta → analytics</td><td>Platform Events; Change Data Capture; Pub/Sub API</td></tr>
+          <tr><td><strong>Batch ETL</strong></td><td>Nightly product / pricebook / store master sync</td><td>Bulk API; Data Loader; middleware schedules</td></tr>
+          <tr><td><strong>File-based</strong></td><td>EDI from retailers; legacy ERP without APIs</td><td>SFTP; Files in S3 → Apex parser</td></tr>
+          <tr><td><strong>UI mashup</strong></td><td>Show ERP inventory inside Visit page without storing it</td><td>Lightning Component calling external service</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout--pro">
+        <span class="material-symbols-outlined callout__icon">workspace_premium</span>
+        <div class="callout__body">
+          <strong>The two-question integration test</strong>
+          <p>Before designing any integration, answer: (1) <em>Is the data needed at the moment of action, or later?</em> Real-time only if needed at the moment. (2) <em>Who owns the data?</em> Read from owner; never duplicate the writes.</p>
+        </div>
+      </div>
+
+      <h2 id="scaling">Scaling considerations</h2>
+
+      <h3>Org governor limits to watch</h3>
+      <table>
+        <thead><tr><th>Limit</th><th>What hits it in CG Cloud</th><th>Mitigation</th></tr></thead>
+        <tbody>
+          <tr><td>SOQL rows in single tx (50k)</td><td>Batch jobs over Account/Visit</td><td>Use <code>Database.Batchable</code> with small scope size</td></tr>
+          <tr><td>DML rows (10k)</td><td>Distribution job creating AccountProduct</td><td>Chunk via Queueable; avoid per-record processing</td></tr>
+          <tr><td>Heap size (12 MB sync)</td><td>Photo data manipulation in Apex</td><td>Stream / process in chunks; offload to async</td></tr>
+          <tr><td>API calls (per 24h)</td><td>Real-time ERP callouts on every order</td><td>Move non-critical to events / batches</td></tr>
+          <tr><td>Workflow / Flow runtime</td><td>Cascading triggers from KPI rollups</td><td>Bulkify; consolidate triggers</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Patterns for big-volume customers</h3>
+      <ul>
+        <li><strong>Skinny tables</strong> (Salesforce-managed) for frequently-queried subsets of Visit fields.</li>
+        <li><strong>Indexed external IDs</strong> on every cross-system key (Account.SAP_Code__c, Product.GTIN__c).</li>
+        <li><strong>Async over sync</strong>: any non-blocking work goes to Queueable / Platform Events / Schedulable.</li>
+        <li><strong>Pre-aggregate</strong> for analytics: build daily/weekly summary objects rather than re-aggregating millions of rows on each report.</li>
+      </ul>
+
+      <h2 id="security">Security &amp; sharing</h2>
+      <p>Three layers, in order of strength:</p>
+
+      <ol>
+        <li><strong>Profiles</strong> — minimal, just object & field-level baseline access.</li>
+        <li><strong>Permission Sets</strong> — additive, role-based, mostly used.</li>
+        <li><strong>Sharing Rules / Manual Sharing / Account Teams</strong> — record-level access overrides.</li>
+      </ol>
+
+      <h3>The territory question</h3>
+      <p>Should you use <strong>Enterprise Territory Management</strong> (ETM)?</p>
+
+      <table>
+        <thead><tr><th>Use ETM if…</th><th>Skip ETM if…</th></tr></thead>
+        <tbody>
+          <tr><td>Reps cover overlapping geographies</td><td>Each store has exactly one rep</td></tr>
+          <tr><td>Stores switch reps mid-year regularly</td><td>Reassignments are rare</td></tr>
+          <tr><td>Org-wide reporting by territory needed</td><td>Manager-rollup hierarchy is enough</td></tr>
+          <tr><td>Multi-country ops with rep sharing</td><td>Single-region simple ownership</td></tr>
+        </tbody>
+      </table>
+
+      <p>ETM is powerful but adds complexity. Default to "skip", upgrade only when standard sharing breaks down.</p>
+
+      <h3>Field-level access</h3>
+      <ul>
+        <li>Cost / margin fields: Read for managers, hidden from reps.</li>
+        <li>Strategic notes on accounts: KAM only.</li>
+        <li>Promotion budget: Trade marketing only.</li>
+      </ul>
+
+      <h2 id="lifecycle">Lifecycle &amp; release management</h2>
+
+      <h3>Sandbox strategy</h3>
+      <pre><code>Developer Sandbox  →  Integration Sandbox  →  UAT (Partial Copy)  →  Production
+       individual            integration              business                live
+       feature dev           with external            sign-off                users
+                             systems</code></pre>
+
+      <p>Refresh cadence:</p>
+      <ul>
+        <li>Dev: refresh weekly or on-demand from Integration.</li>
+        <li>Integration: refresh monthly from Production.</li>
+        <li>UAT: refresh quarterly or before major releases.</li>
+      </ul>
+
+      <h3>Release rhythm</h3>
+      <p>Run a 2- or 4-week train. Every train:</p>
+      <ul>
+        <li>Cut a release branch in source control.</li>
+        <li>Deploy to Integration → run automated tests.</li>
+        <li>Deploy to UAT → business signs off.</li>
+        <li>Deploy to Production in a defined window with rollback plan ready.</li>
+      </ul>
+
+      <h2 id="patterns">Patterns library</h2>
+
+      <h3>Pattern: Generator</h3>
+      <p>One source object generates many child records based on rules. Used for: <em>Visit generation from store cadence</em>, <em>AccountProduct from Assortment</em>, <em>VisitTask from Action Plan Template</em>.</p>
+      <p>Implement: scheduled Flow or Queueable Apex. Idempotent — re-running shouldn't duplicate.</p>
+
+      <h3>Pattern: Definition + Instance</h3>
+      <p>Reusable templates plus actual records. Examples: <em>AssessmentIndDefinition / AssessmentInd</em>, <em>ActionPlanTemplate / ActionPlan</em>, <em>RetailVisitKpiDefinition / RetailVisitKpi</em>.</p>
+      <p>Architectural value: admins change templates without touching live data.</p>
+
+      <h3>Pattern: Plan vs Reality (gap analysis)</h3>
+      <p>Two records: one for what should happen, one for what did. Compare to find opportunity. Examples: <em>Assortment vs AccountProduct → voids</em>, <em>Planned spend vs Actual spend → overspend</em>, <em>Forecast lift vs Actual lift → ROI</em>.</p>
+
+      <h3>Pattern: Event sourcing for sync</h3>
+      <p>Record every change to a sync-required object as a Platform Event. ERP picks them up. If ERP misses, replay. Eliminates "did the ERP get my order?" lookups.</p>
+
+      <h3>Pattern: Mobile-first scoping</h3>
+      <p>Decide for every new object: <em>does it go in the briefcase?</em> If yes, design fields and queries with mobile in mind. If no, mobile users get a "connectivity required" screen for it.</p>
+
+      <h2 id="anti-patterns">Anti-patterns hall of shame</h2>
+      <table>
+        <thead><tr><th>Anti-pattern</th><th>Why it fails</th></tr></thead>
+        <tbody>
+          <tr><td>Building visits without action plans</td><td>Reps freelance the day; KPI compliance unknowable</td></tr>
+          <tr><td>Storing photos in Visit notes</td><td>Storage limits, no search, no audit</td></tr>
+          <tr><td>Skipping pilot before broad rollout</td><td>Hidden field-level issues blow up in week 1</td></tr>
+          <tr><td>Real-time sync to ERP for every order</td><td>API throttling kills throughput</td></tr>
+          <tr><td>Hard-blocking on geolocation</td><td>Reps unable to work in basements</td></tr>
+          <tr><td>One mega-flow doing everything</td><td>Brittle, hard to debug, breaks bulk DML</td></tr>
+          <tr><td>Treating CG Cloud as Sales Cloud</td><td>Reinventing visit/KPI/assessment from scratch</td></tr>
+          <tr><td>Treating Sales Cloud as CG Cloud</td><td>Forcing CG patterns where simple Tasks suffice</td></tr>
+          <tr><td>Editing closed Visit records</td><td>Audit trail corrupted; KPIs change retroactively</td></tr>
+          <tr><td>50-question survey at every visit</td><td>Visits double in time; reps tap-through randomly</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="decision">Decision frameworks</h2>
+
+      <h3>Build vs configure vs buy</h3>
+      <pre><code>Need:                          Decision:
+─────                          ─────────
+Standard CG flow                CONFIGURE (use OOTB)
+Custom KPI rollup logic         FLOW first, Apex if Flow can't
+Fancy mobile UX                 LWC + Briefcase
+Routing & geo-optimisation      BUY (Salesforce Maps)
+Complex pricing rules           Penny-Perfect (CONFIGURE)
+Legacy ERP connection           BUY middleware (MuleSoft)
+Image recognition               BUY (Einstein for CG)
+One-off custom report           CONFIGURE (Reports / CRM Analytics)</code></pre>
+
+      <h3>Real-time vs async</h3>
+      <p>Three questions, in order:</p>
+      <ol>
+        <li>Does the user have to wait? → real-time.</li>
+        <li>Does failure block downstream? → real-time with retry.</li>
+        <li>Can it tolerate seconds-to-minutes delay? → async (Platform Event / Queueable).</li>
+      </ol>
+
+      <h3>Apex trigger vs Flow</h3>
+      <p>Default to <strong>Flow</strong>. Use Apex when Flow can't:</p>
+      <ul>
+        <li>Cross-object aggregation across many parents</li>
+        <li>Complex error handling / partial success</li>
+        <li>Web-service callouts in deeply branching logic</li>
+        <li>Performance-critical paths with &gt; 5k records</li>
+      </ul>
+
+      <h2 id="checklist">The 30-point architect's pre-launch checklist</h2>
+      <div class="card card--accent">
+        <p><strong>Data model</strong></p>
+        <ul>
+          <li>☐ Account hierarchy modelled correctly</li>
+          <li>☐ Record types defined for retailer types</li>
+          <li>☐ External IDs in place for every cross-system key</li>
+          <li>☐ Archive strategy documented for Visit and child records</li>
+        </ul>
+        <p><strong>Configuration</strong></p>
+        <ul>
+          <li>☐ All Action Plan Templates reviewed and active</li>
+          <li>☐ Assessment Indicator Definitions cover all KPIs</li>
+          <li>☐ KPI rollup Flow tested with bulk volume</li>
+          <li>☐ Approval Processes for big orders / promotions live</li>
+        </ul>
+        <p><strong>Mobile</strong></p>
+        <ul>
+          <li>☐ Briefcase scope &lt; 50 MB per rep</li>
+          <li>☐ Initial sync &lt; 2 minutes on Wi-Fi</li>
+          <li>☐ Conflict policy documented per field</li>
+          <li>☐ Photos resized client-side before upload</li>
+        </ul>
+        <p><strong>Integration</strong></p>
+        <ul>
+          <li>☐ One source of truth defined per field</li>
+          <li>☐ Order submission path tested end-to-end</li>
+          <li>☐ Failure-and-replay strategy documented</li>
+          <li>☐ Master data sync schedule published</li>
+        </ul>
+        <p><strong>Security</strong></p>
+        <ul>
+          <li>☐ Permission sets defined per persona</li>
+          <li>☐ Sharing rules in place; OWD set correctly</li>
+          <li>☐ Field-level security audited for sensitive fields</li>
+        </ul>
+        <p><strong>Quality</strong></p>
+        <ul>
+          <li>☐ Apex coverage ≥ 90% on critical classes</li>
+          <li>☐ Flow tests cover positive, negative, edge paths</li>
+          <li>☐ Performance test with realistic data volume</li>
+          <li>☐ Pilot with 5 real reps for 2 weeks before rollout</li>
+        </ul>
+        <p><strong>Operations</strong></p>
+        <ul>
+          <li>☐ Monitoring on key flows (sync time, sync errors, integration failures)</li>
+          <li>☐ Support runbook published</li>
+          <li>☐ Rollback procedure tested</li>
+          <li>☐ Release pipeline (CI/CD) in place</li>
+          <li>☐ Quarterly architecture review scheduled</li>
+        </ul>
+      </div>
+
+      <h2>Chapter recap</h2>
+      <div class="card card--accent">
+        <ul>
+          <li>Seven principles drive every good design — visit-first, configure-before-code, scope ruthlessly.</li>
+          <li>Account hierarchies must reflect retailer reality; usually 4 levels deep.</li>
+          <li>Pick the integration pattern by data ownership, not convenience.</li>
+          <li>Watch governor limits early — by Year 2 you'll be glad you did.</li>
+          <li>Default to Flow; reach for Apex only when Flow can't.</li>
+          <li>Use the 30-point checklist before every major release.</li>
+        </ul>
+      </div>
+
+      <div class="u-flex u-gap-2 u-mt-6" style="flex-wrap:wrap;">
+        <button class="btn btn--primary" data-mark-complete>Mark as complete</button>
+        <a class="btn btn--outline" href="trailhead.html">Next: Trailhead resources
+          <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+        </a>
+        <a class="btn btn--text" href="quiz.html#architect">Take the architect quiz</a>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div>Built as a learning project · Material Design 3 · Works offline (PWA)</div>
+    <div class="footer__nav">
+      <a href="index.html">Home</a>
+      <a href="data-model.html">Data Model</a>
+      <a href="architect-guide.html">Architect Guide</a>
+      <a href="quiz.html">Quizzes</a>
+      <a href="glossary.html">Glossary</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

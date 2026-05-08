@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1A56DB" />
+  <meta name="description" content="Step-by-step implementation guide for Consumer Goods Cloud — from enabling features to a working end-to-end visit." />
+  <title>Implementation Guide — CG Cloud Academy</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A56DB'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='38' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="appbar">
+    <button class="appbar__menu-btn" aria-label="Open navigation"><span class="material-symbols-outlined">menu</span></button>
+    <a href="index.html" class="appbar__brand" style="text-decoration:none;">
+      <span class="appbar__brand-mark">CG</span><span>CG Cloud Academy</span>
+    </a>
+    <div class="appbar__spacer"></div>
+    <label class="appbar__search">
+      <span class="material-symbols-outlined" style="font-size:20px; color:var(--md-on-surface-muted);">search</span>
+      <input type="text" placeholder="Search topics… (press Enter)" aria-label="Search" />
+    </label>
+    <div class="appbar__progress">
+      <span class="material-symbols-outlined" style="font-size:18px;">trending_up</span>
+      <span>0% complete</span>
+    </div>
+  </header>
+
+  <div class="drawer-scrim"></div>
+
+  <div class="layout">
+    <aside class="drawer">
+      <div class="drawer__group-title">Get started</div>
+      <a class="drawer__link" href="index.html"><span class="material-symbols-outlined">home</span>Home<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="introduction.html"><span class="material-symbols-outlined">menu_book</span>Introduction<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Core concepts</div>
+      <a class="drawer__link" href="data-model.html"><span class="material-symbols-outlined">schema</span>Data Model<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="retail-execution.html"><span class="material-symbols-outlined">storefront</span>Retail Execution<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="visit-management.html"><span class="material-symbols-outlined">event_available</span>Visit Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="order-management.html"><span class="material-symbols-outlined">shopping_cart</span>Order Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="assortment.html"><span class="material-symbols-outlined">inventory_2</span>Assortment<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="promotions.html"><span class="material-symbols-outlined">local_offer</span>Trade Promotions<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Advanced</div>
+      <a class="drawer__link" href="mobile-offline.html"><span class="material-symbols-outlined">smartphone</span>Mobile & Offline<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="einstein.html"><span class="material-symbols-outlined">auto_awesome</span>Einstein for CG<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Hands-on</div>
+      <a class="drawer__link" href="implementation.html"><span class="material-symbols-outlined">build</span>Implementation<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="architect-guide.html"><span class="material-symbols-outlined">architecture</span>Architect Guide<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Practice</div>
+      <a class="drawer__link" href="trailhead.html"><span class="material-symbols-outlined">hiking</span>Trailhead</a>
+      <a class="drawer__link" href="quiz.html"><span class="material-symbols-outlined">quiz</span>Quizzes</a>
+      <a class="drawer__link" href="glossary.html"><span class="material-symbols-outlined">menu_book</span>Glossary</a>
+    </aside>
+
+    <main class="main">
+
+      <nav class="crumbs"><a href="index.html">Home</a><span>›</span>Implementation Guide</nav>
+
+      <section class="page-hero">
+        <span class="page-hero__eyebrow">Chapter 10 · Hands-on</span>
+        <h1>Implementation — from zero to a working visit</h1>
+        <p>This chapter walks you through configuring a CG Cloud playground end-to-end. By the end you'll have: a Retail Store, a Visit, an Action Plan, KPIs scored, an Order placed, and a dashboard.</p>
+      </section>
+
+      <div class="callout callout--note">
+        <span class="material-symbols-outlined callout__icon">info</span>
+        <div class="callout__body">
+          <strong>What you need before starting</strong>
+          <p>A CG-enabled Trailhead playground (launch any official CG module to provision one). 60–90 minutes. A pen for notes — there's a lot.</p>
+        </div>
+      </div>
+
+      <h2 id="phases">Implementation in 10 phases</h2>
+      <ol style="columns:2; column-gap:2rem;">
+        <li><a href="#phase-1">Verify CG Cloud is enabled</a></li>
+        <li><a href="#phase-2">Set up record types and page layouts</a></li>
+        <li><a href="#phase-3">Create master data (stores, products, pricebooks)</a></li>
+        <li><a href="#phase-4">Build assessments &amp; KPIs</a></li>
+        <li><a href="#phase-5">Build action plan templates</a></li>
+        <li><a href="#phase-6">Configure users and permissions</a></li>
+        <li><a href="#phase-7">Run a complete visit</a></li>
+        <li><a href="#phase-8">Build dashboards</a></li>
+        <li><a href="#phase-9">Mobile setup</a></li>
+        <li><a href="#phase-10">Test &amp; deploy</a></li>
+      </ol>
+
+      <!-- PHASE 1 -->
+      <h2 id="phase-1">Phase 1 — Verify CG Cloud is enabled</h2>
+      <ol class="stepper">
+        <li>
+          <h4>Open Setup</h4>
+          <p>Top-right gear icon → Setup.</p>
+        </li>
+        <li>
+          <h4>Search "Consumer Goods Cloud"</h4>
+          <p>In Quick Find. You should see settings under <em>Consumer Goods Cloud</em>: <em>Retail Execution</em>, <em>Visit Settings</em>, <em>Action Plan Templates</em>.</p>
+          <p>If you don't see them, the org doesn't have the licence. Switch to a CG-enabled playground.</p>
+        </li>
+        <li>
+          <h4>Enable Retail Execution</h4>
+          <p>Setup → Retail Execution Settings → toggle to <em>Enabled</em>. Save.</p>
+        </li>
+        <li>
+          <h4>Verify objects appear</h4>
+          <p>Object Manager: search "Visit". You should see <em>Visit</em>, <em>VisitTask</em>, <em>RetailVisitKpi</em>, <em>RetailVisitKpiDefinition</em>, <em>AssessmentTask</em>, <em>AssessmentInd</em>, etc.</p>
+        </li>
+      </ol>
+
+      <!-- PHASE 2 -->
+      <h2 id="phase-2">Phase 2 — Record types and page layouts</h2>
+
+      <h3>2.1 Account record types</h3>
+      <p>You almost always want at least three Account record types:</p>
+
+      <table>
+        <thead><tr><th>Record Type</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td>Retail Store</td><td>The store the rep visits — has Visit-related lists</td></tr>
+          <tr><td>Chain HQ</td><td>The retailer's head office — holds master assortment / TPM agreements</td></tr>
+          <tr><td>Distributor / Wholesaler</td><td>Independent middle-tier in some markets</td></tr>
+        </tbody>
+      </table>
+
+      <ol class="stepper">
+        <li><h4>Object Manager → Account → Record Types → New</h4>
+          <p>Create "Retail Store". Assign to relevant profiles.</p>
+        </li>
+        <li><h4>Create matching page layouts</h4>
+          <p>"Retail Store Layout" should expose: Visit Frequency, Store Format, ShippingAddress, custom store-attributes.</p>
+        </li>
+        <li><h4>Add related lists</h4>
+          <p>On the Retail Store layout: Visits, Orders, Assessments, AccountProducts. Drop the irrelevant ones (Cases, Opportunities) unless the rep uses them.</p>
+        </li>
+      </ol>
+
+      <h3>2.2 Visit page layout</h3>
+      <p>Lay it out for the rep's day:</p>
+      <ul>
+        <li>Top: Account info (1-row card with name, address, contact, last visit date).</li>
+        <li>Mid: Tabs — Tasks, Assessments, Orders, KPIs, Photos.</li>
+        <li>Bottom: Notes, Next Visit suggestion.</li>
+      </ul>
+
+      <!-- PHASE 3 -->
+      <h2 id="phase-3">Phase 3 — Master data</h2>
+
+      <h3>3.1 Stores (Accounts)</h3>
+      <p>Create at minimum:</p>
+      <ul>
+        <li>1 Chain HQ ("Acme Markets HQ")</li>
+        <li>3 Retail Stores under it ("Acme #1", "#2", "#3"), with ParentId = HQ, ShippingAddress, OwnerId = your test rep user.</li>
+      </ul>
+
+      <h3>3.2 Products</h3>
+      <ul>
+        <li>Setup → Products → New (×5). Give them ProductCode, Family, IsActive=true.</li>
+        <li>Activate the standard pricebook: Setup → Pricebooks → Standard → Active.</li>
+        <li>Add a PricebookEntry for each product in the standard pricebook.</li>
+      </ul>
+
+      <h3>3.3 Assortment (optional but recommended)</h3>
+      <ul>
+        <li>App Launcher → Assortments → New: "Q1 Core 2026", AccountId = HQ, Active, dates this quarter.</li>
+        <li>Add 3 AssortmentProducts (mark 2 as mandatory).</li>
+      </ul>
+
+      <!-- PHASE 4 -->
+      <h2 id="phase-4">Phase 4 — Assessments and KPIs</h2>
+
+      <ol class="stepper">
+        <li>
+          <h4>Create AssessmentIndDefinitions</h4>
+          <p>Setup → CG Cloud → Assessment Indicator Definitions → New. Examples:</p>
+          <ul>
+            <li>"Brand X Cooler Facings" (Integer, range 0–20)</li>
+            <li>"Endcap Built?" (Boolean)</li>
+            <li>"Out-of-stock Count" (Integer)</li>
+            <li>"Price Tag Correct?" (Boolean)</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Group them with AssessmentTaskDefinitions</h4>
+          <p>"Cooler Audit" = facings + endcap + OOS. "Price Compliance" = price tag check.</p>
+        </li>
+        <li>
+          <h4>Create RetailVisitKpiDefinitions</h4>
+          <ul>
+            <li>"Cooler Compliance KPI" — Target: 8, Weight: 30</li>
+            <li>"OOS Score" — Target: 0, Weight: 20 (lower is better — flip the formula)</li>
+            <li>"Price Compliance" — Target: 100% correct, Weight: 50</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Build the rollup Flow</h4>
+          <p>Record-triggered Flow on AssessmentInd, after save. Aggregate child indicators per visit, upsert RetailVisitKpi with computed score.</p>
+        </li>
+      </ol>
+
+      <pre><code>// Example formula on a custom rollup field "Score_Pct__c" on RetailVisitKpi
+IF(
+  TargetValue__c = 0,
+  IF(ActualValue__c = 0, 100, 0),
+  MIN(ActualValue__c / TargetValue__c, 1) * 100
+)</code></pre>
+
+      <!-- PHASE 5 -->
+      <h2 id="phase-5">Phase 5 — Action Plan templates</h2>
+
+      <ol class="stepper">
+        <li>
+          <h4>Setup → Action Plan Templates → New</h4>
+          <p>"Standard Retail Visit". Target Entity: Visit. Active: yes.</p>
+        </li>
+        <li>
+          <h4>Add items in order</h4>
+          <ol>
+            <li>Greet manager (Task)</li>
+            <li>Cooler audit (Survey → links to AssessmentTaskDefinition "Cooler Audit")</li>
+            <li>Take photo of endcap (Task with file upload)</li>
+            <li>Check competitor pricing (Survey)</li>
+            <li>Place order (Order task)</li>
+            <li>Manager sign-off (Task)</li>
+          </ol>
+        </li>
+        <li>
+          <h4>Auto-attach to new Visits</h4>
+          <p>Record-triggered Flow on Visit (after insert): if RecordType = Retail Store, call <em>Create Action Plan</em> invocable action with the template above.</p>
+        </li>
+      </ol>
+
+      <!-- PHASE 6 -->
+      <h2 id="phase-6">Phase 6 — Users and permissions</h2>
+
+      <p>Create at least these permission sets — never assign rights via profile alone:</p>
+
+      <table>
+        <thead><tr><th>Permission Set</th><th>Grants</th><th>Assigned to</th></tr></thead>
+        <tbody>
+          <tr><td>CG Field Rep</td><td>CRUD on Visit, VisitTask, AssessmentInd, Order; Read on Product2, Account, Assortment</td><td>Reps</td></tr>
+          <tr><td>CG Sales Manager</td><td>Field Rep + Read all in territory + Approve orders</td><td>Managers</td></tr>
+          <tr><td>CG KAM</td><td>Field Rep + CRUD Promotion, PromotionAccount</td><td>Key account managers</td></tr>
+          <tr><td>CG Trade Marketing</td><td>CRUD Promotion, PromotionTier, PromotionChannel; Read Visit</td><td>Trade marketing team</td></tr>
+          <tr><td>CG Admin</td><td>All CG-related setup objects (definitions, templates)</td><td>Admins</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Sharing model</h3>
+      <ul>
+        <li><strong>Account</strong> — Private, role-based hierarchy. Reps see their stores, managers see their reps' stores.</li>
+        <li><strong>Visit</strong> — Controlled by parent Account.</li>
+        <li><strong>Order</strong> — Private; sharing rules can grant visibility to managers.</li>
+        <li><strong>Product2 / Assortment / Promotion</strong> — Public Read-Only.</li>
+      </ul>
+
+      <!-- PHASE 7 -->
+      <h2 id="phase-7">Phase 7 — End-to-end visit walkthrough</h2>
+
+      <p>This is the moment of truth. Run through it as the test rep user.</p>
+
+      <ol class="stepper">
+        <li><h4>Plan a Visit</h4>
+          <p>App Launcher → Visits → New. AccountId = Acme #1, PlannedVisitStartTime = today, OwnerId = your rep user. Save. Notice: an Action Plan auto-attaches.</p>
+        </li>
+        <li><h4>Start the Visit</h4>
+          <p>Open the Visit. Status: Planned → InProgress (a button or Quick Action). ActualStartTime stamps automatically (build that with a flow if not already).</p>
+        </li>
+        <li><h4>Complete tasks one by one</h4>
+          <p>Through the Action Plan: greet manager → run cooler audit → fill in 3 AssessmentInd values → take an endcap photo → check pricing → place order with 2 OrderItems → sign-off.</p>
+        </li>
+        <li><h4>Watch the KPI update</h4>
+          <p>As you save the AssessmentInds, your rollup Flow fires. Refresh the Visit page — the <em>Retail Visit KPIs</em> related list shows new scores.</p>
+        </li>
+        <li><h4>Submit the order</h4>
+          <p>From the Visit's Order related list, open the order, click <em>Submit</em>. Status moves to Submitted; if you wired up a platform event, it fires.</p>
+        </li>
+        <li><h4>End the Visit</h4>
+          <p>Status: InProgress → Complete. ActualEndTime stamps. Manager can review.</p>
+        </li>
+      </ol>
+
+      <div class="callout callout--tip">
+        <span class="material-symbols-outlined callout__icon">tips_and_updates</span>
+        <div class="callout__body">
+          <strong>If something doesn't work…</strong>
+          <p>Open Setup → Debug Logs, set the user to your test rep, run the visit again, then read the log. 90% of issues are missing FLS, missing rollup-flow active state, or a sharing rule blocking visibility.</p>
+        </div>
+      </div>
+
+      <!-- PHASE 8 -->
+      <h2 id="phase-8">Phase 8 — Dashboards</h2>
+
+      <p>Ship four dashboards minimum:</p>
+
+      <table>
+        <thead><tr><th>Dashboard</th><th>Audience</th><th>Components</th></tr></thead>
+        <tbody>
+          <tr><td>Field Rep Daily</td><td>Rep</td><td>Today's visits, open tasks, last 7-day score, top voids by store</td></tr>
+          <tr><td>Sales Manager</td><td>Manager</td><td>Score by rep, score by store, low-performers, overdue visits</td></tr>
+          <tr><td>Trade Marketing</td><td>Trade marketing</td><td>Active promos, execution rate, lift % vs forecast, claim cycle time</td></tr>
+          <tr><td>Executive</td><td>Director / VP</td><td>National Perfect-Store score, OOS heatmap, revenue per visit, YoY trend</td></tr>
+        </tbody>
+      </table>
+
+      <!-- PHASE 9 -->
+      <h2 id="phase-9">Phase 9 — Mobile setup</h2>
+
+      <ol class="stepper">
+        <li><h4>Configure Briefcase Builder</h4>
+          <p>Setup → Briefcase Builder → New: "CG Daily". Add objects with the filters from the <a href="mobile-offline.html">Mobile chapter</a>. Assign briefcase to the CG Field Rep permission set.</p>
+        </li>
+        <li><h4>Configure compact layouts</h4>
+          <p>Account, Visit, Order — keep them tight. Mobile shows the top fields prominently.</p>
+        </li>
+        <li><h4>Mobile actions</h4>
+          <p>On Visit: Quick Actions for "Start Visit", "End Visit", "New Order", "Take Photo". These appear as buttons in the mobile app.</p>
+        </li>
+        <li><h4>Test on a real device</h4>
+          <p>Install the CG Cloud Mobile app, log in as the rep user, sync, and run a visit offline. See the <a href="mobile-offline.html#try">Mobile chapter</a> for the test script.</p>
+        </li>
+      </ol>
+
+      <!-- PHASE 10 -->
+      <h2 id="phase-10">Phase 10 — Test and deploy</h2>
+
+      <h3>10.1 Test data strategy</h3>
+      <p>Don't ship without:</p>
+      <ul>
+        <li><strong>Apex test classes</strong> covering your rollup, void scanner, and order pricing logic. Aim for ≥ 90% coverage on critical Apex.</li>
+        <li><strong>Flow tests</strong> via the new Flow Test framework — at minimum: positive path, missing field, ineligible record.</li>
+        <li><strong>Sample data scripts</strong> to seed sandboxes — repeatable, idempotent (e.g., Apex anonymous scripts or CLI <code>data import</code>).</li>
+      </ul>
+
+      <h3>10.2 Deployment pipeline</h3>
+      <pre><code>Dev sandbox  ──►  Integration sandbox  ──►  UAT sandbox  ──►  Production
+   │                  │                       │                  │
+   declarative +      first integration       business-user      go-live
+   Apex changes       point with ERP /        sign-off           release window
+                      Maps / Image Rec</code></pre>
+
+      <p>Use a CI/CD tool (Salesforce DX + GitHub Actions / Copado / Gearset) — manual change sets at this scale break.</p>
+
+      <h3>10.3 Pre-go-live checklist</h3>
+      <ul>
+        <li>☐ All permission sets assigned to right users</li>
+        <li>☐ All flows active in Production</li>
+        <li>☐ Apex test coverage ≥ 90% for triggers and services</li>
+        <li>☐ Briefcase rolls out and syncs in &lt; 2 min on Wi-Fi</li>
+        <li>☐ ERP integration end-to-end test passed</li>
+        <li>☐ Reports & dashboards functional with real data</li>
+        <li>☐ Pilot run for at least 1 week with real reps</li>
+        <li>☐ Rollback plan documented (which features to disable if a critical bug surfaces)</li>
+        <li>☐ Support runbook: who handles what, on what schedule, with what tools</li>
+      </ul>
+
+      <h2 id="recap">Chapter recap</h2>
+      <div class="card card--accent">
+        <ul>
+          <li>Ten phases: enable → record types → master data → assessments → action plans → users → walkthrough → dashboards → mobile → deploy.</li>
+          <li>Always grant permissions via permission sets, never directly on profiles.</li>
+          <li>Ship dashboards on day one — they justify the investment to leadership.</li>
+          <li>Pilot before big-bang. Always.</li>
+          <li>Have a rollback plan. Production fires happen.</li>
+        </ul>
+      </div>
+
+      <div class="u-flex u-gap-2 u-mt-6" style="flex-wrap:wrap;">
+        <button class="btn btn--primary" data-mark-complete>Mark as complete</button>
+        <a class="btn btn--outline" href="architect-guide.html">Next: Architect Guide
+          <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+        </a>
+        <a class="btn btn--text" href="quiz.html#implementation">Take the chapter quiz</a>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div>Built as a learning project · Material Design 3 · Works offline (PWA)</div>
+    <div class="footer__nav">
+      <a href="index.html">Home</a>
+      <a href="data-model.html">Data Model</a>
+      <a href="architect-guide.html">Architect Guide</a>
+      <a href="quiz.html">Quizzes</a>
+      <a href="glossary.html">Glossary</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

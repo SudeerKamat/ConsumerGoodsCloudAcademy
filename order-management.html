@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1A56DB" />
+  <meta name="description" content="Order Management in CG Cloud: order types, Direct Store Delivery, Penny-Perfect Pricing, returns, and ERP integration." />
+  <title>Order Management — CG Cloud Academy</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A56DB'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='38' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="appbar">
+    <button class="appbar__menu-btn" aria-label="Open navigation"><span class="material-symbols-outlined">menu</span></button>
+    <a href="index.html" class="appbar__brand" style="text-decoration:none;">
+      <span class="appbar__brand-mark">CG</span><span>CG Cloud Academy</span>
+    </a>
+    <div class="appbar__spacer"></div>
+    <label class="appbar__search">
+      <span class="material-symbols-outlined" style="font-size:20px; color:var(--md-on-surface-muted);">search</span>
+      <input type="text" placeholder="Search topics… (press Enter)" aria-label="Search" />
+    </label>
+    <div class="appbar__progress">
+      <span class="material-symbols-outlined" style="font-size:18px;">trending_up</span>
+      <span>0% complete</span>
+    </div>
+  </header>
+
+  <div class="drawer-scrim"></div>
+
+  <div class="layout">
+    <aside class="drawer">
+      <div class="drawer__group-title">Get started</div>
+      <a class="drawer__link" href="index.html"><span class="material-symbols-outlined">home</span>Home<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="introduction.html"><span class="material-symbols-outlined">menu_book</span>Introduction<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Core concepts</div>
+      <a class="drawer__link" href="data-model.html"><span class="material-symbols-outlined">schema</span>Data Model<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="retail-execution.html"><span class="material-symbols-outlined">storefront</span>Retail Execution<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="visit-management.html"><span class="material-symbols-outlined">event_available</span>Visit Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="order-management.html"><span class="material-symbols-outlined">shopping_cart</span>Order Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="assortment.html"><span class="material-symbols-outlined">inventory_2</span>Assortment<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="promotions.html"><span class="material-symbols-outlined">local_offer</span>Trade Promotions<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Advanced</div>
+      <a class="drawer__link" href="mobile-offline.html"><span class="material-symbols-outlined">smartphone</span>Mobile & Offline<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="einstein.html"><span class="material-symbols-outlined">auto_awesome</span>Einstein for CG<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Hands-on</div>
+      <a class="drawer__link" href="implementation.html"><span class="material-symbols-outlined">build</span>Implementation<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="architect-guide.html"><span class="material-symbols-outlined">architecture</span>Architect Guide<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Practice</div>
+      <a class="drawer__link" href="trailhead.html"><span class="material-symbols-outlined">hiking</span>Trailhead</a>
+      <a class="drawer__link" href="quiz.html"><span class="material-symbols-outlined">quiz</span>Quizzes</a>
+      <a class="drawer__link" href="glossary.html"><span class="material-symbols-outlined">menu_book</span>Glossary</a>
+    </aside>
+
+    <main class="main">
+
+      <nav class="crumbs"><a href="index.html">Home</a><span>›</span>Order Management</nav>
+
+      <section class="page-hero">
+        <span class="page-hero__eyebrow">Chapter 5 · Intermediate</span>
+        <h1>Order Management</h1>
+        <p>Visits without orders are tourism. CG Cloud's order module lets reps capture orders in seconds — even offline — and price them down to the penny.</p>
+      </section>
+
+      <h2 id="overview">What changes vs standard Sales Cloud orders?</h2>
+      <p>CG Cloud uses the same <code>Order</code> and <code>OrderItem</code> objects as Sales Cloud, but adds three things:</p>
+
+      <ol>
+        <li><strong>Visit-aware orders.</strong> An order is usually placed during a visit; CG Cloud links them automatically.</li>
+        <li><strong>Penny-Perfect Pricing.</strong> A pricing engine that applies discounts, promotions, and contract pricing to every line — to the cent.</li>
+        <li><strong>Returns & deliveries.</strong> Native <code>ReturnOrder</code> and <code>ReturnOrderLineItem</code> support, plus DSD (Direct Store Delivery) hooks.</li>
+      </ol>
+
+      <div class="callout callout--memory">
+        <span class="material-symbols-outlined callout__icon">psychology</span>
+        <div class="callout__body">
+          <strong>Memory hook — "An order is the rep's payday"</strong>
+          <p>Visits are activity. Orders are revenue. KPIs measure shelf condition; commission and forecast measure orders. Both matter — but only orders show up on the financials.</p>
+        </div>
+      </div>
+
+      <h2 id="order-types">Two order patterns: Pre-sell vs DSD</h2>
+      <table>
+        <thead><tr><th></th><th>Pre-sell (Take Order)</th><th>Direct Store Delivery (DSD)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Who does it</strong></td><td>Sales rep visits, takes order, leaves</td><td>Driver shows up with truck</td></tr>
+          <tr><td><strong>When goods arrive</strong></td><td>1–3 days later, separate delivery</td><td>Immediately, off the truck</td></tr>
+          <tr><td><strong>Order status flow</strong></td><td>Draft → Submitted → Approved → Shipped → Delivered</td><td>Draft → Delivered → Invoiced (in one stop)</td></tr>
+          <tr><td><strong>Inventory check</strong></td><td>Warehouse stock</td><td>Truck inventory in real-time</td></tr>
+          <tr><td><strong>Industry examples</strong></td><td>Most CPG categories (food, household)</td><td>Beverage, snacks, fresh dairy</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Visualising the two flows</h3>
+<pre><code>PRE-SELL FLOW
+Visit ─► Order(Draft) ─► [Sync to ERP] ─► Order(Approved) ─► Delivery ─► Invoice
+
+DSD FLOW
+Visit ─► Order(Draft) ─► Confirm Truck Stock ─► Order(Delivered) ─► Invoice (printed on-site)</code></pre>
+
+      <h2 id="lifecycle">The Order lifecycle</h2>
+      <p>The standard <code>Order.Status</code> picklist gets extended with values for CG flows:</p>
+
+      <ul>
+        <li><strong>Draft</strong> — being built by the rep on mobile, often offline.</li>
+        <li><strong>Submitted</strong> — pushed to the server; pricing recalculated.</li>
+        <li><strong>Approved</strong> — passed credit/limit checks, sent to ERP.</li>
+        <li><strong>In Fulfilment</strong> — warehouse picking.</li>
+        <li><strong>Shipped / Delivered</strong> — out the door, or on the shelf (DSD).</li>
+        <li><strong>Invoiced</strong> — invoice document created and sent.</li>
+        <li><strong>Cancelled</strong> — at any stage before delivery.</li>
+      </ul>
+
+      <h2 id="penny-perfect">Penny-Perfect Pricing — the killer feature</h2>
+      <p>"Penny-Perfect" is Salesforce's name for an order pricing engine that produces the <em>exact</em> total a customer should pay, accounting for:</p>
+
+      <ul>
+        <li>List price (from <code>PricebookEntry</code>)</li>
+        <li>Customer-specific contract price</li>
+        <li>Tier discounts (buy more, pay less per unit)</li>
+        <li>Active trade promotions</li>
+        <li>Multi-promotion stacking rules</li>
+        <li>Taxes, deposit fees (e.g., bottle deposits)</li>
+        <li>Rounding rules per currency</li>
+      </ul>
+
+      <p>The engine runs in real-time as the rep adds/edits lines on the mobile app. It also runs again on the server when the order is submitted — to prevent stale-pricing exploits.</p>
+
+      <div class="callout callout--pro">
+        <span class="material-symbols-outlined callout__icon">workspace_premium</span>
+        <div class="callout__body">
+          <strong>Architect insight — pricing is a separate concern</strong>
+          <p>Pricing is the most volatile, most regulated, and most error-prone part of CG Cloud. <em>Don't bury pricing logic in triggers or random Flows.</em> Centralise it: either fully use Penny-Perfect (recommended), or build one Apex service class with clear inputs/outputs (Order, Account, Date) → outputs (line discounts, totals). Audit and version-control it.</p>
+        </div>
+      </div>
+
+      <h3>How an order line gets priced — the mental model</h3>
+<pre><code>ListPrice       (from PricebookEntry)
+  - Contract Discount   (Account-level pricing agreement)
+  - Volume Tier         (e.g., 5%+ at 100 cases)
+  - Active Promotions   (e.g., 10% off for Q3 push)
+  + Deposits / Fees     (bottle deposits, eco fees)
+  + Tax                 (jurisdictional)
+  ─────────────────────
+  = NetPriceUnit  ×  Quantity  =  LineTotal</code></pre>
+
+      <h2 id="returns">Returns — when product comes back</h2>
+      <p>Returns happen for damaged stock, expired product, or wrong-shipment errors. CG Cloud uses two standard objects:</p>
+
+      <div class="dm-diagram">
+        <div class="dm-object">
+          <div class="dm-object__title">ReturnOrder</div>
+          <div class="dm-object__field">AccountId <span>Lookup→Store</span></div>
+          <div class="dm-object__field">OriginalOrderId <span>Lookup→Order</span></div>
+          <div class="dm-object__field">Reason <span>Damaged/Expired/Wrong</span></div>
+          <div class="dm-object__field">Status <span>Submitted/Approved/Refunded</span></div>
+        </div>
+        <div class="dm-object">
+          <div class="dm-object__title">ReturnOrderLineItem</div>
+          <div class="dm-object__field">ReturnOrderId <span>Master-Detail</span></div>
+          <div class="dm-object__field">ProductId <span>Lookup</span></div>
+          <div class="dm-object__field">Quantity <span>Number</span></div>
+          <div class="dm-object__field">RefundAmount <span>Currency</span></div>
+        </div>
+      </div>
+
+      <p>Returns are <em>not</em> negative orders. Keep them separate so reporting on gross sales, returns, and net sales is clean.</p>
+
+      <h2 id="erp">ERP integration — the elephant in the room</h2>
+      <p>CG Cloud is the <em>system of engagement</em>. The <em>system of record</em> for orders, inventory, and finance is almost always SAP, Oracle, NetSuite, or Microsoft D365. Three integration patterns:</p>
+
+      <table>
+        <thead><tr><th>Pattern</th><th>Tech</th><th>When</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Real-time API</strong></td><td>Platform Events / Outbound Messages → MuleSoft → SAP</td><td>When stock or pricing must be authoritative from ERP.</td></tr>
+          <tr><td><strong>Batch sync</strong></td><td>Nightly Apex callouts or middleware ETL</td><td>Most common. Sufficient for daily order batches.</td></tr>
+          <tr><td><strong>File drop</strong></td><td>SFTP file write/read</td><td>Legacy ERPs, simple and reliable.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout--warning">
+        <span class="material-symbols-outlined callout__icon">warning</span>
+        <div class="callout__body">
+          <strong>Watch out for "double truth"</strong>
+          <p>If both Salesforce and ERP can change order data, you will get conflicts. <strong>Pick one source of truth per field.</strong> Common rule: Salesforce owns the order until "Submitted"; ERP owns it after. Update Salesforce read-only after submission.</p>
+        </div>
+      </div>
+
+      <h2 id="practice">Practice example: order entry on a Visit</h2>
+      <div class="card card--accent">
+        <p><strong>Scenario.</strong> A rep is on a Visit. They need to enter a 3-line order, see live pricing, and submit it.</p>
+
+        <p><strong>Configuration steps:</strong></p>
+        <ol>
+          <li>Make sure your store Account has a <code>Pricebook2Id</code> (the price list to use).</li>
+          <li>Create three <code>Product2</code>s and <code>PricebookEntry</code>s in your standard pricebook.</li>
+          <li>Add a Quick Action on Visit: "New Order" → creates Order with <code>AccountId</code> = Visit.AccountId, <code>EffectiveDate</code> = today, <code>VisitId__c</code> = current.</li>
+          <li>On the Order page, use the <em>Order Products</em> related list to add lines. Save.</li>
+        </ol>
+
+<pre><code>// Apex sketch — submit-and-price action
+public with sharing class OrderSubmitController {
+    @AuraEnabled
+    public static Order submit(Id orderId) {
+        Order o = [SELECT Id, Status FROM Order WHERE Id = :orderId];
+        if (o.Status != 'Draft') {
+            throw new AuraHandledException('Only draft orders can be submitted');
+        }
+        // 1. Run Penny-Perfect Pricing (real impl uses standard service)
+        PricingService.recalculate(orderId);
+        // 2. Credit / limit check
+        if (!CreditCheckService.passes(orderId)) {
+            throw new AuraHandledException('Credit check failed');
+        }
+        // 3. Move status forward
+        o.Status = 'Submitted';
+        update o;
+        // 4. Publish a platform event for the ERP integration to pick up
+        EventBus.publish(new Order_Submitted__e(OrderId__c = orderId));
+        return o;
+    }
+}</code></pre>
+
+        <p><strong>Try it.</strong> Submit the order. Verify the status changes and the platform event fires (Setup → Platform Events → Subscribers).</p>
+      </div>
+
+      <h2 id="advanced">Advanced patterns</h2>
+
+      <h3>Suggested order quantities</h3>
+      <p>Use store sales history (last 4 weeks) to <em>pre-fill</em> an order with quantities. Reps adjust rather than build from scratch — visits get 30% faster.</p>
+
+      <h3>Approval rules per channel</h3>
+      <p>Big-box orders &gt; $10k may need manager approval; convenience-store orders auto-approve. Use Approval Processes — declarative, audit-friendly.</p>
+
+      <h3>Field-level audit on price</h3>
+      <p>Enable Field Audit Trail on <code>OrderItem.UnitPrice</code> so every override is logged. Critical for regulated markets and post-audit disputes.</p>
+
+      <h3>Out-of-stock substitution</h3>
+      <p>If a SKU is out of stock at submit time, suggest a substitute SKU. Build with a Flow that runs on submit and checks <code>InventoryItem</code> against requested quantity.</p>
+
+      <h2 id="kpis">Order KPIs to track</h2>
+      <table>
+        <thead><tr><th>Metric</th><th>How</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Strike rate</td><td>% of visits that produce an order</td><td>Spot reps who only "audit" without selling.</td></tr>
+          <tr><td>Lines per order</td><td>Avg <code>OrderItem</code> count per <code>Order</code></td><td>Cross-sell opportunity.</td></tr>
+          <tr><td>Order accuracy</td><td>Returns / Orders</td><td>Are reps under-trained on stock?</td></tr>
+          <tr><td>Revenue per visit</td><td>SUM(OrderTotal) / COUNT(Visit)</td><td>Productivity benchmark.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="try">🛠️ Try in Salesforce</h2>
+      <ol class="stepper">
+        <li><h4>Activate the standard pricebook</h4><p>Setup → Pricebooks → Standard Price Book → activate.</p></li>
+        <li><h4>Create 3 products</h4><p>App Launcher → Products → New. Add to standard pricebook with prices.</p></li>
+        <li><h4>Open a Visit, create an Order from it</h4><p>Use the Quick Action you'll build, or create directly. Add 3 OrderItems.</p></li>
+        <li><h4>Submit & verify</h4><p>Status moves to Submitted. Total recalculated. Order shows on the Visit related list.</p></li>
+        <li><h4>Try a Return</h4><p>From the Order, click "Initiate Return" (or create ReturnOrder manually). Add one line.</p></li>
+      </ol>
+
+      <h2>Chapter recap</h2>
+      <div class="card card--accent">
+        <ul>
+          <li>CG Cloud reuses standard <code>Order</code> + <code>OrderItem</code>; adds Visit linkage, pricing engine, returns, DSD.</li>
+          <li>Pre-sell (most common) vs DSD (beverages, snacks) — different status flows.</li>
+          <li>Penny-Perfect Pricing centralises list / contract / promo / tax / fee math.</li>
+          <li>Returns use a separate object — keep them out of the orders table.</li>
+          <li>One source of truth per field across Salesforce ↔ ERP. Avoid the "double truth" trap.</li>
+        </ul>
+      </div>
+
+      <div class="u-flex u-gap-2 u-mt-6" style="flex-wrap:wrap;">
+        <button class="btn btn--primary" data-mark-complete>Mark as complete</button>
+        <a class="btn btn--outline" href="assortment.html">Next: Assortment Planning
+          <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+        </a>
+        <a class="btn btn--text" href="quiz.html#order-management">Take the chapter quiz</a>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div>Built as a learning project · Material Design 3 · Works offline (PWA)</div>
+    <div class="footer__nav">
+      <a href="index.html">Home</a>
+      <a href="data-model.html">Data Model</a>
+      <a href="architect-guide.html">Architect Guide</a>
+      <a href="quiz.html">Quizzes</a>
+      <a href="glossary.html">Glossary</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

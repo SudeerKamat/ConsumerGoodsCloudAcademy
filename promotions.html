@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1A56DB" />
+  <meta name="description" content="Trade Promotion Management in CG Cloud: planning, execution, claims, settlement, and lift measurement." />
+  <title>Trade Promotions — CG Cloud Academy</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A56DB'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='38' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="appbar">
+    <button class="appbar__menu-btn" aria-label="Open navigation"><span class="material-symbols-outlined">menu</span></button>
+    <a href="index.html" class="appbar__brand" style="text-decoration:none;">
+      <span class="appbar__brand-mark">CG</span><span>CG Cloud Academy</span>
+    </a>
+    <div class="appbar__spacer"></div>
+    <label class="appbar__search">
+      <span class="material-symbols-outlined" style="font-size:20px; color:var(--md-on-surface-muted);">search</span>
+      <input type="text" placeholder="Search topics… (press Enter)" aria-label="Search" />
+    </label>
+    <div class="appbar__progress">
+      <span class="material-symbols-outlined" style="font-size:18px;">trending_up</span>
+      <span>0% complete</span>
+    </div>
+  </header>
+
+  <div class="drawer-scrim"></div>
+
+  <div class="layout">
+    <aside class="drawer">
+      <div class="drawer__group-title">Get started</div>
+      <a class="drawer__link" href="index.html"><span class="material-symbols-outlined">home</span>Home<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="introduction.html"><span class="material-symbols-outlined">menu_book</span>Introduction<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Core concepts</div>
+      <a class="drawer__link" href="data-model.html"><span class="material-symbols-outlined">schema</span>Data Model<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="retail-execution.html"><span class="material-symbols-outlined">storefront</span>Retail Execution<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="visit-management.html"><span class="material-symbols-outlined">event_available</span>Visit Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="order-management.html"><span class="material-symbols-outlined">shopping_cart</span>Order Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="assortment.html"><span class="material-symbols-outlined">inventory_2</span>Assortment<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="promotions.html"><span class="material-symbols-outlined">local_offer</span>Trade Promotions<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Advanced</div>
+      <a class="drawer__link" href="mobile-offline.html"><span class="material-symbols-outlined">smartphone</span>Mobile & Offline<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="einstein.html"><span class="material-symbols-outlined">auto_awesome</span>Einstein for CG<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Hands-on</div>
+      <a class="drawer__link" href="implementation.html"><span class="material-symbols-outlined">build</span>Implementation<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="architect-guide.html"><span class="material-symbols-outlined">architecture</span>Architect Guide<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Practice</div>
+      <a class="drawer__link" href="trailhead.html"><span class="material-symbols-outlined">hiking</span>Trailhead</a>
+      <a class="drawer__link" href="quiz.html"><span class="material-symbols-outlined">quiz</span>Quizzes</a>
+      <a class="drawer__link" href="glossary.html"><span class="material-symbols-outlined">menu_book</span>Glossary</a>
+    </aside>
+
+    <main class="main">
+
+      <nav class="crumbs"><a href="index.html">Home</a><span>›</span>Trade Promotions</nav>
+
+      <section class="page-hero">
+        <span class="page-hero__eyebrow">Chapter 7 · Advanced</span>
+        <h1>Trade Promotion Management (TPM)</h1>
+        <p>CG manufacturers spend ~20% of revenue on trade promotions. Roughly half of that money is wasted because no one tracks the lift. TPM in CG Cloud is the cure.</p>
+      </section>
+
+      <h2 id="why">Why TPM matters</h2>
+      <p>"Trade promotions" are the deals manufacturers offer to retailers — discounts, slotting fees, off-shelf displays, scan-back rebates. They are <em>not</em> consumer-facing coupons (that's marketing). They're B2B incentives to push more product onto shelves and out the door.</p>
+
+      <div class="callout callout--memory">
+        <span class="material-symbols-outlined callout__icon">psychology</span>
+        <div class="callout__body">
+          <strong>Memory hook — TPM is "spend, push, measure, settle"</strong>
+          <p>Spend money to discount. Push retailer to display. Measure the lift in sales. Settle the bill (claims). Each step has its own object set in CG Cloud.</p>
+        </div>
+      </div>
+
+      <h2 id="lifecycle">The TPM lifecycle</h2>
+      <pre><code>PLAN ──► COMMIT ──► EXECUTE ──► CLAIM ──► SETTLE ──► EVALUATE
+  │         │           │          │          │           │
+  Budget   Tier         Promotion  Retailer   Finance     ROI / Lift
+  Forecast Account      ChannelExec submits   pays        analysis
+                                    invoice</code></pre>
+
+      <ol class="stepper">
+        <li><h4>1. Plan</h4><p>Trade marketing builds promotions: target accounts, products, dates, mechanic (e.g., 15% off case price), expected volume lift, expected spend.</p></li>
+        <li><h4>2. Commit</h4><p>KAM negotiates with retailer. Promotion approved by both sides. Budget reservation locked.</p></li>
+        <li><h4>3. Execute</h4><p>Retailer runs the promotion (display, in-store flyer, price markdown). Sales reps verify execution at visits.</p></li>
+        <li><h4>4. Claim</h4><p>Retailer submits a claim — "We sold X units, owe us Y dollars in scan-back." File backed by invoice.</p></li>
+        <li><h4>5. Settle</h4><p>Finance validates the claim, approves or disputes, then pays.</p></li>
+        <li><h4>6. Evaluate</h4><p>Compare actual sales lift vs forecast. Was the promotion ROI-positive? Feed insight into next plan cycle.</p></li>
+      </ol>
+
+      <h2 id="model">The TPM data model</h2>
+      <div class="dm-diagram">
+        <div class="dm-object">
+          <div class="dm-object__title">Promotion</div>
+          <div class="dm-object__field">Name <span>Text</span></div>
+          <div class="dm-object__field">StartDate / EndDate <span>Date</span></div>
+          <div class="dm-object__field">PlannedSpend <span>Currency</span></div>
+          <div class="dm-object__field">ActualSpend <span>Currency</span></div>
+          <div class="dm-object__field">PlannedLift % <span>Number</span></div>
+          <div class="dm-object__field">Status <span>Draft → Settled</span></div>
+        </div>
+        <div class="dm-object">
+          <div class="dm-object__title">PromotionChannel</div>
+          <div class="dm-object__field">PromotionId <span>Master-Detail</span></div>
+          <div class="dm-object__field">Channel <span>Off-shelf / TPR / Display</span></div>
+          <div class="dm-object__field">SpendAmount <span>Currency</span></div>
+        </div>
+        <div class="dm-object">
+          <div class="dm-object__title">PromotionTier</div>
+          <div class="dm-object__field">PromotionId <span>Lookup</span></div>
+          <div class="dm-object__field">DiscountType <span>Pct / Amt / Free Goods</span></div>
+          <div class="dm-object__field">Threshold <span>Quantity</span></div>
+          <div class="dm-object__field">DiscountValue <span>Number</span></div>
+        </div>
+        <div class="dm-object">
+          <div class="dm-object__title">Promotion Account</div>
+          <div class="dm-object__field">PromotionId <span>Lookup</span></div>
+          <div class="dm-object__field">AccountId <span>Lookup→Chain/Store</span></div>
+        </div>
+        <div class="dm-object">
+          <div class="dm-object__title">Promotion Product</div>
+          <div class="dm-object__field">PromotionId <span>Lookup</span></div>
+          <div class="dm-object__field">ProductId <span>Lookup</span></div>
+        </div>
+        <div class="dm-object">
+          <div class="dm-object__title">Claim</div>
+          <div class="dm-object__field">PromotionId <span>Lookup</span></div>
+          <div class="dm-object__field">AccountId <span>Lookup</span></div>
+          <div class="dm-object__field">ClaimAmount <span>Currency</span></div>
+          <div class="dm-object__field">Status <span>Submitted → Paid</span></div>
+        </div>
+      </div>
+
+      <h2 id="mechanics">Common promotion mechanics</h2>
+      <table>
+        <thead><tr><th>Mechanic</th><th>How it works</th><th>When to use</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Off-Invoice (OI)</strong></td><td>Discount taken at order entry</td><td>Simple, predictable; easiest to admin</td></tr>
+          <tr><td><strong>Scan-Back</strong></td><td>Retailer pays full price, claims back per unit sold</td><td>Pay only for actual sell-through, but trust required</td></tr>
+          <tr><td><strong>Bill-Back</strong></td><td>Lump sum invoiced after period</td><td>Display fees, slotting, listings</td></tr>
+          <tr><td><strong>BOGO</strong></td><td>Buy one, get one free (free goods)</td><td>Volume push without dropping list price</td></tr>
+          <tr><td><strong>TPR</strong> (Temporary Price Reduction)</td><td>Shelf price drop for a window</td><td>Consumer-visible, drives traffic</td></tr>
+          <tr><td><strong>Display</strong></td><td>Pay for premium location (endcap, gondola)</td><td>Visibility-driven categories</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="budgets">Budgets and accruals</h2>
+      <p>The hardest part of TPM isn't planning — it's <em>finance</em>. Two concepts you'll keep meeting:</p>
+
+      <ul>
+        <li><strong>Accrual.</strong> The expected cost of the promotion, recognised as an expense as sales happen. If you sell 1,000 cases and owe $1/case in scan-back, you accrue $1,000 — even if the cheque isn't cut yet.</li>
+        <li><strong>Settlement.</strong> When the retailer files a claim, you compare it against the accrual and reconcile any over- or under-spend.</li>
+      </ul>
+
+      <p>Build a <code>PromotionAccrual</code> object that stores the running accrual; recompute it on a schedule from posted orders during the promotion window.</p>
+
+      <h2 id="lift">Measuring lift — the math</h2>
+      <p>"Lift" = how much extra sold because of the promo, vs the baseline of normal sales.</p>
+
+      <pre><code>baseline_units    = avg(weekly units in last 4 weeks BEFORE promo)
+promo_period_units = sum(weekly units DURING promo)
+weeks             = duration of promo in weeks
+incremental       = promo_period_units − (baseline_units × weeks)
+lift_%            = incremental / (baseline_units × weeks) × 100
+roi               = (incremental × margin/unit − total_spend) / total_spend × 100</code></pre>
+
+      <div class="callout callout--warning">
+        <span class="material-symbols-outlined callout__icon">warning</span>
+        <div class="callout__body">
+          <strong>The cannibalisation trap</strong>
+          <p>If your "diet" SKU is on promo and shoppers buy diet instead of regular, your <em>category</em> didn't grow — you just shifted volume between your own SKUs. Always measure lift at <em>category</em> level, not just the promoted SKU.</p>
+        </div>
+      </div>
+
+      <h2 id="practice">Practice example: build a "BOGO Q1" promotion</h2>
+      <div class="card card--accent">
+        <p><strong>Scenario.</strong> Run a Buy-3-Get-1-Free on Brand X 12oz at all Walmart stores, Jan 15 – Feb 28, planned spend $50k.</p>
+
+        <p><strong>Configuration:</strong></p>
+        <ol>
+          <li>Create <code>Promotion</code>: Name = "BOGO Q1 Walmart", dates as above, PlannedSpend = 50000, Status = Draft.</li>
+          <li>Add <code>PromotionAccount</code>: AccountId = Walmart HQ.</li>
+          <li>Add <code>PromotionProduct</code>: ProductId = Brand X 12oz.</li>
+          <li>Add <code>PromotionTier</code>: DiscountType = Free Goods, Threshold = 3, DiscountValue = 1 (free unit).</li>
+          <li>Move Status to Approved → Active.</li>
+        </ol>
+
+        <p><strong>Wire it into pricing:</strong></p>
+<pre><code>// On Order submit, find applicable promotions and create order line discounts.
+public class PromotionEngine {
+  public static List&lt;OrderItem&gt; apply(Id orderId) {
+    Order o = [SELECT Id, AccountId, EffectiveDate FROM Order WHERE Id=:orderId];
+    List&lt;OrderItem&gt; lines = [SELECT Id, Product2Id, Quantity, UnitPrice, ListPrice
+                              FROM OrderItem WHERE OrderId=:orderId];
+
+    List&lt;Promotion&gt; active = [
+      SELECT Id, (SELECT DiscountType, Threshold, DiscountValue FROM PromotionTiers__r),
+             (SELECT ProductId FROM PromotionProducts__r)
+      FROM Promotion
+      WHERE Status = 'Active'
+        AND StartDate &lt;= :o.EffectiveDate
+        AND EndDate   &gt;= :o.EffectiveDate
+        AND Id IN (SELECT PromotionId FROM PromotionAccount WHERE AccountId = :o.AccountId)
+    ];
+
+    for (OrderItem li : lines) {
+      for (Promotion p : active) {
+        if (matches(p, li) && li.Quantity &gt;= getThreshold(p)) {
+          li.UnitPrice = computeDiscountedPrice(p, li);
+        }
+      }
+    }
+    update lines;
+    return lines;
+  }
+}</code></pre>
+      </div>
+
+      <h2 id="exec-tracking">Tracking execution at the store</h2>
+      <p>Promotions only deliver if retailers actually run them. CG Cloud lets you tie execution to <em>visits</em>:</p>
+
+      <ol>
+        <li>Create an <code>AssessmentIndDefinition</code>: "Endcap built for BOGO Q1?" (Yes/No).</li>
+        <li>Auto-add this as a VisitTask for every Visit during the promo window at Walmart stores.</li>
+        <li>Roll up "% of stores executing" → display on the Promotion record.</li>
+      </ol>
+
+      <p>This single feature is why CG companies pick Salesforce CG Cloud over standalone TPM tools — execution evidence is wired right into the promotion.</p>
+
+      <h2 id="claims">Claims management</h2>
+      <p>When the retailer submits a claim invoice for a scan-back or bill-back:</p>
+      <ol>
+        <li>Email-to-Case captures the invoice → creates a <code>Claim</code> record.</li>
+        <li>An auto-validation flow compares claim units against actual sales data (from ERP).</li>
+        <li>If within tolerance → auto-approve. If outside → route to KAM for dispute.</li>
+        <li>Approved claims push to ERP for payment.</li>
+      </ol>
+
+      <h2 id="advanced">Advanced patterns</h2>
+
+      <h3>Promotion templates</h3>
+      <p>Reusable bundles of tier + channel + execution survey. Lets trade marketing copy a working promo for a new account in 30 seconds.</p>
+
+      <h3>Conflict detection</h3>
+      <p>Two overlapping promos on the same SKU at the same retailer can cause double-discounting. Build a validation rule: on save, check if any active promotion overlaps in date/account/product.</p>
+
+      <h3>Pre/post forecast comparison</h3>
+      <p>At plan time, ML predicts a lift. At settle time, compare to actual. Feed the residual into the model — over time the forecasts get sharper. Einstein Discovery is a fit.</p>
+
+      <h3>Approval thresholds</h3>
+      <p>Promotions &lt; $5k auto-approve; &lt; $25k manager; &gt; $25k VP Sales. Approval Process with currency thresholds.</p>
+
+      <h2 id="kpis">TPM KPIs</h2>
+      <table>
+        <thead><tr><th>Metric</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Promo execution rate</td><td>% of stores actually running the promo</td></tr>
+          <tr><td>Plan vs actual spend</td><td>How accurate were the budgets?</td></tr>
+          <tr><td>Lift % (vs baseline)</td><td>Did sales actually grow?</td></tr>
+          <tr><td>ROI</td><td>Profit per $ spent</td></tr>
+          <tr><td>Claim cycle time</td><td>Days from claim received → paid</td></tr>
+          <tr><td>Disputed claim rate</td><td>Friction in retailer relationship</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="try">🛠️ Try in Salesforce</h2>
+      <ol class="stepper">
+        <li><h4>Verify TPM is enabled</h4><p>Setup → search "Promotion". You should see the Promotion object available. If not, your org may need TPM licensing.</p></li>
+        <li><h4>Create a Promotion</h4><p>App Launcher → Promotions → New. Fill required fields (name, dates, spend).</p></li>
+        <li><h4>Add a Tier and an Account</h4><p>Use related lists.</p></li>
+        <li><h4>Create a test order during the window</h4><p>Confirm the discount applied (manually or via your engine).</p></li>
+        <li><h4>Build a "Promo Lift" report</h4><p>Group orders by month, filter on promo SKUs, compare current vs prior period.</p></li>
+      </ol>
+
+      <h2>Chapter recap</h2>
+      <div class="card card--accent">
+        <ul>
+          <li>TPM lifecycle: Plan → Commit → Execute → Claim → Settle → Evaluate.</li>
+          <li>Six common mechanics: OI, Scan-Back, Bill-Back, BOGO, TPR, Display.</li>
+          <li>Always measure lift at <em>category</em> level to avoid the cannibalisation trap.</li>
+          <li>Tie execution evidence (assessment) to the promotion record.</li>
+          <li>Use Approval Processes for spend thresholds — declarative & auditable.</li>
+        </ul>
+      </div>
+
+      <div class="u-flex u-gap-2 u-mt-6" style="flex-wrap:wrap;">
+        <button class="btn btn--primary" data-mark-complete>Mark as complete</button>
+        <a class="btn btn--outline" href="mobile-offline.html">Next: Mobile & Offline
+          <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+        </a>
+        <a class="btn btn--text" href="quiz.html#promotions">Take the chapter quiz</a>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div>Built as a learning project · Material Design 3 · Works offline (PWA)</div>
+    <div class="footer__nav">
+      <a href="index.html">Home</a>
+      <a href="data-model.html">Data Model</a>
+      <a href="architect-guide.html">Architect Guide</a>
+      <a href="quiz.html">Quizzes</a>
+      <a href="glossary.html">Glossary</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

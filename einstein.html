@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1A56DB" />
+  <meta name="description" content="Einstein for Consumer Goods Cloud: shelf image recognition, visit recommendations, and forecasting." />
+  <title>Einstein for CG — CG Cloud Academy</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A56DB'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='38' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="appbar">
+    <button class="appbar__menu-btn" aria-label="Open navigation"><span class="material-symbols-outlined">menu</span></button>
+    <a href="index.html" class="appbar__brand" style="text-decoration:none;">
+      <span class="appbar__brand-mark">CG</span><span>CG Cloud Academy</span>
+    </a>
+    <div class="appbar__spacer"></div>
+    <label class="appbar__search">
+      <span class="material-symbols-outlined" style="font-size:20px; color:var(--md-on-surface-muted);">search</span>
+      <input type="text" placeholder="Search topics… (press Enter)" aria-label="Search" />
+    </label>
+    <div class="appbar__progress">
+      <span class="material-symbols-outlined" style="font-size:18px;">trending_up</span>
+      <span>0% complete</span>
+    </div>
+  </header>
+
+  <div class="drawer-scrim"></div>
+
+  <div class="layout">
+    <aside class="drawer">
+      <div class="drawer__group-title">Get started</div>
+      <a class="drawer__link" href="index.html"><span class="material-symbols-outlined">home</span>Home<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="introduction.html"><span class="material-symbols-outlined">menu_book</span>Introduction<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Core concepts</div>
+      <a class="drawer__link" href="data-model.html"><span class="material-symbols-outlined">schema</span>Data Model<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="retail-execution.html"><span class="material-symbols-outlined">storefront</span>Retail Execution<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="visit-management.html"><span class="material-symbols-outlined">event_available</span>Visit Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="order-management.html"><span class="material-symbols-outlined">shopping_cart</span>Order Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="assortment.html"><span class="material-symbols-outlined">inventory_2</span>Assortment<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="promotions.html"><span class="material-symbols-outlined">local_offer</span>Trade Promotions<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Advanced</div>
+      <a class="drawer__link" href="mobile-offline.html"><span class="material-symbols-outlined">smartphone</span>Mobile & Offline<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="einstein.html"><span class="material-symbols-outlined">auto_awesome</span>Einstein for CG<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Hands-on</div>
+      <a class="drawer__link" href="implementation.html"><span class="material-symbols-outlined">build</span>Implementation<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <a class="drawer__link" href="architect-guide.html"><span class="material-symbols-outlined">architecture</span>Architect Guide<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Practice</div>
+      <a class="drawer__link" href="trailhead.html"><span class="material-symbols-outlined">hiking</span>Trailhead</a>
+      <a class="drawer__link" href="quiz.html"><span class="material-symbols-outlined">quiz</span>Quizzes</a>
+      <a class="drawer__link" href="glossary.html"><span class="material-symbols-outlined">menu_book</span>Glossary</a>
+    </aside>
+
+    <main class="main">
+
+      <nav class="crumbs"><a href="index.html">Home</a><span>›</span>Einstein for CG</nav>
+
+      <section class="page-hero">
+        <span class="page-hero__eyebrow">Chapter 9 · Advanced</span>
+        <h1>Einstein for Consumer Goods Cloud</h1>
+        <p>The AI add-ons that turn CG Cloud from a "system of record" into a "system of recommendation". Image recognition, visit recommendations, and forecasting.</p>
+      </section>
+
+      <h2 id="overview">What's included</h2>
+      <p>Einstein for CG is a separately licensed bundle of AI features. The three you'll meet most:</p>
+
+      <table>
+        <thead><tr><th>Feature</th><th>What it does</th><th>Business value</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Image Recognition</strong></td><td>Auto-counts SKUs, facings, and price tags from a shelf photo</td><td>Cuts audit time from 15 min to 2 min per visit</td></tr>
+          <tr><td><strong>Visit Recommendations</strong></td><td>Suggests which stores to visit next, ranked by expected impact</td><td>Reps focus on stores with biggest payoff</td></tr>
+          <tr><td><strong>Forecasting / Discovery</strong></td><td>Predicts future sales, lift, and out-of-stocks</td><td>Sharper assortment + promo planning</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout--memory">
+        <span class="material-symbols-outlined callout__icon">psychology</span>
+        <div class="callout__body">
+          <strong>Memory hook — "See, suggest, predict"</strong>
+          <p><strong>See</strong> what's on the shelf (Image Recognition). <strong>Suggest</strong> where to go next (Visit Recommendations). <strong>Predict</strong> what will happen (Forecasting). All three feed back into the rep's mobile app.</p>
+        </div>
+      </div>
+
+      <h2 id="image-recognition">Image Recognition — the marquee feature</h2>
+      <p>The rep takes a photo of a shelf. The model returns:</p>
+      <ul>
+        <li><strong>SKUs detected</strong> — recognised products with confidence scores</li>
+        <li><strong>Facings count</strong> — how many of each SKU are visible</li>
+        <li><strong>Share of shelf</strong> — your brand's % vs total visible</li>
+        <li><strong>Out-of-stocks</strong> — empty shelf segments where SKUs <em>should</em> be</li>
+        <li><strong>Price tag OCR</strong> — what price the retailer is actually showing</li>
+      </ul>
+
+      <h3>How a single shelf photo flows through the system</h3>
+      <pre><code>1. Rep on mobile presses "Capture cooler"
+        ▼
+2. Photo uploaded (when online) to Image Recognition API
+        ▼
+3. Model returns JSON: { detections: [{sku, facings, x, y}, ...], emptyAreas: [...] }
+        ▼
+4. AssessmentInd records auto-created/updated:
+    - "Coke 12oz facings"  → 6
+    - "Sprite 12oz facings" → 0  (OOS!)
+    - "Brand X share %"     → 38%
+        ▼
+5. RetailVisitKpi rollup fires (your existing logic)
+        ▼
+6. Visit page now shows: KPI 76%, OOS alert, suggested re-order line</code></pre>
+
+      <div class="callout callout--pro">
+        <span class="material-symbols-outlined callout__icon">workspace_premium</span>
+        <div class="callout__body">
+          <strong>Architect insight — IR is a <em>data source</em>, not a UI</strong>
+          <p>The model's output is just structured data. Once it lands as <code>AssessmentInd</code>s, every downstream feature — KPIs, suggested orders, voids, dashboards — works <em>identically</em> to manual data entry. Don't build a special path for IR. Treat it as an alternative input.</p>
+        </div>
+      </div>
+
+      <h3>Setup at a high level</h3>
+      <ol class="stepper">
+        <li><h4>Train the model</h4><p>Provide annotated reference images of your products. Salesforce / model partner ingests these and trains a recognition model. Typically: a few hundred images per SKU, multiple angles.</p></li>
+        <li><h4>Map SKUs to products</h4><p>The model's output IDs map to your <code>Product2</code> records via an external ID.</p></li>
+        <li><h4>Configure the AssessmentIndDefinitions to populate</h4><p>Decide which questions auto-fill from the photo (facings, OOS, share-of-shelf).</p></li>
+        <li><h4>Wire the photo capture action on the Visit page</h4><p>"Capture cooler" → upload → results back → confirm screen for rep.</p></li>
+        <li><h4>Always show a "human-in-the-loop" confirm step</h4><p>The model is rarely 100% — let the rep correct outliers before save.</p></li>
+      </ol>
+
+      <h3>Limits to plan around</h3>
+      <ul>
+        <li>Recognition only sees what's <em>visible</em> — products behind others or sideways won't count.</li>
+        <li>Lighting matters. Train reps to take photos straight-on, with even light.</li>
+        <li>New SKUs require model retraining — plan a refresh cadence (e.g., quarterly).</li>
+        <li>API quotas / costs — every photo costs API calls. Don't auto-trigger on every photo; gate to "main shelf" photos only.</li>
+      </ul>
+
+      <h2 id="visit-recs">Visit Recommendations</h2>
+      <p>Salesforce's recommendation engine ranks stores by <em>expected uplift if visited this week</em>. It blends signals like:</p>
+      <ul>
+        <li>Time since last visit</li>
+        <li>Recent KPI trend (declining → priority)</li>
+        <li>Out-of-stocks reported</li>
+        <li>Promotion windows about to expire</li>
+        <li>Order-rate vs forecast</li>
+      </ul>
+
+      <p>The output is a ranked list per rep, surfaced in the mobile app's "Suggested Visits" section. The rep accepts → a Visit record is created with type "Recommended".</p>
+
+      <div class="callout callout--note">
+        <span class="material-symbols-outlined callout__icon">info</span>
+        <div class="callout__body">
+          <strong>Don't replace the schedule — augment it</strong>
+          <p>Reps still have a planned route. Recommendations <em>add</em> 1–2 high-impact stops, they don't override fixed weekly visits. Otherwise reps get whiplash and reject the system.</p>
+        </div>
+      </div>
+
+      <h2 id="forecast">Forecasting & Einstein Discovery</h2>
+      <p>Einstein Discovery (the more general AutoML tool) is often used in CG Cloud for two predictions:</p>
+
+      <ol>
+        <li><strong>Promotion lift forecast.</strong> "If we run BOGO Q1 at Walmart, expect +12% units (range 8–15%)." Trains on historical promotions + sell-through.</li>
+        <li><strong>Out-of-stock prediction.</strong> "Walmart #1234 is likely OOS on Coke 12oz by Wednesday." Drives proactive re-orders.</li>
+      </ol>
+
+      <p>Both are configured in Einstein Discovery as "Stories" — point at a dataset, choose the outcome, let it train, deploy as a prediction field on Promotion or AccountProduct.</p>
+
+      <h2 id="practice">Practice example: simulate IR with a Flow</h2>
+      <div class="card card--accent">
+        <p><strong>Scenario.</strong> You don't have Image Recognition licensed yet. Build a Flow that <em>mocks</em> the IR result so the downstream KPI rollup works the same. This is also a real pattern for testing.</p>
+
+        <p><strong>Implementation:</strong></p>
+        <ol>
+          <li>Create a screen Flow on Visit: "Photo Capture (Mock IR)".</li>
+          <li>Step 1: file upload screen (the photo — even though we're mocking).</li>
+          <li>Step 2: input fields for "Coke facings", "Sprite facings", "Empty areas".</li>
+          <li>Step 3: create <code>AssessmentInd</code> records for each, linked to the Visit.</li>
+          <li>The downstream KPI rollup fires automatically — no other changes needed.</li>
+        </ol>
+
+        <p><strong>Why this matters.</strong> When IR licence drops, you swap the input screen for an actual API call to the IR endpoint. Everything else — AssessmentInd creation, KPI rollup, dashboards — stays untouched. <em>That's the architectural payoff of treating IR as a data source.</em></p>
+      </div>
+
+      <h2 id="anti-patterns">Anti-patterns to avoid</h2>
+      <table>
+        <thead><tr><th>Mistake</th><th>What goes wrong</th></tr></thead>
+        <tbody>
+          <tr><td>Skipping human review of model output</td><td>1 wrong photo → 50 wrong AssessmentInds → rep loses trust forever</td></tr>
+          <tr><td>Letting AI "just decide" the rep's day</td><td>Reps feel surveilled, not supported. Adoption tanks.</td></tr>
+          <tr><td>Not retraining model after new SKU launch</td><td>Sales of the new SKU show as zero in audits. Embarrassing.</td></tr>
+          <tr><td>Showing predictions without confidence ranges</td><td>"Forecast = 1,234 units" implies certainty. Always show the range.</td></tr>
+          <tr><td>Auto-creating Visit records from a recommendation</td><td>Override rep's calendar. Always require accept tap.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="metrics">Track the AI itself</h2>
+      <p>Don't just deploy AI — measure it. Build dashboards on:</p>
+      <ul>
+        <li><strong>Acceptance rate</strong> of visit recommendations (% accepted vs shown)</li>
+        <li><strong>IR accuracy</strong> — sample 5% of audits, manual-count, compare</li>
+        <li><strong>Time-to-survey</strong> — average minutes to complete an assessment with vs without IR</li>
+        <li><strong>Forecast error</strong> — predicted vs actual lift, MAPE per promotion type</li>
+      </ul>
+
+      <h2 id="try">🛠️ Try in Salesforce</h2>
+      <ol class="stepper">
+        <li><h4>Build the mock IR Flow</h4><p>Walk through the practice example. End-to-end works without real IR.</p></li>
+        <li><h4>Spin up an Einstein Discovery story</h4><p>If your org has it: Discovery → New Story → use Visit + Order data as input. Train a model predicting <em>OrderTotal</em> per visit.</p></li>
+        <li><h4>Add a recommendation panel to the Visit page</h4><p>LWC or Lightning App Page tab showing "Suggested next stores" populated from a custom object. Mock the data initially.</p></li>
+        <li><h4>Measure</h4><p>Build a dashboard: number of suggested visits, % accepted, avg time saved on audits.</p></li>
+      </ol>
+
+      <h2>Chapter recap</h2>
+      <div class="card card--accent">
+        <ul>
+          <li>Einstein for CG = three add-ons: Image Recognition, Visit Recommendations, Forecasting.</li>
+          <li>Treat IR output as a structured data source — same as manual entry.</li>
+          <li>Always keep a human-in-the-loop review for AI outputs.</li>
+          <li>Recommendations augment the rep's schedule; they don't replace it.</li>
+          <li>Measure the AI itself (acceptance rate, accuracy, error) — don't just deploy it.</li>
+        </ul>
+      </div>
+
+      <div class="u-flex u-gap-2 u-mt-6" style="flex-wrap:wrap;">
+        <button class="btn btn--primary" data-mark-complete>Mark as complete</button>
+        <a class="btn btn--outline" href="implementation.html">Next: Implementation Guide
+          <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+        </a>
+        <a class="btn btn--text" href="quiz.html#einstein">Take the chapter quiz</a>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div>Built as a learning project · Material Design 3 · Works offline (PWA)</div>
+    <div class="footer__nav">
+      <a href="index.html">Home</a>
+      <a href="data-model.html">Data Model</a>
+      <a href="architect-guide.html">Architect Guide</a>
+      <a href="quiz.html">Quizzes</a>
+      <a href="glossary.html">Glossary</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
