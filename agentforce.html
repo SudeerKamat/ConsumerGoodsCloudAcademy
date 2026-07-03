@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0071e3" />
+  <meta name="description" content="Agentforce in Consumer Goods Cloud: what it is, high-value use cases, and a step-by-step implementation guide with actions and code." />
+  <title>Agentforce for CG — CG Cloud Academy</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-family='-apple-system,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="appbar" data-od-id="appbar">
+    <button class="appbar__menu-btn" aria-label="Open navigation"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="index.html" class="appbar__brand"><span class="appbar__brand-mark">CG</span><span>Cloud Academy</span></a>
+    <div class="appbar__spacer"></div>
+    <label class="appbar__search"><svg class="icon icon--sm" viewBox="0 0 24 24" style="color:var(--meta)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" placeholder="Search topics… (press Enter)" aria-label="Search topics" /></label>
+    <div class="appbar__progress" data-progress-text><b>0%</b> complete</div>
+  </header>
+  <div class="drawer-scrim"></div>
+  <div class="layout">
+    <aside class="drawer" data-od-id="sidebar"></aside>
+    <main class="main">
+      <nav class="crumbs"><a href="index.html">Overview</a><span>›</span>Agentforce for CG</nav>
+
+      <section class="page-hero">
+        <span class="page-hero__eyebrow">Advanced · AI</span>
+        <h1>Agentforce for Consumer Goods.</h1>
+        <p>Einstein predicts and detects; Agentforce <em>acts</em>. An Agentforce agent can prep a rep's visit, answer a store manager, surface voids, and draft an order — grounded in your real CG Cloud data, with guardrails you control.</p>
+      </section>
+
+      <h2 id="what" class="reveal">What Agentforce is <span class="chip chip--advanced" style="vertical-align:middle;">Concept</span></h2>
+      <p class="reveal">Agentforce is Salesforce's platform for building autonomous AI agents that reason over your data and take actions through tools you define. Unlike a chatbot that only replies, an agent can call a Flow or Apex method, read and write records (with permission), and hand off to a human when unsure.</p>
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>Layer</th><th>Does</th><th>In CG Cloud</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Einstein</strong></td><td>Predicts &amp; recognizes</td><td>Image recognition, forecasts, visit recommendations</td></tr>
+            <tr><td><strong>Agentforce</strong></td><td>Converses &amp; acts</td><td>Prep visits, answer questions, draft orders, explain KPIs</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout--note reveal">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <div class="callout__body">
+          <strong>Agents need connectivity</strong>
+          <p>Agentforce runs server-side against live data and an LLM — it does <em>not</em> run offline. Design it for planning and back-office moments (visit prep on Wi-Fi, manager review), and keep the in-store critical path on the offline app. See the <a href="mobile-offline-dev-guide.html">Developer Guide</a>.</p>
+        </div>
+      </div>
+
+      <h2 id="usecases" class="reveal">High-value use cases <span class="chip chip--core" style="vertical-align:middle;">ROI</span></h2>
+      <p class="reveal">Lead with value, not novelty. Each of these removes a repetitive task or surfaces an insight a rep would otherwise miss.</p>
+      <div class="card-grid full reveal" data-od-id="usecases">
+        <div class="feature-card" data-od-id="uc-prep">
+          <div class="feature-card__step">REP COPILOT</div>
+          <h4 style="margin-top:0;">Visit prep briefing</h4>
+          <p>"Summarize my next store." The agent returns last-visit outcome, open voids, live promotions, and the top 3 actions — in seconds instead of five taps.</p>
+        </div>
+        <div class="feature-card" data-od-id="uc-void">
+          <div class="feature-card__step">INSIGHT</div>
+          <h4 style="margin-top:0;">Void &amp; assortment Q&amp;A</h4>
+          <p>"Which must-stock SKUs are missing at Metro #204?" Natural-language answers grounded in assortment vs the last audit.</p>
+        </div>
+        <div class="feature-card" data-od-id="uc-order">
+          <div class="feature-card__step">ACTION</div>
+          <h4 style="margin-top:0;">Draft a replenishment order</h4>
+          <p>The agent proposes order lines from voids and history, then asks the rep to confirm before anything is submitted.</p>
+        </div>
+        <div class="feature-card" data-od-id="uc-promo">
+          <div class="feature-card__step">COMPLIANCE</div>
+          <h4 style="margin-top:0;">Promotion compliance check</h4>
+          <p>"Is the summer end-cap live across my route?" Rolls up recent assessment answers into one status.</p>
+        </div>
+        <div class="feature-card" data-od-id="uc-service">
+          <div class="feature-card__step">SERVICE</div>
+          <h4 style="margin-top:0;">Retailer service agent</h4>
+          <p>Answers store-manager questions — order status, delivery date, returns — without a human handoff for routine cases.</p>
+        </div>
+        <div class="feature-card" data-od-id="uc-kpi">
+          <div class="feature-card__step">ANALYTICS</div>
+          <h4 style="margin-top:0;">KPI explainer</h4>
+          <p>"Why did this store's Perfect Store score drop?" The agent traces the failing KPIs and the assessment answers behind them.</p>
+        </div>
+      </div>
+
+      <h2 id="anatomy" class="reveal">Anatomy of an agent</h2>
+      <div class="flow reveal" data-od-id="agent-flow">
+        <div class="flow__node"><b>Rep asks</b><span>"prep my next store"</span></div>
+        <div class="flow__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="flow__node"><b>Topic</b><span>Store Visit Prep</span></div>
+        <div class="flow__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="flow__node flow__node--accent"><b>Action + data</b><span>Get Store Voids</span></div>
+        <div class="flow__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="flow__node"><b>Grounded reply</b><span>summary + offer to act</span></div>
+      </div>
+      <p class="reveal">Four parts. Get these right and the agent behaves predictably.</p>
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>Part</th><th>What it is</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Topics</strong> <span class="chip" style="vertical-align:middle;">now "Subagents"</span></td><td>A job the agent can do ("Store Visit Prep"). Groups related actions and instructions. Renamed <strong>Subagents</strong> in Agent Builder as of April 2026.</td></tr>
+            <tr><td><strong>Actions</strong></td><td>The tools it can invoke — Flows, Apex invocable methods, prompt templates, standard record ops.</td></tr>
+            <tr><td><strong>Instructions</strong></td><td>Natural-language rules and guardrails: what to do, what never to do.</td></tr>
+            <tr><td><strong>Grounding</strong></td><td>The data it can read — CG records, knowledge, retrievers — so answers are factual, not invented.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout--note reveal" data-od-id="agentforce-source">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <div class="callout__body">
+          <strong>Verified against the Agentforce Developer Guide</strong>
+          <p>Custom actions are Apex classes annotated with <code>@InvocableMethod</code> (or Flows), and the <code>@InvocableVariable</code> descriptions are what let the agent understand each action. See the <a href="https://developer.salesforce.com/docs/ai/agentforce/guide/agent-invocablemethod.html" target="_blank" rel="noopener">Agentforce Developer Guide</a>. API/field names in the sample are illustrative — confirm against your org.</p>
+        </div>
+      </div>
+
+      <h2 id="implement" class="reveal">Step-by-step implementation <span class="chip chip--dev" style="vertical-align:middle;">Hands-on</span></h2>
+      <ol class="stepper reveal" data-od-id="impl-steps">
+        <li><h4>Enable Agentforce &amp; generative AI</h4><p>Setup → turn on Agentforce and Einstein generative features; accept the AI terms and confirm your data-use settings.</p></li>
+        <li><h4>Create the agent</h4><p>Agent Builder → New Agent. For field reps choose an internal (employee-facing) agent; for retailer self-service choose a service agent.</p></li>
+        <li><h4>Define a Topic (Subagent)</h4><p>Add a topic like <em>Store Visit Prep</em> with a clear scope statement so the agent knows when it applies. In Agent Builder this is now labelled a <strong>Subagent</strong> (renamed April 2026); it behaves the same.</p></li>
+        <li><h4>Add Actions</h4><p>Attach a Flow or Apex invocable method as a tool. Below is an Apex action that returns a store's voids.</p>
+          <div class="codeblock" data-od-id="code-apex">
+            <div class="codeblock__bar"><span>GetStoreVoids.cls · invocable action</span>
+              <button class="copy-btn" type="button"><svg class="icon icon--sm" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-label>Copy</span></button>
+            </div>
+            <pre><code>public with sharing class GetStoreVoids {
+  public class Request {
+    @InvocableVariable(required=true) public Id storeId;   // RetailStore Id
+  }
+  public class Result {
+    @InvocableVariable public Integer voidCount;
+    @InvocableVariable public String summary;
+  }
+
+  @InvocableMethod(label='Get Store Voids'
+      description='Must-stock SKUs missing from a store shelf')
+  public static List&lt;Result&gt; run(List&lt;Request&gt; reqs) {
+    List&lt;Result&gt; out = new List&lt;Result&gt;();
+    for (Request r : reqs) {
+      Set&lt;Id&gt; mustStock = new Set&lt;Id&gt;();
+      for (StoreProduct sp : [SELECT ProductId FROM StoreProduct
+                              WHERE RetailStoreId = :r.storeId]) {
+        mustStock.add(sp.ProductId);
+      }
+      // subtract SKUs found on shelf via visit KPIs (illustrative)
+      for (RetailVisitKpi k : [SELECT ProductId FROM RetailVisitKpi
+                               WHERE Visit.RetailStoreId = :r.storeId
+                               AND Type = 'Facing' AND ActualIntegerValue &gt; 0]) {
+        mustStock.remove(k.ProductId);
+      }
+      Result res = new Result();
+      res.voidCount = mustStock.size();
+      res.summary = mustStock.isEmpty()
+        ? 'No voids — shelf matches assortment.'
+        : mustStock.size() + ' must-stock SKUs are missing.';
+      out.add(res);
+    }
+    return out;
+  }
+}</code></pre>
+          </div>
+        </li>
+        <li><h4>Write instructions &amp; guardrails</h4><p>Tell the agent how to behave. Be explicit about confirmation and honesty.</p>
+          <div class="codeblock" data-od-id="code-instructions">
+            <div class="codeblock__bar"><span>Topic: Store Visit Prep · instructions</span>
+              <button class="copy-btn" type="button"><svg class="icon icon--sm" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-label>Copy</span></button>
+            </div>
+            <pre><code>When a rep names or opens a Visit:
+  - Summarize the store's last visit, open voids, and live promotions.
+  - Use the "Get Store Voids" action for missing SKUs — never estimate.
+  - Offer to draft a replenishment order, but NEVER submit it without
+    an explicit "yes" from the rep.
+  - If asked for data you cannot access, say so plainly. Do not guess.
+  - Keep answers under 4 sentences unless asked for detail.</code></pre>
+          </div>
+        </li>
+        <li><h4>Ground it in CG data</h4><p>Grant the agent access to Visit, RetailStore, StoreProduct, and Order, and add a retriever for any knowledge articles. Grounding is what keeps answers factual.</p></li>
+        <li><h4>Test in Agent Builder</h4><p>Use the built-in conversation preview. Ask real questions ("prep me for Metro #204"), confirm it calls the right action and respects the guardrails.</p></li>
+        <li><h4>Surface it to users</h4><p>Add the agent to the relevant Lightning app / record page for managers and reps. Remember it needs connectivity, so place it on planning and review surfaces, not the offline in-store path.</p></li>
+        <li><h4>Monitor &amp; iterate</h4><p>Use Agentforce analytics to watch action success, deflection, and escalations. Tighten instructions and add actions based on real transcripts.</p></li>
+      </ol>
+
+      <div class="callout callout--warning reveal">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 9v5M12 17h.01"/></svg>
+        <div class="callout__body">
+          <strong>Guardrails are not optional</strong>
+          <p>An agent that can write records must never take an irreversible action without confirmation, and must respect the running user's sharing and field-level security. Scope its permission set tightly and log what it does.</p>
+        </div>
+      </div>
+
+      <div class="callout callout--pro reveal">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6z"/></svg>
+        <div class="callout__body">
+          <strong>Start with one topic</strong>
+          <p>Ship one high-value topic (Visit Prep) to a pilot group, prove the value, then expand. A narrow agent that nails one job beats a broad one that half-does ten. Field names above are illustrative — verify object and field API names against your org.</p>
+        </div>
+      </div>
+
+      <h2 id="recap" class="reveal">Recap</h2>
+      <div class="card reveal" data-od-id="recap">
+        <ul style="margin-bottom:0;">
+          <li>Agentforce <em>acts</em>; Einstein <em>predicts</em>. Use them together.</li>
+          <li>Agents are Topics + Actions + Instructions + Grounding.</li>
+          <li>Lead with value use cases: visit prep, void Q&amp;A, order drafting, KPI explainers.</li>
+          <li>Actions are Flows or Apex invocable methods grounded in CG data.</li>
+          <li>It needs connectivity — pair it with, don't replace, the offline app.</li>
+          <li>Guardrails + confirmation + tight permissions are mandatory.</li>
+        </ul>
+      </div>
+
+      <hr />
+      <div class="btn-row">
+        <a class="btn btn--primary" href="mobile-offline-dev-guide.html">Next: Offline Dev Guide
+          <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn--text" href="einstein.html">Back to Einstein</a>
+      </div>
+    </main>
+  </div>
+  <footer class="footer">
+    <div>A hands-on learning project · Redesigned in the Apple visual system · Not affiliated with Salesforce, Inc.</div>
+    <div class="footer__nav"><a href="index.html">Overview</a><a href="foundations.html">Foundations</a><a href="mobile-offline-dev-guide.html">Developer Guide</a></div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

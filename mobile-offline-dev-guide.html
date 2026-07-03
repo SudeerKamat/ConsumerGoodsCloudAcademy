@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0071e3" />
+  <meta name="description" content="Salesforce Mobile Offline Developer Guide for Consumer Goods Cloud: the offline stack, LWC Offline, MobileSync, conflict handling, and a full end-to-end use case with steps and code." />
+  <title>Mobile Offline Developer Guide — CG Cloud Academy</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-family='-apple-system,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="appbar" data-od-id="appbar">
+    <button class="appbar__menu-btn" aria-label="Open navigation"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="index.html" class="appbar__brand"><span class="appbar__brand-mark">CG</span><span>Cloud Academy</span></a>
+    <div class="appbar__spacer"></div>
+    <label class="appbar__search">
+      <svg class="icon icon--sm" viewBox="0 0 24 24" style="color:var(--meta)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="text" placeholder="Search topics… (press Enter)" aria-label="Search topics" />
+    </label>
+    <div class="appbar__progress" data-progress-text><b>0%</b> complete</div>
+  </header>
+
+  <div class="drawer-scrim"></div>
+
+  <div class="layout">
+    <aside class="drawer" data-od-id="sidebar">
+      <div class="drawer__group-title">Start here</div>
+      <a class="drawer__link" href="index.html"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Overview</a>
+      <div class="drawer__group-title">Learn</div>
+      <a class="drawer__link" href="foundations.html"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 3v16"/></svg>Foundations</a>
+      <a class="drawer__link" href="mobile-offline.html"><svg class="icon" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>Mobile &amp; Offline</a>
+      <div class="drawer__group-title">Build</div>
+      <a class="drawer__link" href="mobile-offline-dev-guide.html"><svg class="icon" viewBox="0 0 24 24"><path d="m8 16-4-4 4-4"/><path d="m16 8 4 4-4 4"/><path d="m13 4-2 16"/></svg>Offline Dev Guide</a>
+    </aside>
+
+    <main class="main">
+      <nav class="crumbs"><a href="index.html">Overview</a><span>›</span>Mobile Offline Developer Guide</nav>
+
+      <aside class="toc" aria-label="On this page">
+        <div class="toc__title">On this page</div>
+        <a href="#stack">The offline stack</a>
+        <a href="#choose">Which API</a>
+        <a href="#prereqs">Prerequisites</a>
+        <a href="#usecase">End-to-end use case</a>
+        <a href="#conflict">Conflict handling</a>
+        <a href="#test">Testing offline</a>
+        <a href="#ref">API reference</a>
+      </aside>
+
+      <section class="page-hero">
+        <span class="page-hero__eyebrow">Track 03 · Developer</span>
+        <h1>Salesforce Mobile Offline Developer Guide.</h1>
+        <p>How to build a CG Cloud field experience that fully works with no signal — the offline stack explained, the decision between LWC Offline and MobileSync, then one complete use case built step by step with code.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#usecase">Jump to the build
+            <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- ============ STACK ============ -->
+      <div class="callout callout--note reveal" data-od-id="offline-source">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <div class="callout__body">
+          <strong>Verified against the Mobile &amp; Offline Developer Guide</strong>
+          <p>The draft-queue model here matches Salesforce docs: an offline create/edit/delete is recorded as a <strong>draft</strong> queued on the device and synced when connectivity returns, with the platform handling operation order and conflicts. See the <a href="https://developer.salesforce.com/docs/atlas.en-us.mobile_offline.meta/mobile_offline/intro.htm" target="_blank" rel="noopener">Mobile and Offline Developer Guide</a>. Method signatures are illustrative — confirm current APIs there.</p>
+        </div>
+      </div>
+
+      <h2 id="stack" class="reveal">The offline stack</h2>
+      <p class="reveal">Salesforce offers three layers. Most CG projects combine the first two; the third is only for fully custom apps.</p>
+      <div class="card-grid full reveal" data-od-id="stack-cards">
+        <div class="feature-card" data-od-id="stack-briefcase">
+          <div class="feature-card__step">DECLARATIVE</div>
+          <h4 style="margin-top:0;">Briefcase Builder</h4>
+          <p>Primes (pre-downloads) records to the device by object + filter. No code. This is what fills your offline cache so wire adapters have data to read.</p>
+        </div>
+        <div class="feature-card" data-od-id="stack-lwc">
+          <div class="feature-card__step">LOW-CODE</div>
+          <h4 style="margin-top:0;">LWC Offline</h4>
+          <p>Lightning web components running inside the Salesforce / CG mobile app. The UI API wire adapters (<code>getRecord</code>, <code>createRecord</code>) are draft-aware and queue writes offline.</p>
+        </div>
+        <div class="feature-card" data-od-id="stack-sdk">
+          <div class="feature-card__step">PRO-CODE</div>
+          <h4 style="margin-top:0;">Mobile SDK + MobileSync</h4>
+          <p>SmartStore soups on device with explicit <code>syncUp</code> / <code>syncDown</code> and merge modes. For custom native / hybrid apps you build and ship yourself.</p>
+        </div>
+      </div>
+
+      <div class="callout callout--note reveal">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <div class="callout__body">
+          <strong>The rule that trips up every new offline dev</strong>
+          <p><strong>Apex does not run offline.</strong> An <code>@AuraEnabled</code> Apex call needs a live connection. Anything the rep must do offline has to go through the offline-capable UI API wire adapters (LWC Offline) or MobileSync soups — never an imperative Apex call. Push server logic into record-triggered Flow / Apex triggers that fire on <em>sync</em>.</p>
+        </div>
+      </div>
+
+      <!-- ============ CHOOSE ============ -->
+      <h2 id="choose" class="reveal">Which API do I use?</h2>
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>You want to…</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td>Pre-download the rep's stores, visits, and products</td><td>Briefcase Builder (declarative)</td></tr>
+            <tr><td>Read/write CG records from a custom screen inside the CG mobile app</td><td>LWC Offline + UI API wire adapters</td></tr>
+            <tr><td>Query many records with relationships, offline</td><td><code>graphql</code> wire adapter (offline-primed)</td></tr>
+            <tr><td>Ship your own native app with full sync control</td><td>Mobile SDK + MobileSync</td></tr>
+            <tr><td>Run business logic after data returns to the server</td><td>Record-triggered Flow / Apex trigger (on sync)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ============ PREREQS ============ -->
+      <h2 id="prereqs" class="reveal">Prerequisites</h2>
+      <ol class="stepper reveal" data-od-id="prereqs">
+        <li><h4>An org with CG Cloud + offline enabled</h4><p>Setup → <em>Salesforce Mobile App</em> / <em>Briefcase Builder</em> available; the CG managed package installed.</p></li>
+        <li><h4>Salesforce CLI &amp; a project</h4><p>Install the CLI, then create a DX project scaffold.</p></li>
+        <li><h4>The mobile app on a device</h4><p>Consumer Goods Cloud Offline (or Salesforce Mobile) from the App Store / Google Play, logged into your org.</p></li>
+      </ol>
+      <div class="codeblock reveal" data-od-id="cli-setup">
+        <div class="codeblock__bar"><span>bash · scaffold the project</span>
+          <button class="copy-btn" type="button"><svg class="icon icon--sm" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-label>Copy</span></button>
+        </div>
+        <pre><code>sf project generate --name cg-offline-visit
+cd cg-offline-visit
+
+# authorize your CG-enabled org
+sf org login web --alias cgOrg --set-default
+
+# create the component we'll build
+sf lightning generate component --type lwc \
+  --name visitSurvey --output-dir force-app/main/default/lwc</code></pre>
+      </div>
+
+      <!-- ============ USE CASE ============ -->
+      <h2 id="usecase" class="reveal">End-to-end use case: an offline Visit Survey + Quick Order</h2>
+      <div class="callout callout--tip reveal">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+        <div class="callout__body">
+          <strong>What we're building</strong>
+          <p>A rep opens a Visit inside the CG mobile app with no signal. They answer three assessment questions, snap a shelf photo, and place a 2-line replenishment order. Everything saves as a local draft and syncs automatically when signal returns — no data loss, no Apex.</p>
+        </div>
+      </div>
+
+      <ol class="stepper reveal" data-od-id="usecase-steps">
+
+        <li><h4>Prime the data with a Briefcase</h4>
+          <p>The LWC can only read what's on the device. Create a briefcase so the rep's visits, assessment tasks, products, and pricebook are downloaded before they go offline.</p>
+          <ul>
+            <li>Setup → Briefcase Builder → New → "CG Visit Survey".</li>
+            <li>Add <code>Visit</code> filtered <code>OwnerId = $User.Id AND PlannedStart = NEXT_N_DAYS:7</code>, include child <code>AssessmentTask</code>.</li>
+            <li>Add <code>Product2 (IsActive = true)</code> and <code>PricebookEntry</code> as reference data.</li>
+            <li>Assign to the <em>Field Rep</em> permission set.</li>
+          </ul>
+        </li>
+
+        <li><h4>Read the Visit &amp; its tasks (offline-primed wire)</h4>
+          <p>Use the UI API wire adapters. Because the records were primed, <code>getRecord</code> resolves from the device cache with no connection.</p>
+          <div class="codeblock" data-od-id="code-read">
+            <div class="codeblock__bar"><span>visitSurvey.js · read</span>
+              <button class="copy-btn" type="button"><svg class="icon icon--sm" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-label>Copy</span></button>
+            </div>
+            <pre><code>import { LightningElement, api, wire } from 'lwc';
+import { getRecord, getFieldValue } from 'lightning/uiRecordApi';
+import STATUS from '@salesforce/schema/Visit.Status__c';
+import STORE  from '@salesforce/schema/Visit.Account.Name';
+
+export default class VisitSurvey extends LightningElement {
+  @api recordId;                 // the Visit Id, passed by the page
+  visit;
+
+  @wire(getRecord, { recordId: '$recordId', fields: [STATUS, STORE] })
+  wiredVisit({ data, error }) {
+    if (data) this.visit = data;   // served from the offline cache
+    if (error) this.error = error;
+  }
+
+  get storeName() { return getFieldValue(this.visit, STORE); }
+}</code></pre>
+          </div>
+        </li>
+
+        <li><h4>Save answers as offline-safe drafts</h4>
+          <p><code>createRecord</code> and <code>updateRecord</code> queue a <strong>draft</strong> when offline and return immediately (optimistic save). The draft carries a temporary client id until sync assigns the real one.</p>
+          <div class="codeblock" data-od-id="code-write">
+            <div class="codeblock__bar"><span>visitSurvey.js · write (draft-aware)</span>
+              <button class="copy-btn" type="button"><svg class="icon icon--sm" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-label>Copy</span></button>
+            </div>
+            <pre><code>import { createRecord } from 'lightning/uiRecordApi';
+import ANSWER_OBJ from '@salesforce/schema/AssessmentTask';
+
+async saveAnswer(taskId, value) {
+  const fields = { AssessmentTaskDefinitionId: taskId, ResponseValue__c: value };
+  try {
+    // Offline: resolves instantly and enqueues a draft.
+    // Online: writes straight through.
+    const rec = await createRecord({ apiName: ANSWER_OBJ.objectApiName, fields });
+    this.markSaved(taskId, rec.id);
+  } catch (e) {
+    this.showToast('Saved locally — will sync', 'info');
+  }
+}</code></pre>
+          </div>
+        </li>
+
+        <li><h4>Show a live sync / draft indicator</h4>
+          <p>Reps must trust that their work is safe. Detect connectivity and draft state so the UI can say "Saved locally · 3 pending".</p>
+          <div class="codeblock" data-od-id="code-status">
+            <div class="codeblock__bar"><span>visitSurvey.js · status</span>
+              <button class="copy-btn" type="button"><svg class="icon icon--sm" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-label>Copy</span></button>
+            </div>
+            <pre><code>// getRecord returns a `drafts` node when a record has unsynced edits
+import { getRecordNotifyChange } from 'lightning/uiRecordApi';
+
+get isOffline() { return !navigator.onLine; }
+
+connectedCallback() {
+  window.addEventListener('online',  () => this.onReconnect());
+  window.addEventListener('offline', () => (this.pending = true));
+}
+
+onReconnect() {
+  // Force the wire adapters to re-fetch once we are back online
+  getRecordNotifyChange([{ recordId: this.recordId }]);
+  this.pending = false;
+}</code></pre>
+          </div>
+        </li>
+
+        <li><h4>Place the quick order (Order + OrderItems)</h4>
+          <p>Same draft-aware pattern, chained: create the parent <code>Order</code>, then its <code>OrderItem</code> lines. Offline, the child references the parent's client id and the platform re-parents them at sync.</p>
+          <div class="codeblock" data-od-id="code-order">
+            <div class="codeblock__bar"><span>visitSurvey.js · quick order</span>
+              <button class="copy-btn" type="button"><svg class="icon icon--sm" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-label>Copy</span></button>
+            </div>
+            <pre><code>async placeOrder(accountId, lines) {
+  const order = await createRecord({
+    apiName: 'Order',
+    fields: { AccountId: accountId, Status: 'Draft', EffectiveDate: today() }
+  });
+  for (const line of lines) {
+    await createRecord({
+      apiName: 'OrderItem',
+      fields: {
+        OrderId: order.id,               // client id while offline
+        Product2Id: line.productId,
+        Quantity: line.qty,
+        UnitPrice: line.price
+      }
+    });
+  }
+  this.showToast('Order queued — syncs on reconnect', 'success');
+}</code></pre>
+          </div>
+        </li>
+
+        <li><h4>Expose the component to the mobile page</h4>
+          <p>The meta file must target the mobile app record page. Without <code>lightning__RecordPage</code> the component never appears offline.</p>
+          <div class="codeblock" data-od-id="code-meta">
+            <div class="codeblock__bar"><span>visitSurvey.js-meta.xml</span>
+              <button class="copy-btn" type="button"><svg class="icon icon--sm" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-label>Copy</span></button>
+            </div>
+            <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata"&gt;
+  &lt;apiVersion&gt;61.0&lt;/apiVersion&gt;
+  &lt;isExposed&gt;true&lt;/isExposed&gt;
+  &lt;targets&gt;
+    &lt;target&gt;lightning__RecordPage&lt;/target&gt;
+  &lt;/targets&gt;
+  &lt;targetConfigs&gt;
+    &lt;targetConfig targets="lightning__RecordPage"&gt;
+      &lt;objects&gt;&lt;object&gt;Visit&lt;/object&gt;&lt;/objects&gt;
+    &lt;/targetConfig&gt;
+  &lt;/targetConfigs&gt;
+&lt;/LightningComponentBundle&gt;</code></pre>
+          </div>
+        </li>
+
+        <li><h4>Deploy &amp; add to the Visit page</h4>
+          <div class="codeblock" data-od-id="code-deploy">
+            <div class="codeblock__bar"><span>bash · deploy + assign</span>
+              <button class="copy-btn" type="button"><svg class="icon icon--sm" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-label>Copy</span></button>
+            </div>
+            <pre><code>sf project deploy start --source-dir force-app --target-org cgOrg
+
+# then in the org: Setup -> Object Manager -> Visit -> Lightning Record Pages
+# drag "visitSurvey" onto the mobile page layout and Activate.</code></pre>
+          </div>
+        </li>
+
+        <li><h4>Verify the offline round trip</h4>
+          <p>On the device: sync the briefcase on Wi-Fi, enable airplane mode, open a Visit, answer questions, place the order, then re-enable signal. Confirm the records appear on the server web UI.</p>
+        </li>
+      </ol>
+
+      <!-- ============ CONFLICT ============ -->
+      <h2 id="conflict" class="reveal">Conflict handling in code</h2>
+      <p class="reveal">Two reps, one record, both offline. Choose the strategy from the <a href="mobile-offline.html#conflicts">concepts chapter</a> and implement it. LWC Offline resolves most conflicts with last-write-wins automatically; for the high-value fields you protect it explicitly — and MobileSync gives you full control via merge mode.</p>
+
+      <div class="tabs reveal" data-od-id="conflict-tabs">
+        <div class="tabs__list" role="tablist">
+          <button class="tab-btn is-active" data-tab="lwc" role="tab">LWC Offline</button>
+          <button class="tab-btn" data-tab="sdk" role="tab">Mobile SDK / MobileSync</button>
+        </div>
+
+        <div class="tab-panel is-active" data-panel="lwc">
+          <p>Guard a high-value field by comparing the primed value before writing, and route true conflicts to a manual-resolution record the manager reviews after sync.</p>
+          <div class="codeblock" data-od-id="code-conflict-lwc">
+            <div class="codeblock__bar"><span>field-level guard</span>
+              <button class="copy-btn" type="button"><svg class="icon icon--sm" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-label>Copy</span></button>
+            </div>
+            <pre><code>// OrderItem.Quantity: rep wins only if greater than the primed value
+async updateQty(itemId, primedQty, repQty) {
+  if (repQty <= primedQty) return;              // keep the higher count
+  await updateRecord({ fields: { Id: itemId, Quantity: repQty } });
+}
+
+// For Account.ShippingAddress (manual policy): don't overwrite —
+// write a Conflict__c record for a human to resolve on sync.
+async flagAddressChange(accountId, proposed) {
+  await createRecord({ apiName: 'Conflict__c',
+    fields: { Account__c: accountId, Field__c: 'ShippingAddress',
+              Proposed__c: proposed, Status__c: 'Pending' } });
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sdk">
+          <p>MobileSync exposes merge modes directly on <code>syncUp</code>. <code>LEAVE_IF_CHANGED</code> is the safe default — it refuses to overwrite a server record modified since download.</p>
+          <div class="codeblock" data-od-id="code-conflict-sdk">
+            <div class="codeblock__bar"><span>MobileSync · syncUp merge mode</span>
+              <button class="copy-btn" type="button"><svg class="icon icon--sm" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-label>Copy</span></button>
+            </div>
+            <pre><code>import { syncUp, MergeMode } from 'react-native-force';
+
+const target  = { createFieldlist: ['Status'], updateFieldlist: ['Status', 'Quantity'] };
+const options = { mergeMode: MergeMode.LEAVE_IF_CHANGED };  // don't clobber server edits
+
+syncUp('cgOrders', target, 'Order', options,
+  (sync) => console.log('sync status', sync.status),
+  (err)  => console.error('conflict / failure', err));</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ TEST ============ -->
+      <h2 id="test" class="reveal">Testing offline scenarios</h2>
+      <ul class="reveal">
+        <li>Airplane mode → fill survey → submit → re-enable signal → verify the server has the record.</li>
+        <li>Two devices edit the same Visit while both offline → both reconnect → verify your conflict policy's outcome.</li>
+        <li>Long offline period (4 hrs, 1 day, 1 week) → does the rep lose queued drafts?</li>
+        <li>Large briefcase (top-territory rep) → does initial sync finish under 2 minutes on Wi-Fi?</li>
+        <li>Photo at low signal → does the upload retry, or fail silently?</li>
+      </ul>
+      <div class="callout callout--warning reveal">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 9v5M12 17h.01"/></svg>
+        <div class="callout__body">
+          <strong>Emulator ≠ device</strong>
+          <p>Offline priming, draft queues, and photo compression behave differently on a real device. Always validate the full round trip on hardware before release — the desktop preview can't reproduce the sync engine.</p>
+        </div>
+      </div>
+
+      <!-- ============ REFERENCE ============ -->
+      <h2 id="ref" class="reveal">API quick reference</h2>
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>API</th><th>Offline behavior</th><th>Use for</th></tr></thead>
+          <tbody>
+            <tr><td><code>getRecord</code> / <code>getRecords</code></td><td>Serves from primed cache</td><td>Reading a Visit, Account, Order</td></tr>
+            <tr><td><code>getObjectInfo</code></td><td>Cached metadata</td><td>Field-level UI, picklists</td></tr>
+            <tr><td><code>createRecord</code> / <code>updateRecord</code></td><td>Queues a draft, optimistic ack</td><td>Answers, orders, edits offline</td></tr>
+            <tr><td><code>graphql</code> wire</td><td>Offline-primed queries</td><td>Related lists, filtered sets</td></tr>
+            <tr><td><code>getRecordNotifyChange</code></td><td>Refresh after reconnect</td><td>Sync-aware UI updates</td></tr>
+            <tr><td><code>@AuraEnabled</code> Apex</td><td>No — requires connectivity</td><td>Server logic on sync only</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <hr />
+      <div class="card reveal" data-od-id="recap">
+        <h3 style="margin-top:0;">Recap</h3>
+        <ul style="margin-bottom:0;">
+          <li>Prime data with a briefcase — the LWC can only read what's on the device.</li>
+          <li>Use UI API wire adapters for offline read/write; they queue drafts automatically.</li>
+          <li>Never call Apex on a path the rep uses offline — push server logic to sync-time automation.</li>
+          <li>Default to last-write-wins; guard high-value fields explicitly, or use MobileSync merge modes.</li>
+          <li>Test the full airplane-mode round trip on a real device before you ship.</li>
+        </ul>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn btn--outline" href="mobile-offline.html">Back to concepts</a>
+        <a class="btn btn--text" href="index.html">Overview</a>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div>A hands-on learning project · Redesigned in the Apple visual system · Not affiliated with Salesforce, Inc. Verify API specifics against current Salesforce docs.</div>
+    <div class="footer__nav">
+      <a href="index.html">Overview</a>
+      <a href="foundations.html">Foundations</a>
+      <a href="mobile-offline.html">Mobile &amp; Offline</a>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

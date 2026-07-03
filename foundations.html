@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0071e3" />
+  <meta name="description" content="Salesforce Consumer Goods Cloud from basics to advanced: what it is, the data model, retail execution, visits, orders, assortment, trade promotions, and Einstein." />
+  <title>Foundations — CG Cloud Academy</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-family='-apple-system,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="appbar" data-od-id="appbar">
+    <button class="appbar__menu-btn" aria-label="Open navigation"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="index.html" class="appbar__brand"><span class="appbar__brand-mark">CG</span><span>Cloud Academy</span></a>
+    <div class="appbar__spacer"></div>
+    <label class="appbar__search">
+      <svg class="icon icon--sm" viewBox="0 0 24 24" style="color:var(--meta)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="text" placeholder="Search topics… (press Enter)" aria-label="Search topics" />
+    </label>
+    <div class="appbar__progress" data-progress-text><b>0%</b> complete</div>
+  </header>
+
+  <div class="drawer-scrim"></div>
+
+  <div class="layout">
+    <aside class="drawer" data-od-id="sidebar">
+      <div class="drawer__group-title">Start here</div>
+      <a class="drawer__link" href="index.html"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Overview</a>
+      <div class="drawer__group-title">Learn</div>
+      <a class="drawer__link" href="foundations.html"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 3v16"/></svg>Foundations</a>
+      <a class="drawer__link" href="mobile-offline.html"><svg class="icon" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>Mobile &amp; Offline</a>
+      <div class="drawer__group-title">Build</div>
+      <a class="drawer__link" href="mobile-offline-dev-guide.html"><svg class="icon" viewBox="0 0 24 24"><path d="m8 16-4-4 4-4"/><path d="m16 8 4 4-4 4"/><path d="m13 4-2 16"/></svg>Offline Dev Guide</a>
+    </aside>
+
+    <main class="main">
+      <nav class="crumbs"><a href="index.html">Overview</a><span>›</span>Foundations</nav>
+
+      <!-- Floating scroll-spy TOC -->
+      <aside class="toc" aria-label="On this page">
+        <div class="toc__title">On this page</div>
+        <a href="#what">What is CG Cloud</a>
+        <a href="#data-model">Data model</a>
+        <a href="#retail">Retail execution</a>
+        <a href="#visits">Visit management</a>
+        <a href="#orders">Order management</a>
+        <a href="#assortment">Assortment</a>
+        <a href="#tpm">Trade promotions</a>
+        <a href="#einstein">Einstein for CG</a>
+      </aside>
+
+      <section class="page-hero">
+        <span class="page-hero__eyebrow">Track 01 · Beginner → Advanced</span>
+        <h1>Consumer Goods Cloud, from the ground up.</h1>
+        <p>CG Cloud is Salesforce's industry cloud for the field-rep workflow: get a rep into a store, help them execute the "perfect store," take an order, and sync it back — even with no signal. This chapter walks the whole model.</p>
+      </section>
+
+      <!-- ============ WHAT ============ -->
+      <h2 id="what" class="reveal">What CG Cloud is <span class="chip chip--beginner" style="vertical-align:middle;">Beginner</span></h2>
+      <p class="reveal">Built on top of Sales Cloud, CG Cloud adds a purpose-built layer for consumer-goods manufacturers and distributors: the companies whose reps walk into thousands of retail stores to check shelves, fix compliance, and place replenishment orders. It answers one operational question — <strong>"is our product where it should be, priced how it should be, and selling how it should be?"</strong></p>
+
+      <div class="card card--outline reveal" data-od-id="cgc-actors">
+        <h4 style="margin-top:0;">The three actors</h4>
+        <ul style="margin-bottom:0;">
+          <li><strong>Field rep / merchandiser</strong> — visits stores, runs audits, takes orders. Lives in the mobile app, often offline.</li>
+          <li><strong>Sales manager</strong> — plans routes, sets KPIs, reviews compliance and promotion ROI.</li>
+          <li><strong>Key-account / TPM manager</strong> — negotiates trade promotions and tracks spend against lift.</li>
+        </ul>
+      </div>
+
+      <div class="callout callout--note reveal">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <div class="callout__body">
+          <strong>Where it sits</strong>
+          <p>CG Cloud ≠ a separate product you buy blindly. It's Sales Cloud + a managed package of objects, Lightning pages, and the offline mobile app. Everything you know about Salesforce security, automation, and reporting still applies.</p>
+        </div>
+      </div>
+
+      <!-- ============ DATA MODEL ============ -->
+      <h2 id="data-model" class="reveal">The data model <span class="chip chip--core" style="vertical-align:middle;">Foundation</span></h2>
+      <p class="reveal">Everything later builds on this. The single most useful pattern in CG Cloud is the split between <strong>Definition</strong> records (templates you configure once) and <strong>instance</strong> records (created per visit). Learn to spot it and the whole model simplifies.</p>
+
+      <h4 class="reveal">Remember it with FAPP-VAOI</h4>
+      <div class="erd full reveal" data-od-id="erd">
+        <div class="erd__node"><b>Account</b><span>Retail store</span></div>
+        <div class="erd__node"><b>Product2</b><span>SKU catalog</span></div>
+        <div class="erd__node"><b>Pricebook</b><span>Price per SKU</span></div>
+        <div class="erd__node"><b>Promotion</b><span>Trade deal</span></div>
+        <div class="erd__node"><b>Visit</b><span>Rep in a store</span></div>
+        <div class="erd__node"><b>ActionPlan</b><span>Tasks for a visit</span></div>
+        <div class="erd__node"><b>Order</b><span>What was bought</span></div>
+        <div class="erd__node"><b>InStoreLocation</b><span>Shelf / aisle</span></div>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>Definition (template)</th><th>Instance (per visit)</th><th>Why it matters</th></tr></thead>
+          <tbody>
+            <tr><td><code>AssessmentTaskDefinition</code></td><td><code>AssessmentTask</code></td><td>Define a survey once; a fresh task instance is generated for each visit.</td></tr>
+            <tr><td><code>RetailVisitKpi</code> (definition)</td><td>KPI actual values</td><td>Score compliance against a target you set centrally.</td></tr>
+            <tr><td><code>ActionPlanTemplate</code></td><td><code>ActionPlan</code></td><td>One template drives thousands of visits — change it once.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout--warning reveal">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 9v5M12 17h.01"/></svg>
+        <div class="callout__body">
+          <strong>Beginner trap</strong>
+          <p>Editing an instance record when you meant to change the template (or vice-versa) is the #1 CG Cloud mistake. Instances are disposable; definitions are the source of truth.</p>
+        </div>
+      </div>
+
+      <!-- ============ RETAIL ============ -->
+      <h2 id="retail" class="reveal">Retail execution &amp; the Perfect Store <span class="chip chip--core" style="vertical-align:middle;">Intermediate</span></h2>
+      <p class="reveal">"Perfect Store" is the scoring framework: define what a perfect shelf looks like, measure the real one on each visit, and score the gap. Reps see their score climb as they fix problems on the spot.</p>
+      <ul class="reveal">
+        <li><strong>KPIs</strong> — availability, share of shelf, price compliance, promotion presence. Each is a measurable target.</li>
+        <li><strong>Assessments</strong> — the survey the rep answers (counts, yes/no, photo). Feeds the KPI actuals.</li>
+        <li><strong>Scoring</strong> — a rollup (Flow for simple math, Apex when weighting gets complex) turns answers into a 0–100 store score.</li>
+      </ul>
+      <div class="callout callout--tip reveal">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+        <div class="callout__body">
+          <strong>Highest-value insight: void detection</strong>
+          <p>A "void" is a must-stock product missing from the shelf. Comparing the store's assortment to what's actually present surfaces voids automatically — the single most actionable number CG Cloud generates.</p>
+        </div>
+      </div>
+
+      <!-- ============ VISITS ============ -->
+      <h2 id="visits" class="reveal">Visit management <span class="chip chip--core" style="vertical-align:middle;">Intermediate</span></h2>
+      <p class="reveal">The Visit is the heartbeat object. Its lifecycle:</p>
+      <ol class="stepper reveal" data-od-id="visit-lifecycle">
+        <li><h4>Plan</h4><p>Manager schedules visits by route and cadence; an <code>ActionPlanTemplate</code> attaches the right tasks.</p></li>
+        <li><h4>Prepare</h4><p>Tasks and surveys generate as instances. The visit syncs to the rep's device in the briefcase.</p></li>
+        <li><h4>Execute</h4><p>Rep works the task list in the store — audits, photos, order entry — usually offline.</p></li>
+        <li><h4>Close &amp; sync</h4><p>Rep marks the visit complete; end-of-day sync pushes everything back and recomputes scores.</p></li>
+      </ol>
+
+      <!-- ============ ORDERS ============ -->
+      <h2 id="orders" class="reveal">Order management <span class="chip chip--core" style="vertical-align:middle;">Intermediate</span></h2>
+      <p class="reveal">Orders in CG Cloud are optimized for speed at the shelf: a rep taps through a product list, quantities default from history, and pricing resolves instantly — including <strong>Penny-Perfect Pricing</strong>, which computes rounding and promotional discounts to the cent so the printed total matches the invoice exactly.</p>
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>Object</th><th>Role</th></tr></thead>
+          <tbody>
+            <tr><td><code>Order</code> / <code>OrderItem</code></td><td>The line items and quantities placed on the visit.</td></tr>
+            <tr><td><code>ReturnOrder</code></td><td>Damaged / expired stock taken back from the store.</td></tr>
+            <tr><td><code>PricebookEntry</code></td><td>Resolves price per SKU per pricebook; promotions layer on top.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ============ ASSORTMENT ============ -->
+      <h2 id="assortment" class="reveal">Assortment planning <span class="chip chip--advanced" style="vertical-align:middle;">Advanced</span></h2>
+      <p class="reveal">Assortment answers "which SKUs <em>should</em> each store carry?" Distribution rules build store-level must-stock lists from segmentation (store size, banner, region). The gap between the assortment and the audited shelf is what drives void detection and order suggestions.</p>
+
+      <!-- ============ TPM ============ -->
+      <h2 id="tpm" class="reveal">Trade promotion management <span class="chip chip--advanced" style="vertical-align:middle;">Advanced</span></h2>
+      <p class="reveal">TPM is where the money is. A promotion runs a full lifecycle — plan a budget, commit spend, execute in-store, then reconcile claims against actual lift. Architects care most about the join between promotional spend and measured sales, because that's the ROI number the business lives by.</p>
+      <ol class="stepper reveal">
+        <li><h4>Budget</h4><p>Allocate trade spend by account, brand, and period.</p></li>
+        <li><h4>Plan &amp; commit</h4><p>Create promotions, tie them to accounts and products, commit spend.</p></li>
+        <li><h4>Execute</h4><p>Reps verify the promotion is live in-store during visits (display present, price correct).</p></li>
+        <li><h4>Settle</h4><p>Claims come in; reconcile against committed spend and measured lift to compute ROI.</p></li>
+      </ol>
+
+      <!-- ============ EINSTEIN ============ -->
+      <h2 id="einstein" class="reveal">Einstein for CG <span class="chip chip--advanced" style="vertical-align:middle;">Advanced</span></h2>
+      <p class="reveal">Two capabilities matter: <strong>Image Recognition</strong> turns a shelf photo into structured data (products detected, share of shelf, price tags) so the rep doesn't hand-count; and <strong>Visit Recommendations</strong> suggest which stores to prioritize. Treat image recognition as a <em>data source that fills your assessment</em>, not as a separate UI.</p>
+
+      <div class="callout callout--pro reveal">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6z"/></svg>
+        <div class="callout__body">
+          <strong>Architect's throughline</strong>
+          <p>Definitions configure; instances execute; the mobile app makes it work offline; Einstein removes manual counting. Hold those four ideas and every CG Cloud requirement has an obvious home.</p>
+        </div>
+      </div>
+
+      <hr />
+      <div class="btn-row">
+        <a class="btn btn--primary" href="mobile-offline.html">Next: Mobile &amp; Offline
+          <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn--text" href="mobile-offline-dev-guide.html">Skip to the Developer Guide</a>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div>A hands-on learning project · Redesigned in the Apple visual system · Not affiliated with Salesforce, Inc.</div>
+    <div class="footer__nav">
+      <a href="index.html">Overview</a>
+      <a href="mobile-offline.html">Mobile &amp; Offline</a>
+      <a href="mobile-offline-dev-guide.html">Developer Guide</a>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -3,486 +3,171 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#1A56DB" />
-  <meta name="description" content="The complete Consumer Goods Cloud data model with mnemonics, ER diagrams, fields, relationships, and SOQL examples." />
+  <meta name="theme-color" content="#0071e3" />
+  <meta name="description" content="The Consumer Goods Cloud data model: FAPP-VAOI core objects, the Definition-vs-instance pattern, and how the objects relate." />
   <title>Data Model — CG Cloud Academy</title>
-
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A56DB'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='38' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-family='-apple-system,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-
-  <!-- TOP APP BAR -->
-  <header class="appbar">
-    <button class="appbar__menu-btn" aria-label="Open navigation"><span class="material-symbols-outlined">menu</span></button>
-    <a href="index.html" class="appbar__brand" style="text-decoration:none;">
-      <span class="appbar__brand-mark">CG</span><span>CG Cloud Academy</span>
-    </a>
+  <header class="appbar" data-od-id="appbar">
+    <button class="appbar__menu-btn" aria-label="Open navigation"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="index.html" class="appbar__brand"><span class="appbar__brand-mark">CG</span><span>Cloud Academy</span></a>
     <div class="appbar__spacer"></div>
-    <label class="appbar__search">
-      <span class="material-symbols-outlined" style="font-size:20px; color:var(--md-on-surface-muted);">search</span>
-      <input type="text" placeholder="Search topics… (press Enter)" aria-label="Search" />
-    </label>
-    <div class="appbar__progress">
-      <span class="material-symbols-outlined" style="font-size:18px;">trending_up</span>
-      <span>0% complete</span>
-    </div>
+    <label class="appbar__search"><svg class="icon icon--sm" viewBox="0 0 24 24" style="color:var(--meta)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" placeholder="Search topics… (press Enter)" aria-label="Search topics" /></label>
+    <div class="appbar__progress" data-progress-text><b>0%</b> complete</div>
   </header>
-
   <div class="drawer-scrim"></div>
-
   <div class="layout">
-
-    <!-- SIDE NAV -->
-    <aside class="drawer">
-      <div class="drawer__group-title">Get started</div>
-      <a class="drawer__link" href="index.html"><span class="material-symbols-outlined">home</span>Home<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="introduction.html"><span class="material-symbols-outlined">menu_book</span>Introduction<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <div class="drawer__group-title">Core concepts</div>
-      <a class="drawer__link" href="data-model.html"><span class="material-symbols-outlined">schema</span>Data Model<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="retail-execution.html"><span class="material-symbols-outlined">storefront</span>Retail Execution<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="visit-management.html"><span class="material-symbols-outlined">event_available</span>Visit Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="order-management.html"><span class="material-symbols-outlined">shopping_cart</span>Order Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="assortment.html"><span class="material-symbols-outlined">inventory_2</span>Assortment<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="promotions.html"><span class="material-symbols-outlined">local_offer</span>Trade Promotions<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <div class="drawer__group-title">Advanced</div>
-      <a class="drawer__link" href="mobile-offline.html"><span class="material-symbols-outlined">smartphone</span>Mobile & Offline<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="einstein.html"><span class="material-symbols-outlined">auto_awesome</span>Einstein for CG<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <div class="drawer__group-title">Hands-on</div>
-      <a class="drawer__link" href="implementation.html"><span class="material-symbols-outlined">build</span>Implementation<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="architect-guide.html"><span class="material-symbols-outlined">architecture</span>Architect Guide<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <div class="drawer__group-title">Practice</div>
-      <a class="drawer__link" href="trailhead.html"><span class="material-symbols-outlined">hiking</span>Trailhead</a>
-      <a class="drawer__link" href="quiz.html"><span class="material-symbols-outlined">quiz</span>Quizzes</a>
-      <a class="drawer__link" href="glossary.html"><span class="material-symbols-outlined">menu_book</span>Glossary</a>
-    </aside>
-
-    <!-- MAIN -->
+    <aside class="drawer" data-od-id="sidebar"></aside>
     <main class="main">
+      <nav class="crumbs"><a href="index.html">Overview</a><span>›</span>Data Model</nav>
 
-      <nav class="crumbs">
-        <a href="index.html">Home</a><span>›</span>Data Model
-      </nav>
+      <aside class="toc" aria-label="On this page">
+        <div class="toc__title">On this page</div>
+        <a href="#fapp">FAPP-VAOI</a>
+        <a href="#pattern">Definition vs instance</a>
+        <a href="#objects">Object reference</a>
+        <a href="#relations">Relationships</a>
+      </aside>
 
       <section class="page-hero">
         <span class="page-hero__eyebrow">Chapter 2 · Foundation</span>
-        <h1>The Consumer Goods Cloud Data Model</h1>
-        <p>If you remember just one chapter, make it this one. Every feature in CG Cloud is just objects with relationships — once the model "clicks", everything else becomes obvious.</p>
+        <h1>The data model.</h1>
+        <p>Read this chapter twice. Everything else in CG Cloud — visits, orders, KPIs, offline sync — is just these objects in motion. Get the shape in your head and the rest becomes obvious.</p>
       </section>
 
-      <!-- Table of contents -->
-      <div class="card card--flat" style="background:var(--md-surface-2);">
-        <strong>On this page</strong>
-        <ul style="columns:2; column-gap:2rem; margin:.5rem 0 0; padding-left:1.25rem;">
-          <li><a href="#big-picture">The big picture (one diagram)</a></li>
-          <li><a href="#layer-1">Layer 1 — Foundation (Account, Product)</a></li>
-          <li><a href="#layer-2">Layer 2 — The Visit & its tasks</a></li>
-          <li><a href="#layer-3">Layer 3 — Assessments (KPIs)</a></li>
-          <li><a href="#layer-4">Layer 4 — Action Plans</a></li>
-          <li><a href="#layer-5">Layer 5 — Assortment</a></li>
-          <li><a href="#layer-6">Layer 6 — Promotions</a></li>
-          <li><a href="#layer-7">Layer 7 — Orders & Returns</a></li>
-          <li><a href="#mnemonic">The master mnemonic</a></li>
-          <li><a href="#soql">Sample SOQL queries</a></li>
-          <li><a href="#try">Try it in Salesforce</a></li>
-        </ul>
-      </div>
-
-      <!-- BIG PICTURE -->
-      <h2 id="big-picture">The big picture in one diagram</h2>
-      <p>Here is the entire CG Cloud data model in seven layers. Read it top-to-bottom: the upper layers <em>describe what should happen</em>, the lower layers <em>capture what actually happened</em>.</p>
-
-      <div class="card" style="overflow-x:auto;">
-        <pre style="background:#FAFAFA; color:#111; line-height:1.4; font-size:.85rem; border:1px solid var(--md-outline-soft);">
-                ┌─────────────────────────────────────────────────────┐
-   FOUNDATION  │  Account (Retail Store) ◄──── Contact     Product2 │
-                └────┬────────────────────────────────┬────┬─────────┘
-                     │                                │    │
-   ASSORTMENT       │     Assortment ──► AssortmentProduct ─┘
-                     │           │
-                     │           └──► AccountProduct  (per-store list)
-                     │
-   PROMOTIONS       │     Promotion ──► PromotionChannel ──► Account
-                     │
-   PLANNING         │     ActionPlanTemplate ──► AssessmentTaskDefinition
-                     │              │                       │
-                     │              └─► ActionPlan          ▼
-                     │                                AssessmentIndDefinition
-                     ▼
-   EXECUTION        Visit ──► VisitTask ──► AssessmentTask ──► AssessmentInd
-                     │           │
-                     │           └─► RetailVisitKpi (computed score)
-                     │
-   ORDERS           Order ──► OrderItem        ReturnOrder ──► ReturnOrderLineItem
-                     │
-                     └─► InventoryItem (in-store stock)</pre>
-      </div>
-
-      <div class="callout callout--memory">
-        <span class="material-symbols-outlined callout__icon">psychology</span>
+      <div class="callout callout--note reveal" data-od-id="model-note">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
         <div class="callout__body">
-          <strong>Memory hook — "FAPP-VAOI"</strong>
-          <p><strong>F</strong>oundation → <strong>A</strong>ssortment → <strong>P</strong>romotion → <strong>P</strong>lan → <strong>V</strong>isit → <strong>A</strong>ssessment → <strong>O</strong>rder → <strong>I</strong>nventory. Picture a rep walking the path: <em>"I know the store, I know what should be there, I know my plan, I do the visit, I score it, I book the order, I check inventory."</em></p>
+          <strong>Two data models — this academy uses the Enhanced Data Model</strong>
+          <p>CG Cloud ships two object models. The <strong>Enhanced Data Model</strong> uses standard objects — <code>RetailStore</code>, <code>Visit</code>, <code>RetailVisitKpi</code>, <code>Assortment</code>, <code>StoreProduct</code>, <code>AssessmentTask</code>, <code>InStoreLocation</code>. The <strong>classic base model</strong> uses managed-package custom objects (<code>cgcloud__*__c</code>). API names differ between them — confirm against the <a href="https://developer.salesforce.com/docs/atlas.en-us.retail_api.meta/retail_api/sforce_api_objects_retail_overview.htm" target="_blank" rel="noopener">Consumer Goods Cloud Developer Guide</a> for your org.</p>
         </div>
       </div>
 
-      <!-- LAYER 1 -->
-      <h2 id="layer-1">Layer 1 · Foundation: Account, Contact, Product2</h2>
-      <p>Standard Sales Cloud objects, but used in CG-specific ways.</p>
-
-      <h3>Account — but as a Retail Store</h3>
-      <p>The single most important concept: <strong>a Retail Store is just an Account</strong> with a record type of <code>Retail Store</code> (or a custom record type your project chooses). Every visit, every audit, every order ties back to this Account.</p>
-
-      <div class="dm-diagram">
-        <div class="dm-object">
-          <div class="dm-object__title">Account (Retail Store)</div>
-          <div class="dm-object__field">Name <span>Text</span></div>
-          <div class="dm-object__field">RecordType <span>Retail Store</span></div>
-          <div class="dm-object__field">ShippingAddress <span>Address</span></div>
-          <div class="dm-object__field">VisitFrequency__c <span>Picklist</span></div>
-          <div class="dm-object__field">StoreFormat__c <span>Picklist</span></div>
-          <div class="dm-object__field">ParentId <span>Lookup→Account (chain HQ)</span></div>
+      <h2 id="architecture" class="reveal">CG Cloud architecture at a glance</h2>
+      <p class="reveal">Before the object list, see how the pieces stack. CG Cloud is layers on the Salesforce Platform: the managed layer adds the field-workflow objects, the mobile app takes a scoped slice offline, and Einstein feeds intelligence back in. Data flows down as a briefcase and up on sync.</p>
+      <div class="arch full reveal" data-od-id="architecture-diagram">
+        <div class="arch__layer arch__layer--dark">
+          <h4>Field device — CG Cloud Offline mobile app</h4>
+          <div class="arch__row">
+            <span class="arch__chip">Visit screen</span><span class="arch__chip">Order entry</span>
+            <span class="arch__chip">Assessments</span><span class="arch__chip">LWC Offline</span>
+            <span class="arch__chip">Draft queue</span>
+          </div>
         </div>
-        <div class="dm-object">
-          <div class="dm-object__title">Contact</div>
-          <div class="dm-object__field">Name <span>Text</span></div>
-          <div class="dm-object__field">AccountId <span>Lookup</span></div>
-          <div class="dm-object__field">Title <span>Store Manager / Buyer</span></div>
+        <div class="arch__conn"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg> briefcase down · sync up <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div>
+        <div class="arch__layer arch__layer--accent">
+          <h4>CG Cloud managed layer</h4>
+          <div class="arch__row">
+            <span class="arch__chip">Visit / ActionPlan</span><span class="arch__chip">Assessment*</span>
+            <span class="arch__chip">RetailVisitKpi</span><span class="arch__chip">Order / OrderItem</span>
+            <span class="arch__chip">StoreProduct / Assortment</span><span class="arch__chip">Promotion</span>
+          </div>
         </div>
-        <div class="dm-object">
-          <div class="dm-object__title">Product2</div>
-          <div class="dm-object__field">Name <span>Text</span></div>
-          <div class="dm-object__field">ProductCode <span>SKU</span></div>
-          <div class="dm-object__field">Family <span>Picklist</span></div>
-          <div class="dm-object__field">CategoryId <span>Lookup</span></div>
+        <div class="arch__conn"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg> built on</div>
+        <div class="arch__layer">
+          <h4>Salesforce Platform · Sales Cloud core</h4>
+          <div class="arch__row">
+            <span class="arch__chip">Account (store)</span><span class="arch__chip">Contact</span>
+            <span class="arch__chip">Product2 / Pricebook</span><span class="arch__chip">Flow &amp; Apex</span>
+            <span class="arch__chip">Sharing &amp; security</span>
+          </div>
         </div>
-      </div>
-
-      <div class="callout callout--note">
-        <span class="material-symbols-outlined callout__icon">lightbulb</span>
-        <div class="callout__body">
-          <strong>Pattern: Retail hierarchy</strong>
-          <p>Most CG implementations model retailers as <em>Account hierarchies</em>:<br>
-          <code>Walmart Inc (HQ) → Walmart Region East → Walmart Store #1234</code><br>
-          The HQ-level account holds the master agreement and trade promotions; the store-level account is what gets visited.</p>
+        <div class="arch__conn"><svg viewBox="0 0 24 24"><path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4"/></svg> intelligence in / out</div>
+        <div class="arch__layer">
+          <h4>Einstein for Consumer Goods</h4>
+          <div class="arch__row">
+            <span class="arch__chip">Image Recognition</span><span class="arch__chip">Visit Recommendations</span>
+            <span class="arch__chip">Forecasting</span>
+          </div>
         </div>
       </div>
 
-      <!-- LAYER 2 -->
-      <h2 id="layer-2">Layer 2 · The Visit (the heart of CG Cloud)</h2>
-      <p>The <strong>Visit</strong> object represents a single appointment a rep has with a store. It's a child of Account and parent of basically everything else that happens that day.</p>
-
-      <div class="dm-diagram">
-        <div class="dm-object">
-          <div class="dm-object__title">Visit</div>
-          <div class="dm-object__field">Name <span>Auto-number</span></div>
-          <div class="dm-object__field">AccountId <span>Lookup→Account</span></div>
-          <div class="dm-object__field">PlannedVisitStartTime <span>DateTime</span></div>
-          <div class="dm-object__field">ActualVisitStartTime <span>DateTime</span></div>
-          <div class="dm-object__field">Status <span>Planned/InProgress/Complete</span></div>
-          <div class="dm-object__field">OwnerId <span>User (rep)</span></div>
-        </div>
-        <div class="dm-object">
-          <div class="dm-object__title">VisitTask</div>
-          <div class="dm-object__field">Name <span>Text</span></div>
-          <div class="dm-object__field">VisitId <span>Master-Detail</span></div>
-          <div class="dm-object__field">Type <span>Survey/Order/Photo</span></div>
-          <div class="dm-object__field">Status <span>Open/Done</span></div>
-        </div>
-        <div class="dm-object">
-          <div class="dm-object__title">RetailVisitKpi</div>
-          <div class="dm-object__field">VisitId <span>Lookup</span></div>
-          <div class="dm-object__field">KpiDefinitionId <span>Lookup</span></div>
-          <div class="dm-object__field">ActualValue <span>Number</span></div>
-          <div class="dm-object__field">TargetValue <span>Number</span></div>
-        </div>
-        <div class="dm-object">
-          <div class="dm-object__title">InStoreLocation</div>
-          <div class="dm-object__field">Name <span>"Front Aisle"</span></div>
-          <div class="dm-object__field">AccountId <span>Lookup</span></div>
-          <div class="dm-object__field">Type <span>Cooler/Shelf/Endcap</span></div>
-        </div>
+      <h2 id="fapp" class="reveal">The core objects — FAPP-VAOI</h2>
+      <p class="reveal">A mnemonic for the eight objects you touch daily. Say it once and you can rebuild the model on a whiteboard.</p>
+      <div class="erd full reveal" data-od-id="erd">
+        <div class="erd__node"><b>F — Account</b><span>Retail store / outlet</span></div>
+        <div class="erd__node"><b>A — Product2</b><span>SKU catalog</span></div>
+        <div class="erd__node"><b>P — Pricebook</b><span>Price per SKU</span></div>
+        <div class="erd__node"><b>P — Promotion</b><span>Trade deal</span></div>
+        <div class="erd__node"><b>V — Visit</b><span>Rep in a store</span></div>
+        <div class="erd__node"><b>A — ActionPlan</b><span>Tasks for a visit</span></div>
+        <div class="erd__node"><b>O — Order</b><span>What was bought</span></div>
+        <div class="erd__node"><b>I — InStoreLocation</b><span>Shelf / aisle</span></div>
       </div>
 
-      <div class="mnemonic">
-        <div class="mnemonic__title"><span class="material-symbols-outlined">psychology</span> Memory hook — "Visit is a tree"</div>
-        <p style="margin:0;">Picture a tree: the trunk is the <strong>Visit</strong>. Branches are <strong>VisitTasks</strong> (do the survey, place an order, take a photo). Leaves are the <strong>AssessmentInds</strong> (single answers). The <strong>RetailVisitKpi</strong> is the height of the tree (the score).</p>
-      </div>
-
-      <!-- LAYER 3 -->
-      <h2 id="layer-3">Layer 3 · Assessments — how KPIs are actually measured</h2>
-      <p>Assessments are the most confusing part of CG Cloud — but only because of the naming. Here is the simple way to read them:</p>
-
-      <div class="card card--accent">
+      <h2 id="pattern" class="reveal">The pattern that unlocks everything: Definition vs instance</h2>
+      <p class="reveal">CG Cloud separates the <strong>template you configure once</strong> from the <strong>record generated per visit</strong>. Miss this and the object list feels like noise; grasp it and the model halves in size.</p>
+      <div class="table-wrap reveal">
         <table>
-          <thead><tr><th>Object</th><th>Plain English</th><th>Example</th></tr></thead>
+          <thead><tr><th>Definition (configure once)</th><th>Instance (per visit)</th><th>What it means</th></tr></thead>
           <tbody>
-            <tr><td><code>AssessmentIndDefinition</code></td><td>The <strong>question template</strong> (reusable)</td><td>"Is the Coke endcap built?" (Yes/No)</td></tr>
-            <tr><td><code>AssessmentTaskDefinition</code></td><td>A <strong>group</strong> of question templates</td><td>"Cooler Audit" survey = 12 questions</td></tr>
-            <tr><td><code>AssessmentTask</code></td><td>An <strong>actual filled survey</strong> on a visit</td><td>"Cooler Audit @ Walmart #1234, Mar 5"</td></tr>
-            <tr><td><code>AssessmentInd</code></td><td>A <strong>single answer</strong> on that survey</td><td>Q1 → "Yes"</td></tr>
+            <tr><td><code>ActionPlanTemplate</code></td><td><code>ActionPlan</code></td><td>One template drives thousands of visits.</td></tr>
+            <tr><td><code>AssessmentTaskDefinition</code></td><td><code>AssessmentTask</code></td><td>Define a survey question once; a fresh answerable task appears each visit.</td></tr>
+            <tr><td><code>AssessmentIndicatorDefinition</code></td><td><code>AssessmentTask</code></td><td>The definition describes the measure (facings, price); the captured values live on the visit's AssessmentTask.</td></tr>
+            <tr><td>KPI definition</td><td><code>RetailVisitKpi</code> actuals</td><td>Target set centrally; actual scored per store.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout--warning reveal">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 9v5M12 17h.01"/></svg>
+        <div class="callout__body">
+          <strong>The #1 mistake</strong>
+          <p>Editing an instance when you meant the definition (or vice-versa). Instances are disposable per-visit records; definitions are the source of truth you change once.</p>
+        </div>
+      </div>
+
+      <h2 id="objects" class="reveal">Object reference</h2>
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>Object</th><th>Role</th></tr></thead>
+          <tbody>
+            <tr><td><code>RetailStore</code> / <code>Account</code></td><td>The retail store. The Enhanced Data Model uses the <code>RetailStore</code> object (tied to an Account); the classic model uses an Account record type. Parent of visits and orders.</td></tr>
+            <tr><td><code>Product2</code> / <code>ProductCategory</code></td><td>The SKU catalog and its hierarchy.</td></tr>
+            <tr><td><code>Pricebook2</code> / <code>PricebookEntry</code></td><td>Price of each SKU in each pricebook.</td></tr>
+            <tr><td><code>Visit</code></td><td>A planned or completed sales call at a store. The heartbeat object.</td></tr>
+            <tr><td><code>ActionPlan</code> / <code>ActionPlanTemplate</code></td><td>The ordered task list attached to a visit.</td></tr>
+            <tr><td><code>Assessment*</code></td><td>The survey framework: definitions, tasks, indicators, responses.</td></tr>
+            <tr><td><code>RetailVisitKpi</code></td><td>Scored compliance results for a visit (availability, share of shelf…).</td></tr>
+            <tr><td><code>Order</code> / <code>OrderItem</code></td><td>Replenishment placed on a visit and its line items.</td></tr>
+            <tr><td><code>ReturnOrder</code></td><td>Damaged / expired stock taken back.</td></tr>
+            <tr><td><code>Assortment</code> / <code>StoreProduct</code></td><td>Which SKUs a store carries. <code>Assortment</code> + <code>AssortmentProduct</code> define the list, <code>StoreAssortment</code> links it to a store, and <code>StoreProduct</code> is the per-store product entry.</td></tr>
+            <tr><td><code>InStoreLocation</code></td><td>Physical placement — aisle, shelf, display.</td></tr>
+            <tr><td><code>Promotion</code></td><td>A trade deal tied to accounts and products.</td></tr>
           </tbody>
         </table>
       </div>
 
-      <div class="callout callout--memory">
-        <span class="material-symbols-outlined callout__icon">psychology</span>
+      <h2 id="relations" class="reveal">How they connect</h2>
+      <ul class="reveal">
+        <li><strong>RetailStore</strong> is the hub — Visits, Orders, and StoreProducts all hang off it.</li>
+        <li><strong>Visit</strong> gets an <strong>ActionPlan</strong> (from a template), which generates <strong>AssessmentTasks</strong>; answers roll into <strong>RetailVisitKpi</strong>.</li>
+        <li><strong>Order</strong> lines resolve price via <strong>PricebookEntry</strong>, with <strong>Promotion</strong> discounts layered on.</li>
+        <li><strong>StoreProduct</strong> (the store's assortment) vs the audited shelf is what surfaces <strong>voids</strong>.</li>
+      </ul>
+
+      <div class="callout callout--pro reveal">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6z"/></svg>
         <div class="callout__body">
-          <strong>The "Definition vs Instance" pattern</strong>
-          <p>Anywhere you see <code>...Definition</code> in CG Cloud — it's a <em>template/question/blueprint</em>. The version <em>without</em> Definition is the <em>actual record from a real visit</em>. Master this pattern once and you've decoded half the schema.</p>
-          <p style="margin-bottom:0;"><code>Definition = recipe · No Definition = the cooked meal</code></p>
+          <strong>Build it to learn it</strong>
+          <p>In a Developer Edition org, click <em>New</em> on Account (Retail Store), then Visit, then attach an ActionPlan. The relationships only stick once you've created the records yourself.</p>
         </div>
       </div>
 
-      <h3>Visual: how an Assessment is structured</h3>
-      <pre><code>AssessmentTaskDefinition  "Cooler Audit"     (template)
-   └── AssessmentIndDefinition "Endcap built?"  (question)
-   └── AssessmentIndDefinition "Stock count?"   (question)
-        ▼ at the time of a Visit, it materialises as:
-AssessmentTask  "Cooler Audit @ Walmart #1234"  (instance)
-   └── AssessmentInd  "Endcap built?" → Yes
-   └── AssessmentInd  "Stock count?"  → 47 cases</code></pre>
-
-      <!-- LAYER 4 -->
-      <h2 id="layer-4">Layer 4 · Action Plans — bundling tasks together</h2>
-      <p>An <strong>Action Plan</strong> is a templated set of tasks the rep must do at a specific kind of visit. Think of it as the rep's checklist: "for every Walmart Supercentre visit, do these 8 things in this order."</p>
-
-      <div class="dm-diagram">
-        <div class="dm-object">
-          <div class="dm-object__title">ActionPlanTemplate</div>
-          <div class="dm-object__field">Name <span>"Standard Visit v3"</span></div>
-          <div class="dm-object__field">TargetEntityType <span>Account / Visit</span></div>
-          <div class="dm-object__field">IsActive <span>Boolean</span></div>
-        </div>
-        <div class="dm-object">
-          <div class="dm-object__title">ActionPlanTemplateItem</div>
-          <div class="dm-object__field">TemplateId <span>Master-Detail</span></div>
-          <div class="dm-object__field">SubjectType <span>Task / Survey</span></div>
-          <div class="dm-object__field">Order <span>1, 2, 3…</span></div>
-        </div>
-        <div class="dm-object">
-          <div class="dm-object__title">ActionPlan (instance)</div>
-          <div class="dm-object__field">TemplateId <span>Lookup</span></div>
-          <div class="dm-object__field">TargetId <span>Lookup→Account/Visit</span></div>
-          <div class="dm-object__field">Status <span>InProgress/Done</span></div>
-        </div>
-        <div class="dm-object">
-          <div class="dm-object__title">ActionPlanItem</div>
-          <div class="dm-object__field">ActionPlanId <span>Master-Detail</span></div>
-          <div class="dm-object__field">Status <span>Open/Done</span></div>
-          <div class="dm-object__field">Subject <span>Task ref</span></div>
-        </div>
-      </div>
-
-      <div class="callout callout--tip">
-        <span class="material-symbols-outlined callout__icon">tips_and_updates</span>
-        <div class="callout__body">
-          <strong>Why this matters</strong>
-          <p>If the company changes the visit checklist (e.g., adds a new survey), the admin updates ONE <code>ActionPlanTemplate</code> and every future visit picks up the new tasks automatically. No code, no flow rebuild.</p>
-        </div>
-      </div>
-
-      <!-- LAYER 5 -->
-      <h2 id="layer-5">Layer 5 · Assortment — what should be on the shelf</h2>
-      <p>An <strong>Assortment</strong> is "the list of products that should be available". CG Cloud lets you define assortments at the chain level and then materialise them per store.</p>
-
-      <div class="dm-diagram">
-        <div class="dm-object">
-          <div class="dm-object__title">Assortment</div>
-          <div class="dm-object__field">Name <span>"Summer 2026 Core"</span></div>
-          <div class="dm-object__field">EffectiveStartDate <span>Date</span></div>
-          <div class="dm-object__field">EffectiveEndDate <span>Date</span></div>
-          <div class="dm-object__field">AccountId <span>Lookup→Chain HQ</span></div>
-        </div>
-        <div class="dm-object">
-          <div class="dm-object__title">AssortmentProduct</div>
-          <div class="dm-object__field">AssortmentId <span>Master-Detail</span></div>
-          <div class="dm-object__field">ProductId <span>Lookup→Product2</span></div>
-          <div class="dm-object__field">IsMandatory <span>Boolean</span></div>
-        </div>
-        <div class="dm-object">
-          <div class="dm-object__title">AccountProduct</div>
-          <div class="dm-object__field">AccountId <span>Master-Detail (Store)</span></div>
-          <div class="dm-object__field">ProductId <span>Lookup</span></div>
-          <div class="dm-object__field">IsCarried <span>Boolean</span></div>
-        </div>
-      </div>
-
-      <p><strong>Assortment vs AccountProduct:</strong> Assortment is the <em>plan</em>; AccountProduct is the <em>actual</em> set of SKUs available in one specific store. The gap between them is the rep's <em>selling opportunity</em> — a missing must-stock SKU is a "void".</p>
-
-      <!-- LAYER 6 -->
-      <h2 id="layer-6">Layer 6 · Promotions (TPM)</h2>
-      <p>Trade promotions are the deals manufacturers offer to retailers (e.g., "buy 100 cases, get 10% off"). The data model:</p>
-
-      <div class="dm-diagram">
-        <div class="dm-object">
-          <div class="dm-object__title">Promotion</div>
-          <div class="dm-object__field">Name <span>Text</span></div>
-          <div class="dm-object__field">StartDate / EndDate <span>Date</span></div>
-          <div class="dm-object__field">PlannedSpend <span>Currency</span></div>
-          <div class="dm-object__field">ActualSpend <span>Currency</span></div>
-        </div>
-        <div class="dm-object">
-          <div class="dm-object__title">PromotionChannel</div>
-          <div class="dm-object__field">PromotionId <span>Master-Detail</span></div>
-          <div class="dm-object__field">Channel <span>Off-shelf / TV / Digital</span></div>
-        </div>
-        <div class="dm-object">
-          <div class="dm-object__title">PromotionTier</div>
-          <div class="dm-object__field">PromotionId <span>Lookup</span></div>
-          <div class="dm-object__field">Discount % / $ <span>Number</span></div>
-          <div class="dm-object__field">Threshold <span>Quantity</span></div>
-        </div>
-      </div>
-
-      <!-- LAYER 7 -->
-      <h2 id="layer-7">Layer 7 · Orders, Returns & Inventory</h2>
-      <p>CG Cloud uses standard Sales Cloud Order objects but adds CG-specific behaviour (Penny-Perfect Pricing, Direct-Store-Delivery flows, returns).</p>
-
-      <table>
-        <thead><tr><th>Object</th><th>Purpose</th></tr></thead>
-        <tbody>
-          <tr><td><code>Order</code></td><td>An order placed during/after a visit (often offline).</td></tr>
-          <tr><td><code>OrderItem</code></td><td>Each line — links to <code>Product2</code> + <code>PricebookEntry</code>.</td></tr>
-          <tr><td><code>ReturnOrder</code></td><td>Damaged or expired stock returned by the store.</td></tr>
-          <tr><td><code>ReturnOrderLineItem</code></td><td>Individual returned items.</td></tr>
-          <tr><td><code>InventoryItem</code></td><td>How much of a SKU is in a given InStoreLocation right now.</td></tr>
-          <tr><td><code>Pricebook2</code> + <code>PricebookEntry</code></td><td>Standard, used by the Penny-Perfect engine.</td></tr>
-        </tbody>
-      </table>
-
-      <!-- MNEMONIC -->
-      <h2 id="mnemonic">The master mnemonic — remember the whole model</h2>
-      <div class="mnemonic">
-        <div class="mnemonic__title"><span class="material-symbols-outlined">key</span> "A retail rep walks a STORY"</div>
-        <p><strong>S</strong>tore (Account) — where I am.<br>
-        <strong>T</strong>asks (VisitTask via ActionPlan) — what I do.<br>
-        <strong>O</strong>rder (Order/OrderItem) — what I sell.<br>
-        <strong>R</strong>esult (RetailVisitKpi) — how well I did.<br>
-        <strong>Y</strong>ield from promotion (Promotion) — extra value pulled.</p>
-        <p style="margin-bottom:0;">Add the "data <em>about</em> the store" beside it: <strong>Assortment</strong> (what should be there), <strong>AccountProduct</strong> (what is there), <strong>Inventory</strong> (how much), <strong>Assessment</strong> (how it looks).</p>
-      </div>
-
-      <h3>Mini cheat sheet</h3>
-      <table>
-        <thead><tr><th>I want to know…</th><th>Query this object</th></tr></thead>
-        <tbody>
-          <tr><td>Who visited which store and when</td><td><code>Visit</code></td></tr>
-          <tr><td>Did the rep finish all required tasks?</td><td><code>VisitTask</code> + <code>ActionPlanItem</code></td></tr>
-          <tr><td>Is the cooler stocked correctly?</td><td><code>AssessmentInd</code> records linked to a Visit</td></tr>
-          <tr><td>What did the rep score?</td><td><code>RetailVisitKpi</code></td></tr>
-          <tr><td>Which products should be in this store?</td><td><code>AssortmentProduct</code> via store's chain</td></tr>
-          <tr><td>Which products are actually in this store?</td><td><code>AccountProduct</code></td></tr>
-          <tr><td>What's currently on the shelf?</td><td><code>InventoryItem</code></td></tr>
-          <tr><td>Is a promotion active here?</td><td><code>Promotion</code> + <code>PromotionChannel</code> filtered by Account</td></tr>
-        </tbody>
-      </table>
-
-      <!-- SOQL -->
-      <h2 id="soql">Sample SOQL queries</h2>
-      <p>Real queries you'd write against the CG Cloud schema. Run these in Developer Console once you've launched a CG-enabled playground.</p>
-
-      <h3>1. All visits for one store this month</h3>
-<pre><code>SELECT Id, Name, ActualVisitStartTime, Status, Owner.Name
-FROM Visit
-WHERE AccountId = '001xx000003DGbZ'
-  AND ActualVisitStartTime = THIS_MONTH
-ORDER BY ActualVisitStartTime DESC</code></pre>
-
-      <h3>2. KPI scores for the last completed visit</h3>
-<pre><code>SELECT KpiDefinition.Name, ActualValue, TargetValue,
-       (ActualValue / TargetValue) * 100 ScorePct
-FROM RetailVisitKpi
-WHERE Visit.Status = 'Complete'
-  AND Visit.AccountId = '001xx000003DGbZ'
-  AND Visit.ActualVisitStartTime = LAST_N_DAYS:7</code></pre>
-
-      <h3>3. "Voids" — products in assortment but not carried</h3>
-<pre><code>// Assortment = what should be there
-// AccountProduct = what is there
-// Find the gap.
-SELECT Product.Name, Product.ProductCode
-FROM AssortmentProduct
-WHERE Assortment.AccountId = :chainHqId
-  AND IsMandatory = TRUE
-  AND ProductId NOT IN (
-      SELECT ProductId
-      FROM AccountProduct
-      WHERE AccountId = :storeId AND IsCarried = TRUE
-  )</code></pre>
-
-      <h3>4. All open VisitTasks for today's route</h3>
-<pre><code>SELECT Visit.Account.Name, Subject, Status, DueDateTime
-FROM VisitTask
-WHERE Visit.OwnerId = :UserInfo.getUserId()
-  AND Visit.PlannedVisitStartTime = TODAY
-  AND Status != 'Completed'
-ORDER BY Visit.PlannedVisitStartTime, Order__c</code></pre>
-
-      <!-- TRY IT -->
-      <h2 id="try">🛠️ Try it in Salesforce</h2>
-      <ol class="stepper">
-        <li>
-          <h4>Open the Object Manager</h4>
-          <p>Setup → Object Manager. Filter for "Visit". You should see <em>Visit</em>, <em>VisitTask</em>, <em>RetailVisitKpi</em>, <em>RetailVisitKpiDefinition</em>.</p>
-        </li>
-        <li>
-          <h4>Create a Retail Store account</h4>
-          <p>App Launcher → Accounts → New. Choose record type <em>Retail Store</em> (if available) or just any account, and fill in name "Trailhead Test Store".</p>
-        </li>
-        <li>
-          <h4>Create a Visit</h4>
-          <p>From the Account record, click the related <em>Visits</em> tab → New. Plan it for today, save.</p>
-        </li>
-        <li>
-          <h4>Inspect the Visit page layout</h4>
-          <p>Notice the related lists: <em>Visit Tasks</em>, <em>Retail Visit KPIs</em>, <em>Assessment Tasks</em>. This is the data model coming alive.</p>
-        </li>
-        <li>
-          <h4>Run a SOQL query</h4>
-          <p>Developer Console → Query Editor → paste query #1 above. See the results — you've just navigated the live data model.</p>
-        </li>
-      </ol>
-
-      <h2>Chapter recap</h2>
-      <div class="card card--accent">
-        <ul>
-          <li>Retail Store = Account (with the Retail Store record type).</li>
-          <li><strong>Visit</strong> is the trunk; VisitTasks, AssessmentTasks, RetailVisitKpis hang off it.</li>
-          <li>The <em>Definition</em> suffix means "template"; without it means "real instance".</li>
-          <li>Assortment = the plan. AccountProduct = reality. The gap = a sales opportunity.</li>
-          <li>Action Plan Templates let admins change the rep's checklist without code.</li>
-        </ul>
-      </div>
-
-      <div class="u-flex u-gap-2 u-mt-6" style="flex-wrap:wrap;">
-        <button class="btn btn--primary" data-mark-complete>Mark as complete</button>
-        <a class="btn btn--outline" href="retail-execution.html">Next: Retail Execution
-          <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+      <hr />
+      <div class="btn-row">
+        <a class="btn btn--primary" href="retail-execution.html">Next: Retail Execution
+          <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a class="btn btn--text" href="quiz.html#data-model">Take the data-model quiz</a>
+        <a class="btn btn--text" href="quiz.html">Quiz yourself</a>
       </div>
-
     </main>
   </div>
-
   <footer class="footer">
-    <div>Built as a learning project · Material Design 3 · Works offline (PWA)</div>
-    <div class="footer__nav">
-      <a href="index.html">Home</a>
-      <a href="data-model.html">Data Model</a>
-      <a href="architect-guide.html">Architect Guide</a>
-      <a href="quiz.html">Quizzes</a>
-      <a href="glossary.html">Glossary</a>
-    </div>
+    <div>A hands-on learning project · Redesigned in the Apple visual system · Not affiliated with Salesforce, Inc.</div>
+    <div class="footer__nav"><a href="index.html">Overview</a><a href="foundations.html">Foundations</a><a href="mobile-offline-dev-guide.html">Developer Guide</a></div>
   </footer>
-
-  <script src="js/main.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

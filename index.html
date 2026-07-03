@@ -3,293 +3,196 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#1A56DB" />
-  <meta name="description" content="Learn Salesforce Consumer Goods Cloud — beginner to architect — with practice examples, Trailhead modules, and quizzes." />
-  <title>CG Cloud Academy — Home</title>
-
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A56DB'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='38' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
-
+  <meta name="theme-color" content="#0071e3" />
+  <meta name="description" content="Learn Salesforce Consumer Goods Cloud — from basics to architect — with a full Mobile Offline Developer Guide, end-to-end use case, and steps." />
+  <title>CG Cloud Academy — Overview</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-family='-apple-system,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
 
   <!-- ===== TOP APP BAR ===== -->
-  <header class="appbar">
+  <header class="appbar" data-od-id="appbar">
     <button class="appbar__menu-btn" aria-label="Open navigation">
-      <span class="material-symbols-outlined">menu</span>
+      <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
-    <a href="index.html" class="appbar__brand" style="text-decoration:none;">
-      <span class="appbar__brand-mark">CG</span>
-      <span>CG Cloud Academy</span>
+    <a href="index.html" class="appbar__brand">
+      <span class="appbar__brand-mark">CG</span><span>Cloud Academy</span>
     </a>
     <div class="appbar__spacer"></div>
     <label class="appbar__search">
-      <span class="material-symbols-outlined" style="font-size:20px; color:var(--md-on-surface-muted);">search</span>
-      <input type="text" placeholder="Search topics… (press Enter)" aria-label="Search" />
+      <svg class="icon icon--sm" viewBox="0 0 24 24" style="color:var(--meta)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="text" placeholder="Search topics… (press Enter)" aria-label="Search topics" />
     </label>
-    <div class="appbar__progress">
-      <span class="material-symbols-outlined" style="font-size:18px;">trending_up</span>
-      <span>0% complete</span>
-    </div>
-    <button class="btn btn--outline" data-install style="display:none;">
-      <span class="material-symbols-outlined" style="font-size:18px;">install_desktop</span>
-      Install app
-    </button>
+    <div class="appbar__progress" data-progress-text><b>0%</b> complete</div>
   </header>
 
   <div class="drawer-scrim"></div>
 
-  <!-- ===== LAYOUT: SIDE NAV + MAIN ===== -->
   <div class="layout">
 
     <!-- ===== SIDE NAV ===== -->
-    <aside class="drawer">
-      <div class="drawer__group-title">Get started</div>
-      <a class="drawer__link" href="index.html"><span class="material-symbols-outlined">home</span>Home<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="introduction.html"><span class="material-symbols-outlined">menu_book</span>Introduction<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+    <aside class="drawer" data-od-id="sidebar">
+      <div class="drawer__group-title">Start here</div>
+      <a class="drawer__link" href="index.html"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Overview</a>
 
-      <div class="drawer__group-title">Core concepts</div>
-      <a class="drawer__link" href="data-model.html"><span class="material-symbols-outlined">schema</span>Data Model<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="retail-execution.html"><span class="material-symbols-outlined">storefront</span>Retail Execution<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="visit-management.html"><span class="material-symbols-outlined">event_available</span>Visit Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="order-management.html"><span class="material-symbols-outlined">shopping_cart</span>Order Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="assortment.html"><span class="material-symbols-outlined">inventory_2</span>Assortment<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="promotions.html"><span class="material-symbols-outlined">local_offer</span>Trade Promotions<span class="material-symbols-outlined drawer__check">check_circle</span></a>
+      <div class="drawer__group-title">Learn</div>
+      <a class="drawer__link" href="foundations.html"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 3v16"/></svg>Foundations</a>
+      <a class="drawer__link" href="mobile-offline.html"><svg class="icon" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>Mobile &amp; Offline</a>
 
-      <div class="drawer__group-title">Advanced</div>
-      <a class="drawer__link" href="mobile-offline.html"><span class="material-symbols-outlined">smartphone</span>Mobile & Offline<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="einstein.html"><span class="material-symbols-outlined">auto_awesome</span>Einstein for CG<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-
-      <div class="drawer__group-title">Hands-on</div>
-      <a class="drawer__link" href="implementation.html"><span class="material-symbols-outlined">build</span>Implementation<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="architect-guide.html"><span class="material-symbols-outlined">architecture</span>Architect Guide<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-
-      <div class="drawer__group-title">Practice</div>
-      <a class="drawer__link" href="trailhead.html"><span class="material-symbols-outlined">hiking</span>Trailhead</a>
-      <a class="drawer__link" href="quiz.html"><span class="material-symbols-outlined">quiz</span>Quizzes</a>
-      <a class="drawer__link" href="glossary.html"><span class="material-symbols-outlined">menu_book</span>Glossary</a>
+      <div class="drawer__group-title">Build</div>
+      <a class="drawer__link" href="mobile-offline-dev-guide.html"><svg class="icon" viewBox="0 0 24 24"><path d="m8 16-4-4 4-4"/><path d="m16 8 4 4-4 4"/><path d="m13 4-2 16"/></svg>Offline Dev Guide</a>
     </aside>
 
     <!-- ===== MAIN ===== -->
     <main class="main">
 
-      <!-- HERO -->
-      <section class="page-hero">
+      <section class="home-hero full">
         <span class="page-hero__eyebrow">Salesforce Industry Cloud</span>
-        <h1>Master Consumer Goods Cloud — from beginner to architect.</h1>
-        <p>A complete, hands-on learning project. Every object, every flow, every Trailhead path, distilled into bite-sized lessons with Salesforce implementation steps and quizzes to make it stick.</p>
-        <div class="u-flex u-gap-2 u-mt-4" style="flex-wrap:wrap;">
-          <a class="btn btn--primary" href="introduction.html">
-            Start learning
-            <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+        <h1>Master Consumer Goods Cloud — from your first object to the offline SDK.</h1>
+        <p>A hands-on academy for admins, developers, and architects. Learn the data model, retail-execution workflow, and trade promotions — then go deep on building the field rep's offline mobile experience, end to end.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="foundations.html">Start with foundations
+            <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn--outline" href="data-model.html">Jump to Data Model</a>
-          <a class="btn btn--text" href="quiz.html">Try a quiz</a>
+          <a class="btn btn--outline" href="mobile-offline-dev-guide.html">Jump to the Dev Guide</a>
         </div>
       </section>
 
-      <!-- PROGRESS WIDGET -->
-      <section class="card card--accent">
-        <div class="u-flex" style="justify-content:space-between; align-items:center; margin-bottom:var(--sp-3);">
+      <!-- Audience strip -->
+      <section class="stat-row full reveal" data-od-id="audience-stats">
+        <div class="stat"><div class="stat__num"><span data-count="20" data-suffix="+">0</span></div><div class="stat__label">Core objects mapped, from Account to RetailVisitKpi</div></div>
+        <div class="stat"><div class="stat__num"><span data-count="3">0</span></div><div class="stat__label">Levels — admin, developer, architect</div></div>
+        <div class="stat"><div class="stat__num"><span data-count="1">0</span></div><div class="stat__label">End-to-end offline use case, coded step by step</div></div>
+      </section>
+
+      <!-- Progress -->
+      <section class="card full reveal" data-od-id="progress-card">
+        <div class="u-flex" style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);margin-bottom:var(--space-4);flex-wrap:wrap;">
           <div>
-            <h3 style="margin:0;">Your learning progress</h3>
-            <small>Click "Mark as complete" on any chapter to track your journey.</small>
+            <h3 style="margin:0;">Your progress</h3>
+            <p style="margin:4px 0 0;font-size:var(--text-sm);">Open a chapter and it counts toward your path — saved on this device.</p>
           </div>
-          <div style="font-family:var(--font-display); font-size:1.5rem; font-weight:700; color:var(--md-primary);">
-            <span data-progress-stat>0 / 11</span>
-          </div>
+          <div style="font-family:var(--font-display);font-size:var(--text-xl);font-weight:600;color:var(--accent-active);"><span data-progress-stat>0 / 4</span></div>
         </div>
         <div class="progress"><div class="progress__bar" data-progress-bar style="width:0%"></div></div>
       </section>
 
-      <!-- LEARNING PATH -->
-      <h2>The learning path</h2>
-      <p>Follow these chapters in order. Each builds on the last — by the end you'll have the same mental model an architect uses to design real CG Cloud implementations.</p>
+      <h2 class="reveal">The learning path</h2>
+      <p class="reveal">Three tracks, in order. Foundations builds the mental model; Mobile &amp; Offline covers the concepts; the Developer Guide is where you actually build it.</p>
 
-      <div class="card-grid">
-
-        <a class="feature-card" href="introduction.html">
-          <div class="feature-card__icon"><span class="material-symbols-outlined">menu_book</span></div>
-          <h3>1. Introduction</h3>
-          <p>What CG Cloud is, who uses it, and the business problems it solves.</p>
-          <div class="feature-card__meta">
-            <span class="chip chip--level">Beginner</span>
-            <span>~10 min</span>
-          </div>
+      <div class="card-grid full">
+        <a class="feature-card reveal" data-delay="1" href="foundations.html" data-od-id="card-foundations">
+          <div class="feature-card__step">TRACK 01</div>
+          <div class="feature-card__icon"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 3v16"/></svg></div>
+          <h3>Foundations</h3>
+          <p>What CG Cloud is, the FAPP-VAOI data model, retail execution, visits, orders, assortment, trade promotions, and Einstein — basics through advanced.</p>
+          <div class="feature-card__meta"><span class="chip chip--beginner">Beginner → Advanced</span><span>~45 min</span></div>
         </a>
 
-        <a class="feature-card" href="data-model.html">
-          <div class="feature-card__icon"><span class="material-symbols-outlined">schema</span></div>
-          <h3>2. Data Model</h3>
-          <p>The 20+ objects you must know, with mnemonic shortcuts to remember every relationship.</p>
-          <div class="feature-card__meta">
-            <span class="chip chip--level">Foundation</span>
-            <span>~25 min</span>
-          </div>
+        <a class="feature-card reveal" data-delay="2" href="mobile-offline.html" data-od-id="card-mobile">
+          <div class="feature-card__step">TRACK 02</div>
+          <div class="feature-card__icon"><svg class="icon" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></div>
+          <h3>Mobile &amp; Offline</h3>
+          <p>Why offline is non-negotiable, the briefcase, the sync model, conflict-resolution strategies, and the rep-UX rules that decide adoption.</p>
+          <div class="feature-card__meta"><span class="chip chip--advanced">Advanced</span><span>~25 min</span></div>
         </a>
 
-        <a class="feature-card" href="retail-execution.html">
-          <div class="feature-card__icon"><span class="material-symbols-outlined">storefront</span></div>
-          <h3>3. Retail Execution</h3>
-          <p>"Perfect Store" KPIs, store audits, and how field reps measure compliance.</p>
-          <div class="feature-card__meta">
-            <span class="chip chip--level">Intermediate</span>
-            <span>~20 min</span>
-          </div>
-        </a>
-
-        <a class="feature-card" href="visit-management.html">
-          <div class="feature-card__icon"><span class="material-symbols-outlined">event_available</span></div>
-          <h3>4. Visit Management</h3>
-          <p>Plan visits, generate tasks, run surveys, and capture results offline.</p>
-          <div class="feature-card__meta">
-            <span class="chip chip--level">Intermediate</span>
-            <span>~25 min</span>
-          </div>
-        </a>
-
-        <a class="feature-card" href="order-management.html">
-          <div class="feature-card__icon"><span class="material-symbols-outlined">shopping_cart</span></div>
-          <h3>5. Order Management</h3>
-          <p>Orders, returns, deliveries, invoices, and Penny-Perfect Pricing.</p>
-          <div class="feature-card__meta">
-            <span class="chip chip--level">Intermediate</span>
-            <span>~20 min</span>
-          </div>
-        </a>
-
-        <a class="feature-card" href="assortment.html">
-          <div class="feature-card__icon"><span class="material-symbols-outlined">inventory_2</span></div>
-          <h3>6. Assortment Planning</h3>
-          <p>Must-stock lists, distribution rules, and store-level assortments.</p>
-          <div class="feature-card__meta">
-            <span class="chip chip--level">Intermediate</span>
-            <span>~15 min</span>
-          </div>
-        </a>
-
-        <a class="feature-card" href="promotions.html">
-          <div class="feature-card__icon"><span class="material-symbols-outlined">local_offer</span></div>
-          <h3>7. Trade Promotion Mgmt</h3>
-          <p>TPM: budgets, promotions, claims, and ROI measurement.</p>
-          <div class="feature-card__meta">
-            <span class="chip chip--level">Advanced</span>
-            <span>~25 min</span>
-          </div>
-        </a>
-
-        <a class="feature-card" href="mobile-offline.html">
-          <div class="feature-card__icon"><span class="material-symbols-outlined">smartphone</span></div>
-          <h3>8. Mobile & Offline</h3>
-          <p>The CG Cloud mobile app, offline sync, conflict resolution.</p>
-          <div class="feature-card__meta">
-            <span class="chip chip--level">Advanced</span>
-            <span>~20 min</span>
-          </div>
-        </a>
-
-        <a class="feature-card" href="einstein.html">
-          <div class="feature-card__icon"><span class="material-symbols-outlined">auto_awesome</span></div>
-          <h3>9. Einstein for CG</h3>
-          <p>Image recognition for shelves, visit recommendations, and forecasting.</p>
-          <div class="feature-card__meta">
-            <span class="chip chip--level">Advanced</span>
-            <span>~20 min</span>
-          </div>
-        </a>
-
-        <a class="feature-card" href="implementation.html">
-          <div class="feature-card__icon"><span class="material-symbols-outlined">build</span></div>
-          <h3>10. Implementation</h3>
-          <p>Step-by-step: enable CG Cloud, configure, customize, and deploy.</p>
-          <div class="feature-card__meta">
-            <span class="chip chip--level">Hands-on</span>
-            <span>~40 min</span>
-          </div>
-        </a>
-
-        <a class="feature-card" href="architect-guide.html">
-          <div class="feature-card__icon"><span class="material-symbols-outlined">architecture</span></div>
-          <h3>11. Architect Guide</h3>
-          <p>Design patterns, anti-patterns, and how to scale.</p>
-          <div class="feature-card__meta">
-            <span class="chip chip--level">Architect</span>
-            <span>~30 min</span>
-          </div>
-        </a>
-
-      </div>
-
-      <!-- PRACTICE -->
-      <h2>Practice & reinforce</h2>
-      <div class="card-grid">
-        <a class="feature-card" href="trailhead.html">
-          <div class="feature-card__icon" style="background:#FFE0B2; color:#FF8A00;"><span class="material-symbols-outlined">hiking</span></div>
-          <h3>Trailhead modules</h3>
-          <p>Curated official Salesforce Trailhead modules, projects, and superbadges.</p>
-        </a>
-        <a class="feature-card" href="quiz.html">
-          <div class="feature-card__icon" style="background:#E8F5E9; color:var(--md-success);"><span class="material-symbols-outlined">quiz</span></div>
-          <h3>Quizzes</h3>
-          <p>Test yourself across six difficulty levels — beginner to architect.</p>
-        </a>
-        <a class="feature-card" href="glossary.html">
-          <div class="feature-card__icon" style="background:#F3E5F5; color:#6A1B9A;"><span class="material-symbols-outlined">menu_book</span></div>
-          <h3>Glossary</h3>
-          <p>Every CG Cloud term, acronym, and object — with quick definitions.</p>
+        <a class="feature-card reveal" data-delay="3" href="mobile-offline-dev-guide.html" data-od-id="card-devguide">
+          <div class="feature-card__step">TRACK 03</div>
+          <div class="feature-card__icon"><svg class="icon" viewBox="0 0 24 24"><path d="m8 16-4-4 4-4"/><path d="m16 8 4 4-4 4"/><path d="m13 4-2 16"/></svg></div>
+          <h3>Offline Developer Guide</h3>
+          <p>The Salesforce Mobile Offline stack: Briefcase config, LWC Offline, the Draft/Sync engine, conflict handlers, and a full end-to-end use case with numbered steps and code.</p>
+          <div class="feature-card__meta"><span class="chip chip--dev">Developer</span><span>~40 min</span></div>
         </a>
       </div>
 
-      <!-- HOW TO USE -->
-      <h2>How to use this site</h2>
-      <div class="callout callout--tip">
-        <span class="material-symbols-outlined callout__icon">tips_and_updates</span>
-        <div class="callout__body">
-          <strong>Recommended approach</strong>
-          <p>Read each chapter in order, do the embedded "Try in Salesforce" exercises, then take the chapter quiz. Mark each chapter complete when finished — your progress saves locally on this device.</p>
+      <h2 class="reveal">All chapters</h2>
+      <p class="reveal">The full academy — every page, grouped the way the sidebar is. Jump straight in.</p>
+      <div class="card-grid full" data-od-id="all-chapters">
+        <div class="feature-card reveal" data-delay="1" data-od-id="grp-start">
+          <h4 style="margin-top:0;">Get started</h4>
+          <ul style="margin:0 0 0 1.1em;font-size:var(--text-sm);">
+            <li><a href="foundations.html">Foundations tour</a></li>
+            <li><a href="introduction.html">Introduction</a> — what CG Cloud is</li>
+            <li><a href="concepts.html">Key Concepts</a> — beginner vocabulary</li>
+          </ul>
+        </div>
+        <div class="feature-card reveal" data-delay="2" data-od-id="grp-core">
+          <h4 style="margin-top:0;">Core concepts</h4>
+          <ul style="margin:0 0 0 1.1em;font-size:var(--text-sm);">
+            <li><a href="data-model.html">Data Model</a></li>
+            <li><a href="objects.html">Object Reference</a> — verified fields</li>
+            <li><a href="retail-execution.html">Retail Execution</a></li>
+            <li><a href="visit-management.html">Visit Management</a></li>
+            <li><a href="order-management.html">Order Management</a></li>
+            <li><a href="assortment.html">Assortment</a></li>
+            <li><a href="promotions.html">Trade Promotions</a></li>
+          </ul>
+        </div>
+        <div class="feature-card reveal" data-delay="3" data-od-id="grp-adv">
+          <h4 style="margin-top:0;">Advanced</h4>
+          <ul style="margin:0 0 0 1.1em;font-size:var(--text-sm);">
+            <li><a href="mobile-offline.html">Mobile &amp; Offline</a></li>
+            <li><a href="einstein.html">Einstein for CG</a></li>
+            <li><a href="agentforce.html">Agentforce for CG</a></li>
+          </ul>
+        </div>
+        <div class="feature-card reveal" data-delay="4" data-od-id="grp-build">
+          <h4 style="margin-top:0;">Build</h4>
+          <ul style="margin:0 0 0 1.1em;font-size:var(--text-sm);">
+            <li><a href="mobile-offline-dev-guide.html">Offline Developer Guide</a></li>
+            <li><a href="implementation.html">Implementation</a></li>
+            <li><a href="architect-guide.html">Architect Guide</a></li>
+          </ul>
+        </div>
+        <div class="feature-card reveal" data-delay="5" data-od-id="grp-practice">
+          <h4 style="margin-top:0;">Practice</h4>
+          <ul style="margin:0 0 0 1.1em;font-size:var(--text-sm);">
+            <li><a href="trailhead.html">Trailhead</a></li>
+            <li><a href="quiz.html">Quizzes</a></li>
+            <li><a href="glossary.html">Glossary</a></li>
+          </ul>
         </div>
       </div>
-      <div class="callout callout--note">
-        <span class="material-symbols-outlined callout__icon">offline_bolt</span>
-        <div class="callout__body">
-          <strong>Works offline</strong>
-          <p>This site is a Progressive Web App. Once loaded, it works without an internet connection. Use the "Install app" button (top right when supported) to add it to your device home screen.</p>
+
+      <h2 class="reveal">Who this is for</h2>
+      <div class="card-grid full">
+        <div class="feature-card reveal" data-delay="1" data-od-id="who-admin">
+          <h4 style="margin-top:0;">Admins</h4>
+          <p>Configure stores, visits, action plans, assessments, and briefcases without code. Know which lever to pull before reaching for Apex.</p>
+        </div>
+        <div class="feature-card reveal" data-delay="2" data-od-id="who-dev">
+          <h4 style="margin-top:0;">Developers</h4>
+          <p>Build offline-capable LWCs, handle drafts and sync conflicts, and extend the CG data model with Apex that respects the mobile constraints.</p>
+        </div>
+        <div class="feature-card reveal" data-delay="3" data-od-id="who-architect">
+          <h4 style="margin-top:0;">Architects</h4>
+          <p>Scope briefcases ruthlessly, choose conflict policy per field, and design a rollout that survives real-world connectivity.</p>
         </div>
       </div>
-      <div class="callout callout--pro">
-        <span class="material-symbols-outlined callout__icon">workspace_premium</span>
+
+      <div class="callout callout--pro reveal" data-od-id="pro-tip">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6z"/></svg>
         <div class="callout__body">
-          <strong>Pro tip from an architect</strong>
-          <p>Don't just read — open a Salesforce <strong>Developer Edition org</strong> and build along. The data model only "clicks" when you click <em>New</em> on each object yourself. Free signup at <a href="https://developer.salesforce.com/signup" target="_blank" rel="noopener">developer.salesforce.com/signup</a>.</p>
+          <strong>Build along in a real org</strong>
+          <p>The data model only clicks when you click <em>New</em> on each object yourself. Spin up a free Developer Edition at <a href="https://developer.salesforce.com/signup" target="_blank" rel="noopener">developer.salesforce.com/signup</a> and follow the "Try it" steps in each chapter.</p>
         </div>
       </div>
 
     </main>
   </div>
 
-  <!-- ===== FOOTER ===== -->
   <footer class="footer">
-    <div>
-      Built as a learning project · Material Design 3 · Works offline (PWA)
-    </div>
+    <div>A hands-on learning project · Redesigned in the Apple visual system · Not affiliated with Salesforce, Inc.</div>
     <div class="footer__nav">
-      <a href="index.html">Home</a>
-      <a href="data-model.html">Data Model</a>
-      <a href="architect-guide.html">Architect Guide</a>
-      <a href="quiz.html">Quizzes</a>
-      <a href="glossary.html">Glossary</a>
-    </div>
-    <div style="margin-top:var(--sp-3); font-size:.8rem;">
-      <a href="javascript:void(0)" onclick="cgcaResetProgress()">Reset progress</a>
+      <a href="foundations.html">Foundations</a>
+      <a href="mobile-offline.html">Mobile &amp; Offline</a>
+      <a href="mobile-offline-dev-guide.html">Developer Guide</a>
+      <a href="javascript:void(0)" data-reset-progress>Reset progress</a>
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

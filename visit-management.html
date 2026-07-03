@@ -3,278 +3,107 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#1A56DB" />
-  <meta name="description" content="Visit Management in CG Cloud: visit planning, cadence, route optimization, check-in/out, and visit lifecycle." />
+  <meta name="theme-color" content="#0071e3" />
+  <meta name="description" content="Visit management in CG Cloud: the visit lifecycle, action plans, tasks and surveys, and route planning." />
   <title>Visit Management — CG Cloud Academy</title>
-
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A56DB'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='38' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-family='-apple-system,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-
-  <header class="appbar">
-    <button class="appbar__menu-btn" aria-label="Open navigation"><span class="material-symbols-outlined">menu</span></button>
-    <a href="index.html" class="appbar__brand" style="text-decoration:none;">
-      <span class="appbar__brand-mark">CG</span><span>CG Cloud Academy</span>
-    </a>
+  <header class="appbar" data-od-id="appbar">
+    <button class="appbar__menu-btn" aria-label="Open navigation"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="index.html" class="appbar__brand"><span class="appbar__brand-mark">CG</span><span>Cloud Academy</span></a>
     <div class="appbar__spacer"></div>
-    <label class="appbar__search">
-      <span class="material-symbols-outlined" style="font-size:20px; color:var(--md-on-surface-muted);">search</span>
-      <input type="text" placeholder="Search topics… (press Enter)" aria-label="Search" />
-    </label>
-    <div class="appbar__progress">
-      <span class="material-symbols-outlined" style="font-size:18px;">trending_up</span>
-      <span>0% complete</span>
-    </div>
+    <label class="appbar__search"><svg class="icon icon--sm" viewBox="0 0 24 24" style="color:var(--meta)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" placeholder="Search topics… (press Enter)" aria-label="Search topics" /></label>
+    <div class="appbar__progress" data-progress-text><b>0%</b> complete</div>
   </header>
-
   <div class="drawer-scrim"></div>
-
   <div class="layout">
-    <aside class="drawer">
-      <div class="drawer__group-title">Get started</div>
-      <a class="drawer__link" href="index.html"><span class="material-symbols-outlined">home</span>Home<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="introduction.html"><span class="material-symbols-outlined">menu_book</span>Introduction<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <div class="drawer__group-title">Core concepts</div>
-      <a class="drawer__link" href="data-model.html"><span class="material-symbols-outlined">schema</span>Data Model<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="retail-execution.html"><span class="material-symbols-outlined">storefront</span>Retail Execution<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="visit-management.html"><span class="material-symbols-outlined">event_available</span>Visit Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="order-management.html"><span class="material-symbols-outlined">shopping_cart</span>Order Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="assortment.html"><span class="material-symbols-outlined">inventory_2</span>Assortment<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="promotions.html"><span class="material-symbols-outlined">local_offer</span>Trade Promotions<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <div class="drawer__group-title">Advanced</div>
-      <a class="drawer__link" href="mobile-offline.html"><span class="material-symbols-outlined">smartphone</span>Mobile & Offline<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="einstein.html"><span class="material-symbols-outlined">auto_awesome</span>Einstein for CG<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <div class="drawer__group-title">Hands-on</div>
-      <a class="drawer__link" href="implementation.html"><span class="material-symbols-outlined">build</span>Implementation<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="architect-guide.html"><span class="material-symbols-outlined">architecture</span>Architect Guide<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <div class="drawer__group-title">Practice</div>
-      <a class="drawer__link" href="trailhead.html"><span class="material-symbols-outlined">hiking</span>Trailhead</a>
-      <a class="drawer__link" href="quiz.html"><span class="material-symbols-outlined">quiz</span>Quizzes</a>
-      <a class="drawer__link" href="glossary.html"><span class="material-symbols-outlined">menu_book</span>Glossary</a>
-    </aside>
-
+    <aside class="drawer" data-od-id="sidebar"></aside>
     <main class="main">
-
-      <nav class="crumbs"><a href="index.html">Home</a><span>›</span>Visit Management</nav>
+      <nav class="crumbs"><a href="index.html">Overview</a><span>›</span>Visit Management</nav>
 
       <section class="page-hero">
         <span class="page-hero__eyebrow">Chapter 4 · Intermediate</span>
-        <h1>Visit Management</h1>
-        <p>The Visit is the heartbeat of CG Cloud. Plan it well — and reps execute on autopilot. Plan it badly — and execution falls apart.</p>
+        <h1>Visit management.</h1>
+        <p>The Visit is the heartbeat object. It's the container for everything a rep does in a store — the audit, the photos, the order — and its lifecycle is the workflow you'll automate most.</p>
       </section>
 
-      <h2 id="what-is-visit">What "a Visit" really means</h2>
-      <p>A <code>Visit</code> record represents one rep going to one Account at one specific time. It bundles together <em>everything</em> that should happen at that store: surveys, photo audits, order taking, planogram check, competitive intel.</p>
-
-      <div class="callout callout--memory">
-        <span class="material-symbols-outlined callout__icon">psychology</span>
-        <div class="callout__body">
-          <strong>Memory hook — "A Visit is a folder"</strong>
-          <p>The Visit is an empty folder created when the appointment is scheduled. As the rep does their job, paper (tasks, surveys, photos, orders) gets added. At the end of the day, the folder is closed. Reports query the folders.</p>
-        </div>
+      <h2 class="reveal">The visit lifecycle</h2>
+      <div class="flow reveal" data-od-id="lifecycle-viz">
+        <div class="flow__node"><b>Plan</b><span>manager schedules</span></div>
+        <div class="flow__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="flow__node"><b>Prepare</b><span>tasks + briefcase sync</span></div>
+        <div class="flow__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="flow__node flow__node--accent"><b>Execute</b><span>rep works the store</span></div>
+        <div class="flow__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="flow__node"><b>Close &amp; sync</b><span>scores recompute</span></div>
       </div>
-
-      <h2 id="types">Three types of visits</h2>
-      <table>
-        <thead><tr><th>Type</th><th>Created when</th><th>Use case</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Planned (recurring)</strong></td><td>By a scheduling job from store cadence</td><td>The rep's standard route. 90% of visits.</td></tr>
-          <tr><td><strong>Ad-hoc</strong></td><td>Manually by rep or manager</td><td>Customer call-out, urgent issue, opportunity follow-up.</td></tr>
-          <tr><td><strong>Recommended</strong></td><td>By Einstein, based on signals (e.g., out-of-stocks)</td><td>"This store has trended down — go visit." Covered in <a href="einstein.html">Einstein</a>.</td></tr>
-        </tbody>
-      </table>
-
-      <h2 id="lifecycle">The Visit lifecycle</h2>
-      <p>Six states. Memorise them — every flow, every report, every permission set is shaped around them.</p>
-
-      <pre><code>  Planned ──► Released ──► InProgress ──► Complete ──► Reviewed ──► Closed
-                  │
-                  └─► Cancelled  (any time before Complete)</code></pre>
-
-      <ul>
-        <li><strong>Planned</strong> — a future appointment, not yet visible to rep on mobile.</li>
-        <li><strong>Released</strong> — pushed to the rep's mobile, now visible in their schedule.</li>
-        <li><strong>InProgress</strong> — rep checked in (often via geolocation).</li>
-        <li><strong>Complete</strong> — rep checked out / pressed "End Visit".</li>
-        <li><strong>Reviewed</strong> — manager has reviewed, optional but useful.</li>
-        <li><strong>Closed</strong> — no further changes; this state locks records for audit.</li>
-      </ul>
-
-      <h2 id="planning">Visit planning — cadence & routes</h2>
-      <p>Two design decisions you make every implementation:</p>
-
-      <h3>1. Cadence — how often to visit each store</h3>
-      <p>Each Account has a <code>VisitFrequency</code> (Weekly, Bi-weekly, Monthly). A scheduled job (Apex Schedulable, Flow Scheduled-Triggered, or 3rd-party tool) generates Visit records ahead of time.</p>
-
-<pre><code>// Sample Apex sketch — generate next week's visits for active reps
-public class CG_VisitGenerator implements Schedulable {
-    public void execute(SchedulableContext sc) {
-        Date startOfNextWeek = Date.today().addDays(7 - Date.today().toStartOfWeek().daysBetween(Date.today()));
-        List&lt;Account&gt; stores = [
-            SELECT Id, OwnerId, VisitFrequency__c, ShippingAddress
-            FROM Account
-            WHERE RecordType.Name = 'Retail Store'
-              AND IsActive__c = TRUE
-        ];
-        List&lt;Visit&gt; toInsert = new List&lt;Visit&gt;();
-        for (Account a : stores) {
-            if (shouldVisit(a, startOfNextWeek)) {
-                toInsert.add(new Visit(
-                    AccountId = a.Id,
-                    OwnerId = a.OwnerId,
-                    PlannedVisitStartTime = nextSlot(a, startOfNextWeek),
-                    Status = 'Planned'
-                ));
-            }
-        }
-        insert toInsert;
-    }
-}</code></pre>
-
-      <h3>2. Route — the order to visit them in</h3>
-      <p>A 10-store route in random order takes 8 hours. Optimised by location, it takes 5. Three options:</p>
-
-      <table>
-        <thead><tr><th>Approach</th><th>When to use</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Manual</strong> — rep arranges their own day</td><td>Very small teams, experienced reps</td></tr>
-          <tr><td><strong>Manager-built</strong> — district manager sequences via map view</td><td>Mid-size teams, weekly planning meetings</td></tr>
-          <tr><td><strong>Auto-optimised</strong> — algorithm sequences for shortest drive</td><td>Large fleets; usually 3rd-party (Salesforce Maps, ServiceMax) integrated</td></tr>
-        </tbody>
-      </table>
-
-      <div class="callout callout--pro">
-        <span class="material-symbols-outlined callout__icon">workspace_premium</span>
-        <div class="callout__body">
-          <strong>Architect insight — don't reinvent the wheel</strong>
-          <p>Salesforce has <em>Salesforce Maps</em> (formerly MapAnything) and <em>Field Service</em> with mature routing engines. Unless you have unusual constraints, integrate, don't build. Custom routing in Apex is a multi-month project that's never as good as a dedicated product.</p>
-        </div>
-      </div>
-
-      <h2 id="action-plan">Hooking up the Action Plan</h2>
-      <p>When a Visit is created, you usually want to attach a templated checklist of tasks. The standard pattern:</p>
-
-      <ol class="stepper">
-        <li><h4>Define an Action Plan Template</h4><p>Setup → Action Plans → New. Add 5–10 items: "Greet manager", "Cooler audit", "Place reorder", "Photo of endcap", "Check competitor pricing".</p></li>
-        <li><h4>Trigger plan creation on Visit insert</h4><p>Record-triggered Flow on Visit (After Save): if RecordType matches and ActionPlan doesn't exist, call the standard <em>Create Action Plan</em> invocable action.</p></li>
-        <li><h4>Verify on the Visit page</h4><p>The Visit's "Tasks" related list should now show all items, in order, with statuses.</p></li>
+      <ol class="stepper reveal" data-od-id="lifecycle">
+        <li><h4>Plan</h4><p>A manager schedules visits by route and cadence. An <code>ActionPlanTemplate</code> attaches the right task list to each one.</p></li>
+        <li><h4>Prepare</h4><p>Tasks and surveys generate as instances; the visit and its children sync down into the rep's briefcase.</p></li>
+        <li><h4>Execute</h4><p>The rep works the task list in the store — audits, photos, order entry — usually offline.</p></li>
+        <li><h4>Close &amp; sync</h4><p>The rep marks the visit complete; end-of-day sync pushes everything back and recomputes KPI scores.</p></li>
       </ol>
 
-      <h2 id="checkin">Check-in, geolocation, and integrity</h2>
-      <p>How do you know the rep actually went to the store? Three layers of integrity:</p>
+      <h2 class="reveal">Action plans &amp; tasks</h2>
+      <p class="reveal">An <strong>ActionPlan</strong> is the ordered checklist for a visit, built from a reusable <strong>ActionPlanTemplate</strong>. Change the template once and every future visit inherits it — the Definition-vs-instance pattern in action.</p>
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>Task type</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Assessment / survey</td><td>Count facings, check price, confirm promotion display.</td></tr>
+            <tr><td>Order</td><td>Place a replenishment order for detected voids.</td></tr>
+            <tr><td>Photo</td><td>Capture the shelf for Einstein image recognition.</td></tr>
+            <tr><td>Custom action</td><td>Collect a signature, log a competitor note.</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-      <ul>
-        <li><strong>GPS check-in.</strong> Mobile app captures the rep's lat/long when they press <em>Start Visit</em>. Compare to the Account's location — flag if &gt; 200m away.</li>
-        <li><strong>Time-on-site.</strong> Track <code>ActualVisitStartTime</code> and <code>ActualVisitEndTime</code>. Visits under 10 minutes are suspicious.</li>
-        <li><strong>Photo timestamps.</strong> Each photo includes EXIF data; mismatches with check-in time are a red flag.</li>
-      </ul>
-
-      <div class="callout callout--warning">
-        <span class="material-symbols-outlined callout__icon">warning</span>
+      <h2 class="reveal">Route &amp; visit planning</h2>
+      <p class="reveal">Managers plan visit frequency by store value and coverage rules — high-volume stores weekly, tail stores monthly. Good planning balances the route so a rep's day is full but achievable, and so the briefcase stays small.</p>
+      <div class="callout callout--tip reveal">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
         <div class="callout__body">
-          <strong>Anti-pattern: hard-blocking on geolocation</strong>
-          <p>It's tempting to refuse check-in if GPS is &gt; 200m off. Don't. GPS is unreliable in malls and underground stores. Use it as a <em>flag</em> for review, not a hard block — or you'll have reps unable to work.</p>
+          <strong>Wizard mode wins adoption</strong>
+          <p>Present the task list as a step-by-step wizard that auto-advances on save. Reps move faster and skip fewer steps than with a tabbed layout.</p>
         </div>
       </div>
 
-      <h2 id="practice">Practice example: build a recurring visit generator</h2>
-      <div class="card card--accent">
-        <p><strong>Scenario.</strong> Stores need to be visited weekly. Build a no-code Flow that generates next week's visits every Sunday night.</p>
-
-        <p><strong>Implementation:</strong></p>
-        <ol>
-          <li>Setup → Flows → New → <em>Schedule-Triggered Flow</em>. Run weekly Sunday 23:00.</li>
-          <li>Object: Account. Filter: <code>RecordType = Retail Store AND IsActive__c = TRUE AND VisitFrequency__c = "Weekly"</code>.</li>
-          <li>For each record (Loop), create a Visit:
-            <ul>
-              <li><code>AccountId</code> = current Account.Id</li>
-              <li><code>OwnerId</code> = current Account.OwnerId</li>
-              <li><code>PlannedVisitStartTime</code> = next Wednesday 09:00 (use formula)</li>
-              <li><code>Status</code> = "Planned"</li>
-            </ul>
-          </li>
-          <li>Activate the flow. Test by setting <em>Run Now</em> in Setup → Scheduled Flows.</li>
-        </ol>
-
-        <p><strong>Bonus.</strong> Wire up Action Plan creation on the Visit's after-save flow.</p>
+      <h2 id="worked" class="reveal">Worked example: a rep's Tuesday</h2>
+      <div class="eg reveal"><span class="eg__k">Example</span><p>08:00 — the app shows 6 visits in "Today". 09:15 at Store #204: open the visit → work the action plan (count facings, photo, price check) → 3 voids found → draft an order → mark complete. The Perfect Store score recalculates on sync.</p></div>
+      <p class="reveal">Fetch a rep's visits for today:</p>
+      <div class="codeblock reveal" data-od-id="vm-soql">
+        <div class="codeblock__bar"><span>SOQL · today's visits for the current user</span>
+          <button class="copy-btn" type="button"><svg class="icon icon--sm" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-label>Copy</span></button>
+        </div>
+        <pre><code>SELECT Id, Account.Name, PlannedVisitStartTime, Status
+FROM Visit
+WHERE OwnerId = :UserInfo.getUserId()
+  AND PlannedVisitStartTime = TODAY
+ORDER BY PlannedVisitStartTime</code></pre>
+      </div>
+      <div class="callout callout--note reveal">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <div class="callout__body">
+          <strong>Generating tasks is a record-triggered Flow</strong>
+          <p>When a Visit is created with an <code>ActionPlanTemplate</code>, a Flow (or the standard "Create Action Plan" action) spins up the <code>ActionPlan</code> and its <code>AssessmentTask</code> instances — one fresh set per visit. Configure it once; it fires for every visit after.</p>
+        </div>
       </div>
 
-      <h2 id="advanced">Advanced patterns</h2>
-
-      <h3>Variable-frequency stores</h3>
-      <p>Top stores get visited weekly, mid-tier bi-weekly, long-tail monthly. Add a <code>VisitFrequency</code> picklist on Account; have the schedule check this on each run.</p>
-
-      <h3>Skip dates / blackouts</h3>
-      <p>Holidays, store renovations, manager unavailable. Add a <code>Visit_Blackout__c</code> child object on Account with start/end dates; the generator filters them out.</p>
-
-      <h3>Coverage analytics</h3>
-      <p>Build a report: "Stores not visited in last 21 days". Push to a manager dashboard. This catches schedule failures before they hurt KPIs.</p>
-
-      <h3>Visit audit & coaching loop</h3>
-      <p>After completion, generate a <code>Coaching Task</code> for the manager whenever a visit's score drops below threshold. Use a record-triggered Flow.</p>
-
-      <h2 id="anti-patterns">Common anti-patterns</h2>
-      <table>
-        <thead><tr><th>Mistake</th><th>Why it hurts</th><th>Better approach</th></tr></thead>
-        <tbody>
-          <tr><td>One mega-visit instead of separate per-day visits</td><td>Reporting becomes impossible</td><td>One Visit per check-in, even back-to-back same store</td></tr>
-          <tr><td>Visit without an Account</td><td>Breaks all rollups, dashboards, ownership</td><td>Make AccountId required; never use anonymous visits</td></tr>
-          <tr><td>Storing photos inside Visit notes</td><td>Hits storage limits, no searchability</td><td>Use Files / ContentDocumentLink to Visit</td></tr>
-          <tr><td>Editing closed Visits</td><td>Audit history corrupts</td><td>Validation rule: prevent edits when Status = "Closed"</td></tr>
-          <tr><td>Soft-deleting Visits</td><td>Reps lose history, KPIs break</td><td>Cancel via Status, never delete</td></tr>
-        </tbody>
-      </table>
-
-      <h2 id="try">🛠️ Try in Salesforce</h2>
-      <ol class="stepper">
-        <li><h4>Create three Retail Store accounts</h4><p>With OwnerId = your user, ShippingAddress filled, VisitFrequency = "Weekly".</p></li>
-        <li><h4>Build the schedule-triggered Flow</h4><p>From the practice example above. Activate it and run on demand.</p></li>
-        <li><h4>Verify the Visits</h4><p>App Launcher → Visits. You should see three new "Planned" visits, one per account.</p></li>
-        <li><h4>Open one and check in</h4><p>Change Status to "InProgress", note ActualVisitStartTime auto-populates (if your validation rule does that). Capture the ID.</p></li>
-        <li><h4>Add an Action Plan</h4><p>From the Visit detail page, click <em>New Action Plan</em> → choose your template → save.</p></li>
-        <li><h4>Complete the visit</h4><p>Mark all action plan items done. Set Status = "Complete". Watch the KPI rollup fire if you finished the Retail Execution chapter.</p></li>
-      </ol>
-
-      <h2>Chapter recap</h2>
-      <div class="card card--accent">
-        <ul>
-          <li>The Visit is a folder — everything done at the store hangs off it.</li>
-          <li>Three types: Planned (90%), Ad-hoc, Recommended (Einstein).</li>
-          <li>Six states: Planned → Released → InProgress → Complete → Reviewed → Closed.</li>
-          <li>Use <em>Salesforce Maps</em> for routing instead of building it.</li>
-          <li>Treat geolocation as a flag, never a hard block.</li>
-        </ul>
-      </div>
-
-      <div class="u-flex u-gap-2 u-mt-6" style="flex-wrap:wrap;">
-        <button class="btn btn--primary" data-mark-complete>Mark as complete</button>
-        <a class="btn btn--outline" href="order-management.html">Next: Order Management
-          <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+      <hr />
+      <div class="btn-row">
+        <a class="btn btn--primary" href="order-management.html">Next: Order Management
+          <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a class="btn btn--text" href="quiz.html#visit-management">Take the chapter quiz</a>
+        <a class="btn btn--text" href="quiz.html">Quiz yourself</a>
       </div>
-
     </main>
   </div>
-
   <footer class="footer">
-    <div>Built as a learning project · Material Design 3 · Works offline (PWA)</div>
-    <div class="footer__nav">
-      <a href="index.html">Home</a>
-      <a href="data-model.html">Data Model</a>
-      <a href="architect-guide.html">Architect Guide</a>
-      <a href="quiz.html">Quizzes</a>
-      <a href="glossary.html">Glossary</a>
-    </div>
+    <div>A hands-on learning project · Redesigned in the Apple visual system · Not affiliated with Salesforce, Inc.</div>
+    <div class="footer__nav"><a href="index.html">Overview</a><a href="foundations.html">Foundations</a><a href="mobile-offline-dev-guide.html">Developer Guide</a></div>
   </footer>
-
-  <script src="js/main.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

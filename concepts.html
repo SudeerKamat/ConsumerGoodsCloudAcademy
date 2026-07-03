@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0071e3" />
+  <meta name="description" content="The must-know Consumer Goods Cloud concepts for beginners, in plain English with a simple example for each: SKU, facing, planogram, void, Perfect Store, visit vs order, offline, and more." />
+  <title>Key Concepts — CG Cloud Academy</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-family='-apple-system,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="appbar" data-od-id="appbar">
+    <button class="appbar__menu-btn" aria-label="Open navigation"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="index.html" class="appbar__brand"><span class="appbar__brand-mark">CG</span><span>Cloud Academy</span></a>
+    <div class="appbar__spacer"></div>
+    <label class="appbar__search"><svg class="icon icon--sm" viewBox="0 0 24 24" style="color:var(--meta)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" placeholder="Search topics… (press Enter)" aria-label="Search topics" /></label>
+    <div class="appbar__progress" data-progress-text><b>0%</b> complete</div>
+  </header>
+  <div class="drawer-scrim"></div>
+  <div class="layout">
+    <aside class="drawer" data-od-id="sidebar"></aside>
+    <main class="main">
+      <nav class="crumbs"><a href="index.html">Overview</a><span>›</span>Key Concepts</nav>
+
+      <section class="page-hero">
+        <span class="page-hero__eyebrow">Get started · Beginner</span>
+        <h1>Key concepts, in plain English.</h1>
+        <p>Before the objects and the code, learn the words the field uses every day. Each concept here comes with one simple, concrete example so it sticks. Read this once and the rest of the academy will make far more sense.</p>
+      </section>
+
+      <div class="callout callout--tip reveal">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+        <div class="callout__body">
+          <strong>How to read this page</strong>
+          <p>Picture a real supermarket aisle as you go. Every concept below is something a rep can literally see or do in that aisle — the software just records it.</p>
+        </div>
+      </div>
+
+      <!-- ============ THE SHELF ============ -->
+      <h2 id="shelf" class="reveal">The shelf, in plain words</h2>
+      <p class="reveal">Picture one shelf. This is what the rep and the software both "see":</p>
+      <div class="shelf reveal" data-od-id="shelf-viz">
+        <div class="shelf__cell">CG</div><div class="shelf__cell">CG</div><div class="shelf__cell">CG</div><div class="shelf__cell">CG</div><div class="shelf__cell">CG</div>
+        <div class="shelf__cell shelf__cell--other"></div><div class="shelf__cell shelf__cell--other"></div><div class="shelf__cell shelf__cell--other"></div><div class="shelf__cell shelf__cell--other"></div><div class="shelf__cell shelf__cell--other"></div>
+        <div class="shelf__cell shelf__cell--other"></div><div class="shelf__cell shelf__cell--other"></div><div class="shelf__cell shelf__cell--other"></div><div class="shelf__cell shelf__cell--other"></div><div class="shelf__cell shelf__cell--other"></div>
+        <div class="shelf__cell shelf__cell--void">×</div><div class="shelf__cell shelf__cell--void">×</div><div class="shelf__cell shelf__cell--void">×</div>
+      </div>
+      <p class="viz-legend reveal"><b>Blue</b> = your 5 facings · <b>grey</b> = competitors · <b>dashed ×</b> = 3 voids (must-stock that's missing). Share of shelf = 5 of 20 = 25%.</p>
+
+      <div class="concept reveal">
+        <h3>SKU (a single product variant)</h3>
+        <p>SKU means "Stock Keeping Unit" — one exact, sellable product. Change the size, flavour, or pack and it's a different SKU.</p>
+        <div class="eg"><span class="eg__k">Example</span><p>A 330 ml Coke can is one SKU. A 500 ml Coke bottle is a <em>different</em> SKU. A 6-pack of the cans is a third SKU. Same brand, three SKUs.</p></div>
+      </div>
+
+      <div class="concept reveal">
+        <h3>Facing &amp; share of shelf</h3>
+        <p>A "facing" is one unit of a product visible at the front of the shelf. "Share of shelf" is how many of the facings in a category are yours.</p>
+        <div class="eg"><span class="eg__k">Example</span><p>The soda shelf shows 20 facings. 5 are your brand. Your share of shelf is 5 ÷ 20 = <strong>25%</strong>. Win more facings and shoppers see you first.</p></div>
+      </div>
+
+      <div class="concept reveal">
+        <h3>Planogram</h3>
+        <p>A planogram is the agreed picture of how a shelf <em>should</em> look — which products, in what order, at what height.</p>
+        <div class="eg"><span class="eg__k">Example</span><p>The planogram says "premium juice at eye level, value juice on the bottom shelf." The rep's job is to make the real shelf match that picture.</p></div>
+      </div>
+
+      <!-- ============ WHAT CG TRACKS ============ -->
+      <h2 id="tracking" class="reveal">What CG Cloud is checking</h2>
+
+      <div class="concept reveal">
+        <h3>Must-stock list &amp; a "void"</h3>
+        <p>The must-stock list is the set of products a store is supposed to carry. A <strong>void</strong> is a must-stock product that's missing from the shelf.</p>
+        <div class="eg"><span class="eg__k">Example</span><p>Store #204 must stock 50 SKUs. The rep counts only 47 on the shelf. The 3 missing ones are voids — and each is a lost sale the rep can fix by placing an order.</p></div>
+      </div>
+
+      <div class="concept reveal">
+        <h3>Perfect Store score</h3>
+        <p>A single 0–100 number that says how close a store is to the ideal shelf, built from checks like availability, facings, and price.</p>
+        <div class="eg"><span class="eg__k">Example</span><p>Everything's stocked and priced right, but a promotion display is missing. The store scores <strong>85/100</strong>. Put the display up and it climbs to 100.</p></div>
+      </div>
+
+      <div class="concept reveal">
+        <h3>Assortment</h3>
+        <p>The specific list of SKUs <em>this</em> store should carry. Big stores carry more; small stores carry a focused set.</p>
+        <div class="eg"><span class="eg__k">Example</span><p>A large hypermarket's assortment is 200 SKUs. A corner shop's is 40 — just the fast sellers. The must-stock list comes straight from the assortment.</p></div>
+      </div>
+
+      <!-- ============ HOW WORK FLOWS ============ -->
+      <h2 id="work" class="reveal">How the work flows</h2>
+
+      <div class="concept reveal">
+        <h3>Visit vs Order</h3>
+        <p>A <strong>Visit</strong> is the rep showing up at a store to check and fix things. An <strong>Order</strong> is what the store agrees to buy. One visit can create one order — or none.</p>
+        <div class="eg"><span class="eg__k">Example</span><p>The rep visits, audits the shelf, finds 3 voids, and the manager agrees to reorder them. The visit records the audit; the order records the 3 SKUs and quantities.</p></div>
+      </div>
+
+      <div class="concept reveal">
+        <h3>Definition vs instance (the big one)</h3>
+        <p>A <strong>Definition</strong> is a template you set up once. An <strong>instance</strong> is a copy created each time it's used. This one pattern explains half the data model.</p>
+        <div class="eg"><span class="eg__k">Example</span><p>Think of a recipe (definition) vs a cooked meal (instance). One "Store Audit" survey template drives thousands of actual filled-in audits — one per visit.</p></div>
+      </div>
+
+      <div class="concept reveal">
+        <h3>Who does what: rep vs manager</h3>
+        <p>The <strong>manager</strong> plans (routes, targets, promotions) from the office. The <strong>rep</strong> executes in the store. CG Cloud is the shared system between them.</p>
+        <div class="eg"><span class="eg__k">Example</span><p>Monday: the manager schedules the rep's 8 stores for the week. Tuesday–Friday: the rep works that list store by store, and the results flow back for the manager to review.</p></div>
+      </div>
+
+      <!-- ============ OFFLINE ============ -->
+      <h2 id="offline" class="reveal">Why "offline" keeps coming up</h2>
+      <p class="reveal">Stores often have terrible phone signal — think a supermarket basement or a metal-walled warehouse. The rep still has to work. So the app downloads what they need in advance (the "briefcase") and saves their work locally, syncing later.</p>
+      <div class="eg reveal"><span class="eg__k">Example</span><p>The rep loses signal in aisle 5, but still opens the visit, answers the survey, and places the order. Ten minutes later signal returns, the app syncs, and everything appears on the server as if it were online the whole time.</p></div>
+      <div class="callout callout--note reveal">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <div class="callout__body">
+          <strong>Go deeper when you're ready</strong>
+          <p>The <a href="mobile-offline.html">Mobile &amp; Offline</a> chapter explains the briefcase and sync; the <a href="mobile-offline-dev-guide.html">Developer Guide</a> shows how to build it.</p>
+        </div>
+      </div>
+
+      <hr />
+      <div class="btn-row">
+        <a class="btn btn--primary" href="data-model.html">Next: The Data Model
+          <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn--text" href="glossary.html">Open the glossary</a>
+      </div>
+    </main>
+  </div>
+  <footer class="footer">
+    <div>A hands-on learning project · Redesigned in the Apple visual system · Not affiliated with Salesforce, Inc.</div>
+    <div class="footer__nav"><a href="index.html">Overview</a><a href="foundations.html">Foundations</a><a href="mobile-offline-dev-guide.html">Developer Guide</a></div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

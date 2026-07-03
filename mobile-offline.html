@@ -3,291 +3,204 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#1A56DB" />
-  <meta name="description" content="The CG Cloud mobile app and offline strategy: sync, conflict resolution, briefcase, and field-rep UX." />
-  <title>Mobile & Offline — CG Cloud Academy</title>
-
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A56DB'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='38' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+  <meta name="theme-color" content="#0071e3" />
+  <meta name="description" content="CG Cloud mobile & offline concepts: why offline matters, the briefcase, the sync model, conflict resolution, and rep UX rules." />
+  <title>Mobile &amp; Offline — CG Cloud Academy</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-family='-apple-system,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
 
-  <header class="appbar">
-    <button class="appbar__menu-btn" aria-label="Open navigation"><span class="material-symbols-outlined">menu</span></button>
-    <a href="index.html" class="appbar__brand" style="text-decoration:none;">
-      <span class="appbar__brand-mark">CG</span><span>CG Cloud Academy</span>
-    </a>
+  <header class="appbar" data-od-id="appbar">
+    <button class="appbar__menu-btn" aria-label="Open navigation"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="index.html" class="appbar__brand"><span class="appbar__brand-mark">CG</span><span>Cloud Academy</span></a>
     <div class="appbar__spacer"></div>
     <label class="appbar__search">
-      <span class="material-symbols-outlined" style="font-size:20px; color:var(--md-on-surface-muted);">search</span>
-      <input type="text" placeholder="Search topics… (press Enter)" aria-label="Search" />
+      <svg class="icon icon--sm" viewBox="0 0 24 24" style="color:var(--meta)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="text" placeholder="Search topics… (press Enter)" aria-label="Search topics" />
     </label>
-    <div class="appbar__progress">
-      <span class="material-symbols-outlined" style="font-size:18px;">trending_up</span>
-      <span>0% complete</span>
-    </div>
+    <div class="appbar__progress" data-progress-text><b>0%</b> complete</div>
   </header>
 
   <div class="drawer-scrim"></div>
 
   <div class="layout">
-    <aside class="drawer">
-      <div class="drawer__group-title">Get started</div>
-      <a class="drawer__link" href="index.html"><span class="material-symbols-outlined">home</span>Home<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="introduction.html"><span class="material-symbols-outlined">menu_book</span>Introduction<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <div class="drawer__group-title">Core concepts</div>
-      <a class="drawer__link" href="data-model.html"><span class="material-symbols-outlined">schema</span>Data Model<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="retail-execution.html"><span class="material-symbols-outlined">storefront</span>Retail Execution<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="visit-management.html"><span class="material-symbols-outlined">event_available</span>Visit Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="order-management.html"><span class="material-symbols-outlined">shopping_cart</span>Order Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="assortment.html"><span class="material-symbols-outlined">inventory_2</span>Assortment<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="promotions.html"><span class="material-symbols-outlined">local_offer</span>Trade Promotions<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <div class="drawer__group-title">Advanced</div>
-      <a class="drawer__link" href="mobile-offline.html"><span class="material-symbols-outlined">smartphone</span>Mobile & Offline<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="einstein.html"><span class="material-symbols-outlined">auto_awesome</span>Einstein for CG<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <div class="drawer__group-title">Hands-on</div>
-      <a class="drawer__link" href="implementation.html"><span class="material-symbols-outlined">build</span>Implementation<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="architect-guide.html"><span class="material-symbols-outlined">architecture</span>Architect Guide<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <div class="drawer__group-title">Practice</div>
-      <a class="drawer__link" href="trailhead.html"><span class="material-symbols-outlined">hiking</span>Trailhead</a>
-      <a class="drawer__link" href="quiz.html"><span class="material-symbols-outlined">quiz</span>Quizzes</a>
-      <a class="drawer__link" href="glossary.html"><span class="material-symbols-outlined">menu_book</span>Glossary</a>
+    <aside class="drawer" data-od-id="sidebar">
+      <div class="drawer__group-title">Start here</div>
+      <a class="drawer__link" href="index.html"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Overview</a>
+      <div class="drawer__group-title">Learn</div>
+      <a class="drawer__link" href="foundations.html"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 3v16"/></svg>Foundations</a>
+      <a class="drawer__link" href="mobile-offline.html"><svg class="icon" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>Mobile &amp; Offline</a>
+      <div class="drawer__group-title">Build</div>
+      <a class="drawer__link" href="mobile-offline-dev-guide.html"><svg class="icon" viewBox="0 0 24 24"><path d="m8 16-4-4 4-4"/><path d="m16 8 4 4-4 4"/><path d="m13 4-2 16"/></svg>Offline Dev Guide</a>
     </aside>
 
     <main class="main">
+      <nav class="crumbs"><a href="index.html">Overview</a><span>›</span>Mobile &amp; Offline</nav>
 
-      <nav class="crumbs"><a href="index.html">Home</a><span>›</span>Mobile & Offline</nav>
+      <aside class="toc" aria-label="On this page">
+        <div class="toc__title">On this page</div>
+        <a href="#why">Why offline</a>
+        <a href="#apps">App options</a>
+        <a href="#briefcase">The briefcase</a>
+        <a href="#sync">Sync model</a>
+        <a href="#conflicts">Conflicts</a>
+        <a href="#ux">Rep UX</a>
+        <a href="#practice">Practice</a>
+      </aside>
 
       <section class="page-hero">
-        <span class="page-hero__eyebrow">Chapter 8 · Advanced</span>
-        <h1>Mobile & Offline</h1>
-        <p>The reason CG Cloud exists. A field rep in a steel-walled supermarket basement with no signal still needs to take orders, fill surveys, and capture photos. Offline is non-negotiable.</p>
+        <span class="page-hero__eyebrow">Track 02 · Advanced</span>
+        <h1>Mobile &amp; Offline.</h1>
+        <p>The reason CG Cloud exists. A rep in a steel-walled supermarket basement with no signal still needs to take orders, run surveys, and capture photos. Offline is non-negotiable — this chapter covers the concepts before you build them.</p>
       </section>
 
-      <h2 id="why-offline">Why offline is a first-class concern</h2>
-      <ul>
-        <li>Reps work in big-box stores, supermarket basements, malls — bad cell coverage.</li>
-        <li>A 5-second sync delay × 12 stores × 50 reps = lost productivity.</li>
-        <li>If the app fails offline, reps revert to clipboards. You'll lose adoption.</li>
-        <li>You're paying for the licence — only working online is half a product.</li>
+      <h2 id="why" class="reveal">Why offline is a first-class concern</h2>
+      <ul class="reveal">
+        <li>Reps work in big-box stores, basements, and malls — coverage is unreliable.</li>
+        <li>A 5-second sync delay × 12 stores × 50 reps compounds into real lost productivity.</li>
+        <li>If the app fails offline, reps revert to clipboards — and you lose adoption for good.</li>
       </ul>
-
-      <div class="callout callout--memory">
-        <span class="material-symbols-outlined callout__icon">psychology</span>
+      <div class="callout callout--note reveal">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
         <div class="callout__body">
-          <strong>Memory hook — "Three offline guarantees"</strong>
-          <p><strong>Read</strong> any data the rep needs for today. <strong>Write</strong> any record the rep changes during the day. <strong>Resolve</strong> conflicts when sync resumes. If your design can't deliver all three, redesign.</p>
+          <strong>Three offline guarantees</strong>
+          <p><strong>Read</strong> any data the rep needs for today. <strong>Write</strong> any record the rep changes during the day. <strong>Resolve</strong> conflicts when sync resumes. If your design can't deliver all three, redesign it.</p>
         </div>
       </div>
 
-      <h2 id="apps">Mobile app options</h2>
-      <table>
-        <thead><tr><th>App</th><th>Built for</th><th>Offline?</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Salesforce Mobile (Lightning)</strong></td><td>Generic users on the go</td><td>Limited (Briefcase Builder)</td></tr>
-          <tr><td><strong>Salesforce Field Service Mobile</strong></td><td>Service technicians</td><td>Yes — robust offline</td></tr>
-          <tr><td><strong>Consumer Goods Cloud Offline (CG Mobile)</strong></td><td>CG field reps specifically</td><td>Yes — purpose-built for visit + order workflow</td></tr>
-        </tbody>
-      </table>
-
-      <p>For field reps, the dedicated <strong>CG Cloud Offline</strong> mobile app is the right answer. It comes with the licence, has CG-specific layouts (visit screen, order entry, audits), and a hardened sync engine.</p>
-
-      <h2 id="briefcase">Briefcase Builder & data scoping</h2>
-      <p>The "Briefcase" is the package of data each user downloads to their device. You don't push 200,000 stores to every rep — you scope.</p>
-
-      <ul>
-        <li><strong>Assigned to user:</strong> stores where <code>OwnerId = currentUser</code></li>
-        <li><strong>Children of assigned:</strong> Visits, VisitTasks, Orders, AccountProducts for those stores</li>
-        <li><strong>Reference data:</strong> all Products, Pricebook, Promotions, Assessment Definitions (read-only, refreshed on sync)</li>
-      </ul>
-
-      <pre><code>BRIEFCASE FOR USER "Maria"
-├─ Account WHERE OwnerId = Maria         (her 25 stores)
-├─ Contact WHERE Account in above        (~75 store managers)
-├─ Visit WHERE OwnerId = Maria AND PlannedStart in next 14 days
-├─ VisitTask WHERE Visit in above
-├─ AccountProduct WHERE Account in above (~2,000 rows)
-├─ Order WHERE OwnerId = Maria AND CreatedDate &gt; LAST_30_DAYS
-├─ Product2  (all active SKUs — ~800)    [reference]
-├─ Pricebook2 + PricebookEntry           [reference]
-├─ Promotion WHERE Status = 'Active'     [reference]
-└─ AssessmentIndDefinition (all active)  [reference]</code></pre>
-
-      <div class="callout callout--pro">
-        <span class="material-symbols-outlined callout__icon">workspace_premium</span>
-        <div class="callout__body">
-          <strong>Architect insight — the briefcase is sacred</strong>
-          <p>Every object you add to the briefcase increases sync time and storage on the device. Be ruthless. If a screen needs data the briefcase doesn't have, ask: "Can this screen require connectivity?" Most secondary screens (history, archives, KPI trend) can.</p>
-        </div>
-      </div>
-
-      <h2 id="sync">Sync model</h2>
-      <p>Three sync types, each with a job to do:</p>
-
-      <ol class="stepper">
-        <li><h4>Initial sync (login / app start)</h4><p>Full briefcase pulled down. Slowest. Run on Wi-Fi if possible.</p></li>
-        <li><h4>Incremental sync (manual or periodic)</h4><p>Only changes since last sync timestamp. Fast. Triggered by user pull-to-refresh or every N minutes.</p></li>
-        <li><h4>End-of-day sync</h4><p>Pushes all queued local writes. Critical for daily order/visit data integrity.</p></li>
-      </ol>
-
-      <h2 id="conflicts">Conflict resolution — the critical part</h2>
-      <p>Two reps editing the same record at the same time, both offline. They both sync. Whose change wins?</p>
-
-      <table>
-        <thead><tr><th>Strategy</th><th>How</th><th>Trade-off</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Last-write-wins</strong></td><td>Most recent <code>LastModifiedDate</code> overwrites prior</td><td>Simple, but silently loses data</td></tr>
-          <tr><td><strong>First-write-wins</strong></td><td>Once a value is set, later writes ignored</td><td>Race-conditions favour whoever syncs first</td></tr>
-          <tr><td><strong>Field-level merge</strong></td><td>Per-field rule: "rep field wins for X, server wins for Y"</td><td>Most accurate; complex to maintain</td></tr>
-          <tr><td><strong>Manual resolution</strong></td><td>Conflict queue surfaced to a manager</td><td>Highest integrity; slow, needs UI</td></tr>
-        </tbody>
-      </table>
-
-      <div class="callout callout--warning">
-        <span class="material-symbols-outlined callout__icon">warning</span>
-        <div class="callout__body">
-          <strong>Default to last-write-wins, then design exceptions</strong>
-          <p>For 90% of fields it's fine. For high-value fields (order quantity, KPI scores, claim amounts), apply field-level merge or manual resolution. Document which fields are which.</p>
-        </div>
-      </div>
-
-      <h2 id="data-volume">Data volume on the device</h2>
-      <p>Mobile devices are not laptops. Watch for:</p>
-      <ul>
-        <li><strong>SOQL row caps</strong> per object in the briefcase config (typically a few thousand).</li>
-        <li><strong>Storage</strong>: photos balloon fast. 50 photos × 1MB × 25 stores = 1.25 GB.</li>
-        <li><strong>Sync time</strong>: a 10-minute initial sync will frustrate; aim for under 2 min on Wi-Fi.</li>
-      </ul>
-
-      <p>Tactics:</p>
-      <ul>
-        <li>Resize photos client-side before upload (e.g., 1200px max).</li>
-        <li>Use a <code>VisitWindow</code> filter (e.g., last 14 days + next 14 days) instead of all-time.</li>
-        <li>Archive completed visits older than X days from the briefcase — keep them in the cloud only.</li>
-      </ul>
-
-      <h2 id="ux">Designing for the rep's UX</h2>
-      <p>Offline UX has its own rules. Design for them or watch adoption die:</p>
-      <ul>
-        <li><strong>Always show a sync indicator.</strong> The rep must know "are my changes on the server yet?"</li>
-        <li><strong>Optimistic save.</strong> Tapping <em>Save</em> stores locally and acks immediately. Sync happens in background.</li>
-        <li><strong>Form-first navigation.</strong> One screen → one task. Don't ask the rep to swipe between four tabs to fill a survey.</li>
-        <li><strong>Photo capture in-line.</strong> Don't bounce out to native camera then back to fill a record — capture and save in one flow.</li>
-        <li><strong>Visit "wizard" mode.</strong> Step-by-step task list. Auto-advance to next task on save. Helps speed and consistency.</li>
-      </ul>
-
-      <h2 id="practice">Practice example: scope a briefcase + handle conflicts</h2>
-      <div class="card card--accent">
-        <p><strong>Scenario.</strong> You have 50 reps, 5,000 stores. You need to scope each rep's briefcase, decide conflict policy, and pilot.</p>
-
-        <p><strong>Briefcase configuration:</strong></p>
-        <ol>
-          <li>Setup → Briefcase Builder → New Briefcase "CG Field Rep Daily".</li>
-          <li>Add objects with filters:
-            <ul>
-              <li>Account: <code>OwnerId = $User.Id AND RecordType = 'Retail Store'</code></li>
-              <li>Visit: <code>OwnerId = $User.Id AND PlannedStart = LAST_N_DAYS:7 OR NEXT_N_DAYS:14</code></li>
-              <li>Order: <code>OwnerId = $User.Id AND CreatedDate = LAST_N_DAYS:30</code></li>
-              <li>Product2: <code>IsActive = TRUE</code> (reference)</li>
-            </ul>
-          </li>
-          <li>Assign briefcase to <em>Field Rep</em> permission set.</li>
-          <li>Test on a sandboxed user — verify briefcase size &lt; 50 MB.</li>
-        </ol>
-
-        <p><strong>Conflict policy table</strong> (decide and document):</p>
+      <h2 id="apps" class="reveal">Mobile app options</h2>
+      <div class="table-wrap reveal">
         <table>
-          <thead><tr><th>Object/Field</th><th>Policy</th></tr></thead>
+          <thead><tr><th>App</th><th>Built for</th><th>Offline</th></tr></thead>
           <tbody>
-            <tr><td>Visit.Status</td><td>Last-write-wins (rep is authoritative on the day)</td></tr>
-            <tr><td>OrderItem.Quantity</td><td>Field-level merge — rep wins if &gt; server value</td></tr>
-            <tr><td>RetailVisitKpi.ActualValue</td><td>Server-side computed; rep can't write</td></tr>
-            <tr><td>AssessmentInd.Value</td><td>Last-write-wins (rep is on the ground)</td></tr>
-            <tr><td>Account.ShippingAddress</td><td>Manual resolution — high-value, rare changes</td></tr>
+            <tr><td><strong>Salesforce Mobile (Lightning)</strong></td><td>Generic users on the go</td><td>Limited — Briefcase Builder</td></tr>
+            <tr><td><strong>Field Service Mobile</strong></td><td>Service technicians</td><td>Yes — robust offline</td></tr>
+            <tr><td><strong>Consumer Goods Cloud Offline</strong></td><td>CG field reps specifically</td><td>Yes — purpose-built for visit + order</td></tr>
           </tbody>
         </table>
+      </div>
+      <p class="reveal">For field reps, the dedicated <strong>CG Cloud Offline</strong> app is the right answer: it ships with the licence, has CG-specific layouts (visit screen, order entry, audits), and a hardened sync engine. Developers extend it with Lightning web components — covered in the <a href="mobile-offline-dev-guide.html">Developer Guide</a>.</p>
 
-        <p><strong>Pilot rollout:</strong></p>
-        <ol>
-          <li>Pick 5 reps, 1 district. Run for 2 weeks.</li>
-          <li>Track: sync time, sync failures, conflict count, app crashes.</li>
-          <li>Adjust briefcase scope and conflict rules based on findings.</li>
-          <li>Roll out district-by-district, not big-bang.</li>
-        </ol>
+      <h2 id="briefcase" class="reveal">Briefcase Builder &amp; data scoping</h2>
+      <p class="reveal">The "briefcase" is the package of data each user downloads to their device. You don't push 200,000 stores to every rep — you scope by ownership and recency.</p>
+      <div class="codeblock reveal" data-od-id="briefcase-example">
+        <div class="codeblock__bar"><span>Briefcase for user "Maria"</span>
+          <button class="copy-btn" type="button"><svg class="icon icon--sm" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-label>Copy</span></button>
+        </div>
+        <pre><code>Account            WHERE OwnerId = Maria              (her 25 stores)
+Contact            WHERE Account IN above             (~75 managers)
+Visit              WHERE OwnerId = Maria AND PlannedStart = NEXT_N_DAYS:14
+VisitTask          WHERE Visit IN above
+StoreProduct       WHERE RetailStore IN above         (~2,000 rows)
+Order              WHERE OwnerId = Maria AND CreatedDate = LAST_N_DAYS:30
+Product2           IsActive = TRUE                    [reference]
+Pricebook2 + Entry                                    [reference]
+Promotion          WHERE Status = 'Active'            [reference]
+AssessmentIndicatorDefinition (all active)            [reference]</code></pre>
+      </div>
+      <div class="callout callout--pro reveal">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6z"/></svg>
+        <div class="callout__body">
+          <strong>The briefcase is sacred</strong>
+          <p>Every object you add increases sync time and device storage. Be ruthless. If a screen needs data the briefcase lacks, ask "can this screen require connectivity?" — most secondary screens (history, archives, trends) can.</p>
+        </div>
       </div>
 
-      <h2 id="advanced">Advanced patterns</h2>
-
-      <h3>Predictive prefetch</h3>
-      <p>Anticipate which 3 stores the rep will visit tomorrow, prefetch their child data tonight while on Wi-Fi at home. Reduces in-store load.</p>
-
-      <h3>Offline approvals</h3>
-      <p>Manager approves $5k order from a rep — but they're at lunch with no signal. Queue approval requests and resolve on next sync. Use a custom approval object that mobile can write to.</p>
-
-      <h3>"Stale data" badge</h3>
-      <p>Show "Last synced: 47 minutes ago" prominently. If &gt; 4 hours, prompt to sync.</p>
-
-      <h3>Sync diagnostics</h3>
-      <p>Build an "About this device" screen showing: last sync time, queued local changes, briefcase size, app version. Cuts support tickets.</p>
-
-      <h2 id="testing">Testing offline scenarios</h2>
-      <p>Things to test in QA before every release:</p>
-      <ul>
-        <li>Airplane mode → fill survey → submit → re-enable signal → verify server has the record.</li>
-        <li>Two devices edit same Visit while both offline → both come online → verify conflict policy outcome.</li>
-        <li>Long offline period (4 hours, 1 day, 1 week) → does the rep lose data?</li>
-        <li>Big briefcase (top-territory rep) — does sync finish in &lt; 2 min on Wi-Fi?</li>
-        <li>Photo at low signal — does the upload retry, or fail silently?</li>
-      </ul>
-
-      <h2 id="try">🛠️ Try in Salesforce</h2>
-      <ol class="stepper">
-        <li><h4>Install the CG Cloud Mobile app</h4><p>From the iOS App Store / Google Play. Log in to your CG-enabled playground.</p></li>
-        <li><h4>Make a Visit on web</h4><p>Add an action plan and a few survey tasks.</p></li>
-        <li><h4>On mobile, sync and verify</h4><p>The Visit appears in your "Today" list.</p></li>
-        <li><h4>Enable airplane mode</h4><p>Open the Visit, fill out 2 survey questions, take a photo, save.</p></li>
-        <li><h4>Disable airplane mode, sync</h4><p>Switch back to web — your answers and photo are there. The full offline → online round trip works.</p></li>
+      <h2 id="sync" class="reveal">Sync model</h2>
+      <div class="flow reveal" data-od-id="sync-flow">
+        <div class="flow__node"><b>Wi-Fi</b><span>briefcase syncs down</span></div>
+        <div class="flow__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="flow__node flow__node--accent"><b>In store</b><span>work saved as local drafts</span></div>
+        <div class="flow__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="flow__node"><b>Reconnect</b><span>drafts sync up to server</span></div>
+      </div>
+      <ol class="stepper reveal" data-od-id="sync-types">
+        <li><h4>Initial sync (login / app start)</h4><p>Full briefcase pulled down. Slowest — run on Wi-Fi if possible.</p></li>
+        <li><h4>Incremental sync (manual or periodic)</h4><p>Only changes since the last sync timestamp. Fast; triggered by pull-to-refresh or a timer.</p></li>
+        <li><h4>End-of-day sync</h4><p>Pushes all queued local writes. Critical for daily order and visit data integrity.</p></li>
       </ol>
 
-      <h2>Chapter recap</h2>
-      <div class="card card--accent">
+      <h2 id="conflicts" class="reveal">Conflict resolution — the critical part</h2>
+      <p class="reveal">Two reps edit the same record while both offline. They both sync. Whose change wins?</p>
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>Strategy</th><th>How</th><th>Trade-off</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Last-write-wins</strong></td><td>Most recent <code>LastModifiedDate</code> overwrites prior</td><td>Simple, but silently loses data</td></tr>
+            <tr><td><strong>First-write-wins</strong></td><td>Once set, later writes ignored</td><td>Favours whoever syncs first</td></tr>
+            <tr><td><strong>Field-level merge</strong></td><td>Per-field rule: rep wins for X, server for Y</td><td>Most accurate; complex to maintain</td></tr>
+            <tr><td><strong>Manual resolution</strong></td><td>Conflict queue surfaced to a manager</td><td>Highest integrity; slow, needs UI</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout--warning reveal">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 9v5M12 17h.01"/></svg>
+        <div class="callout__body">
+          <strong>Default to last-write-wins, then design exceptions</strong>
+          <p>Fine for ~90% of fields. For high-value fields (order quantity, KPI scores, claim amounts), apply field-level merge or manual resolution — and document which is which. The <a href="mobile-offline-dev-guide.html#conflict">Developer Guide</a> shows how to code these handlers.</p>
+        </div>
+      </div>
+
+      <h2 id="ux" class="reveal">Designing for the rep's UX</h2>
+      <ul class="reveal">
+        <li><strong>Always show a sync indicator.</strong> The rep must know "are my changes on the server yet?"</li>
+        <li><strong>Optimistic save.</strong> Tapping <em>Save</em> stores locally and acks immediately; sync runs in the background.</li>
+        <li><strong>Form-first navigation.</strong> One screen → one task. Don't make the rep swipe four tabs to fill a survey.</li>
+        <li><strong>In-line photo capture.</strong> Capture and attach in one flow — never bounce out to the native camera and back.</li>
+        <li><strong>Visit "wizard" mode.</strong> A step-by-step task list that auto-advances on save.</li>
+      </ul>
+
+      <h2 id="practice" class="reveal">Practice: scope a briefcase + set conflict policy</h2>
+      <div class="card reveal" data-od-id="practice-card">
+        <p style="margin-top:0;"><strong>Scenario.</strong> 50 reps, 5,000 stores. Scope each rep's briefcase, choose a conflict policy per field, and pilot.</p>
+        <h4>1 · Briefcase configuration</h4>
         <ul>
-          <li>Offline is non-negotiable for field reps. Use the dedicated CG Mobile app.</li>
-          <li>Briefcase = scoped data downloaded to device. Be ruthless with what you include.</li>
-          <li>Pick a conflict policy per field — last-write-wins is a default, not a one-size-fits-all.</li>
-          <li>Photo size and total briefcase size kill UX faster than anything else.</li>
-          <li>Pilot, measure, adjust, then roll out district-by-district.</li>
+          <li>Setup → Briefcase Builder → New Briefcase "CG Field Rep Daily".</li>
+          <li><code>RetailStore: OwnerId = $User.Id</code> (or your store-ownership model)</li>
+          <li><code>Visit: OwnerId = $User.Id AND PlannedStart = NEXT_N_DAYS:14</code></li>
+          <li><code>Order: OwnerId = $User.Id AND CreatedDate = LAST_N_DAYS:30</code></li>
+          <li>Assign to the <em>Field Rep</em> permission set; verify briefcase &lt; 50 MB on a sandbox user.</li>
+        </ul>
+        <h4>2 · Conflict policy (decide &amp; document)</h4>
+        <div class="table-wrap" style="margin-top:var(--space-3);">
+          <table>
+            <thead><tr><th>Object / Field</th><th>Policy</th></tr></thead>
+            <tbody>
+              <tr><td><code>Visit.Status</code></td><td>Last-write-wins — rep is authoritative on the day</td></tr>
+              <tr><td><code>OrderItem.Quantity</code></td><td>Field-level merge — rep wins if &gt; server value</td></tr>
+              <tr><td><code>RetailVisitKpi.ActualValue</code></td><td>Server-computed — rep can't write</td></tr>
+              <tr><td><code>Account.ShippingAddress</code></td><td>Manual resolution — high value, rare change</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>3 · Pilot</h4>
+        <ul style="margin-bottom:0;">
+          <li>5 reps, 1 district, 2 weeks. Track sync time, failures, conflict count, crashes.</li>
+          <li>Adjust scope and rules, then roll out district-by-district — never big-bang.</li>
         </ul>
       </div>
 
-      <div class="u-flex u-gap-2 u-mt-6" style="flex-wrap:wrap;">
-        <button class="btn btn--primary" data-mark-complete>Mark as complete</button>
-        <a class="btn btn--outline" href="einstein.html">Next: Einstein for CG
-          <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+      <hr />
+      <div class="btn-row">
+        <a class="btn btn--primary" href="mobile-offline-dev-guide.html">Next: build it — Developer Guide
+          <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a class="btn btn--text" href="quiz.html#mobile">Take the chapter quiz</a>
+        <a class="btn btn--text" href="foundations.html">Back to Foundations</a>
       </div>
 
     </main>
   </div>
 
   <footer class="footer">
-    <div>Built as a learning project · Material Design 3 · Works offline (PWA)</div>
+    <div>A hands-on learning project · Redesigned in the Apple visual system · Not affiliated with Salesforce, Inc.</div>
     <div class="footer__nav">
-      <a href="index.html">Home</a>
-      <a href="data-model.html">Data Model</a>
-      <a href="architect-guide.html">Architect Guide</a>
-      <a href="quiz.html">Quizzes</a>
-      <a href="glossary.html">Glossary</a>
+      <a href="index.html">Overview</a>
+      <a href="foundations.html">Foundations</a>
+      <a href="mobile-offline-dev-guide.html">Developer Guide</a>
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

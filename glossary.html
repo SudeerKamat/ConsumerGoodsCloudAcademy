@@ -3,307 +3,77 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#1A56DB" />
-  <meta name="description" content="Glossary of every Consumer Goods Cloud term, object, acronym, and concept." />
+  <meta name="theme-color" content="#0071e3" />
+  <meta name="description" content="Every Consumer Goods Cloud term, object, and acronym in plain English — with instant search." />
   <title>Glossary — CG Cloud Academy</title>
-
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A56DB'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='38' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-family='-apple-system,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/styles.css" />
-  <style>
-    .glossary-controls { display: flex; gap: var(--sp-3); align-items: center; flex-wrap: wrap; margin-bottom: var(--sp-4); }
-    .glossary-search { flex: 1; min-width: 240px; }
-    .glossary-search input {
-      width: 100%; padding: 10px 16px; border: 1px solid var(--md-outline);
-      border-radius: var(--r-pill); font: inherit; background: var(--md-surface);
-    }
-    .glossary-search input:focus { outline: 0; border-color: var(--md-primary); box-shadow: 0 0 0 3px var(--md-primary-light); }
-    .glossary-letters { display: flex; flex-wrap: wrap; gap: 4px; }
-    .glossary-letters a {
-      display: grid; place-items: center; width: 32px; height: 32px;
-      border-radius: 6px; background: var(--md-surface-2); color: var(--md-on-surface-variant);
-      font-weight: 600; font-size: .85rem; text-decoration: none;
-    }
-    .glossary-letters a:hover { background: var(--md-primary-light); color: var(--md-primary); text-decoration: none; }
-    .glossary-section { scroll-margin-top: 80px; }
-    .glossary-section h2 {
-      font-family: var(--font-display); color: var(--md-primary);
-      font-size: 1.5rem; margin-top: var(--sp-6);
-      border-bottom: 2px solid var(--md-primary-light); padding-bottom: 4px;
-    }
-    .glossary-term { padding: var(--sp-3) 0; border-bottom: 1px dashed var(--md-outline-soft); }
-    .glossary-term:last-child { border-bottom: 0; }
-    .glossary-term dt { font-weight: 700; font-size: 1.02rem; color: var(--md-on-surface); margin-bottom: 4px; }
-    .glossary-term dt code { font-size: .92rem; }
-    .glossary-term dd { margin: 0; color: var(--md-on-surface-variant); font-size: .95rem; }
-    .glossary-term.is-hidden { display: none; }
-    .glossary-empty { padding: var(--sp-5); text-align: center; color: var(--md-on-surface-muted); }
-  </style>
 </head>
 <body>
-
-  <header class="appbar">
-    <button class="appbar__menu-btn" aria-label="Open navigation"><span class="material-symbols-outlined">menu</span></button>
-    <a href="index.html" class="appbar__brand" style="text-decoration:none;">
-      <span class="appbar__brand-mark">CG</span><span>CG Cloud Academy</span>
-    </a>
+  <header class="appbar" data-od-id="appbar">
+    <button class="appbar__menu-btn" aria-label="Open navigation"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="index.html" class="appbar__brand"><span class="appbar__brand-mark">CG</span><span>Cloud Academy</span></a>
     <div class="appbar__spacer"></div>
-    <label class="appbar__search">
-      <span class="material-symbols-outlined" style="font-size:20px; color:var(--md-on-surface-muted);">search</span>
-      <input type="text" placeholder="Search topics… (press Enter)" aria-label="Search" />
-    </label>
-    <div class="appbar__progress">
-      <span class="material-symbols-outlined" style="font-size:18px;">trending_up</span>
-      <span>0% complete</span>
-    </div>
+    <label class="appbar__search"><svg class="icon icon--sm" viewBox="0 0 24 24" style="color:var(--meta)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" placeholder="Search topics… (press Enter)" aria-label="Search topics" /></label>
+    <div class="appbar__progress" data-progress-text><b>0%</b> complete</div>
   </header>
-
   <div class="drawer-scrim"></div>
-
   <div class="layout">
-    <aside class="drawer">
-      <div class="drawer__group-title">Get started</div>
-      <a class="drawer__link" href="index.html"><span class="material-symbols-outlined">home</span>Home<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="introduction.html"><span class="material-symbols-outlined">menu_book</span>Introduction<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <div class="drawer__group-title">Core concepts</div>
-      <a class="drawer__link" href="data-model.html"><span class="material-symbols-outlined">schema</span>Data Model<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="retail-execution.html"><span class="material-symbols-outlined">storefront</span>Retail Execution<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="visit-management.html"><span class="material-symbols-outlined">event_available</span>Visit Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="order-management.html"><span class="material-symbols-outlined">shopping_cart</span>Order Management<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="assortment.html"><span class="material-symbols-outlined">inventory_2</span>Assortment<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="promotions.html"><span class="material-symbols-outlined">local_offer</span>Trade Promotions<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <div class="drawer__group-title">Advanced</div>
-      <a class="drawer__link" href="mobile-offline.html"><span class="material-symbols-outlined">smartphone</span>Mobile & Offline<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="einstein.html"><span class="material-symbols-outlined">auto_awesome</span>Einstein for CG<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <div class="drawer__group-title">Hands-on</div>
-      <a class="drawer__link" href="implementation.html"><span class="material-symbols-outlined">build</span>Implementation<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <a class="drawer__link" href="architect-guide.html"><span class="material-symbols-outlined">architecture</span>Architect Guide<span class="material-symbols-outlined drawer__check">check_circle</span></a>
-      <div class="drawer__group-title">Practice</div>
-      <a class="drawer__link" href="trailhead.html"><span class="material-symbols-outlined">hiking</span>Trailhead</a>
-      <a class="drawer__link" href="quiz.html"><span class="material-symbols-outlined">quiz</span>Quizzes</a>
-      <a class="drawer__link" href="glossary.html"><span class="material-symbols-outlined">menu_book</span>Glossary</a>
-    </aside>
-
+    <aside class="drawer" data-od-id="sidebar"></aside>
     <main class="main">
-
-      <nav class="crumbs"><a href="index.html">Home</a><span>›</span>Glossary</nav>
+      <nav class="crumbs"><a href="index.html">Overview</a><span>›</span>Glossary</nav>
 
       <section class="page-hero">
         <span class="page-hero__eyebrow">Reference</span>
-        <h1>Glossary — every term, in plain English</h1>
-        <p>Every object, acronym, and concept you'll meet in CG Cloud. Searchable, jump by letter, and cross-linked to the relevant chapter.</p>
+        <h1>Glossary.</h1>
+        <p>Every term and object in plain English. Type to filter instantly.</p>
       </section>
 
-      <div class="glossary-controls">
-        <div class="glossary-search">
-          <input type="text" id="gloss-search" placeholder="Type to filter… (e.g., 'visit', 'KPI', 'BOGO')" aria-label="Filter glossary" />
-        </div>
-        <div class="glossary-letters" id="gloss-letters"></div>
+      <label class="appbar__search" style="max-width:420px;width:100%;margin-bottom:var(--space-4);">
+        <svg class="icon icon--sm" viewBox="0 0 24 24" style="color:var(--meta)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="text" id="glossary-search" placeholder="Filter terms…" aria-label="Filter glossary" />
+      </label>
+
+      <dl class="gloss-list full" data-od-id="glossary">
+        <div class="gloss-row" data-term="account retail store"><dt><code>Account</code></dt><dd>In CG Cloud, a retail store or outlet (a record type of the standard Account). The hub the whole model hangs off.</dd></div>
+        <div class="gloss-row" data-term="assortment storeproduct store product must stock list"><dt><code>Assortment</code> / <code>StoreProduct</code></dt><dd>Which SKUs a store carries. <code>Assortment</code> + <code>AssortmentProduct</code> define the list; <code>StoreAssortment</code> links it to a store; <code>StoreProduct</code> is the per-store product / must-stock entry.</dd></div>
+        <div class="gloss-row" data-term="enhanced data model classic base cgcloud standard objects"><dt>Enhanced Data Model</dt><dd>CG Cloud's model built on standard objects (RetailStore, Visit, Assortment, AssessmentTask…). The classic base model uses managed-package custom objects (<code>cgcloud__*__c</code>); API names differ — verify per org.</dd></div>
+        <div class="gloss-row" data-term="action plan template tasks"><dt><code>ActionPlan</code> / Template</dt><dd>The ordered task list for a visit; the template is configured once and reused across visits.</dd></div>
+        <div class="gloss-row" data-term="assessment survey task indicator response"><dt>Assessment</dt><dd>The survey framework — definitions, tasks, indicators, and responses — that captures what a rep observes in-store.</dd></div>
+        <div class="gloss-row" data-term="briefcase builder offline data scoping"><dt>Briefcase</dt><dd>The scoped package of records pre-downloaded (primed) to a rep's device for offline use, built with Briefcase Builder.</dd></div>
+        <div class="gloss-row" data-term="conflict resolution last write wins merge"><dt>Conflict resolution</dt><dd>How the platform decides which change wins when the same record is edited offline by two users. Strategies: last-write-wins, first-write-wins, field-level merge, manual.</dd></div>
+        <div class="gloss-row" data-term="definition instance template pattern"><dt>Definition vs instance</dt><dd>The core CG pattern: a Definition is a template configured once; an instance is the record generated per visit from it.</dd></div>
+        <div class="gloss-row" data-term="draft offline create record optimistic"><dt>Draft</dt><dd>A record created or edited offline that queues locally and syncs to the server when connectivity returns.</dd></div>
+        <div class="gloss-row" data-term="einstein image recognition shelf photo"><dt>Einstein Image Recognition</dt><dd>Turns a shelf photo into structured data — products detected, facings, share of shelf, price — to auto-fill assessments.</dd></div>
+        <div class="gloss-row" data-term="fapp vaoi mnemonic objects"><dt>FAPP-VAOI</dt><dd>Mnemonic for the eight core objects: Account, Product, Pricebook, Promotion, Visit, ActionPlan, Order, InStoreLocation.</dd></div>
+        <div class="gloss-row" data-term="instorelocation shelf aisle placement"><dt><code>InStoreLocation</code></dt><dd>Physical placement inside a store — aisle, shelf, or display position.</dd></div>
+        <div class="gloss-row" data-term="kpi retailvisitkpi perfect store score"><dt><code>RetailVisitKpi</code> / KPI</dt><dd>Scored compliance results for a visit — availability, share of shelf, price, promotion presence.</dd></div>
+        <div class="gloss-row" data-term="lwc offline lightning web component ui api"><dt>LWC Offline</dt><dd>Lightning web components running inside the mobile app, using offline-capable UI API wire adapters to read and write records without a connection.</dd></div>
+        <div class="gloss-row" data-term="mobilesync smartstore syncup syncdown soup merge mode"><dt>MobileSync</dt><dd>The Mobile SDK sync engine (soups in SmartStore) with explicit syncUp / syncDown and merge modes for custom apps.</dd></div>
+        <div class="gloss-row" data-term="order orderitem line replenishment"><dt><code>Order</code> / <code>OrderItem</code></dt><dd>The replenishment placed on a visit and its line items (product, quantity, price).</dd></div>
+        <div class="gloss-row" data-term="penny perfect pricing rounding cent invoice"><dt>Penny-Perfect Pricing</dt><dd>Computes rounding and discounts so the in-store total matches the invoice exactly, to the cent.</dd></div>
+        <div class="gloss-row" data-term="perfect store framework kpi scoring"><dt>Perfect Store</dt><dd>The scoring framework that defines the ideal shelf and measures each real store against it.</dd></div>
+        <div class="gloss-row" data-term="pricebook pricebookentry price sku"><dt><code>Pricebook</code> / Entry</dt><dd>The price of each SKU within a pricebook; the basis for order pricing before promotions.</dd></div>
+        <div class="gloss-row" data-term="promotion trade deal tpm"><dt><code>Promotion</code></dt><dd>A trade deal tied to accounts and products, with a mechanic, dates, and committed spend.</dd></div>
+        <div class="gloss-row" data-term="returnorder returns damaged expired"><dt><code>ReturnOrder</code></dt><dd>Damaged or expired stock taken back from a store.</dd></div>
+        <div class="gloss-row" data-term="sync initial incremental end of day"><dt>Sync (initial / incremental / EOD)</dt><dd>Initial pulls the full briefcase; incremental pulls only changes; end-of-day pushes queued local writes.</dd></div>
+        <div class="gloss-row" data-term="tpm trade promotion management budget claim roi lift"><dt>TPM</dt><dd>Trade Promotion Management — plan budgets, commit spend, execute, and reconcile claims against measured sales lift.</dd></div>
+        <div class="gloss-row" data-term="visit sales call heartbeat lifecycle"><dt><code>Visit</code></dt><dd>A planned or completed sales call at a store — the container for the audit, photos, and order.</dd></div>
+        <div class="gloss-row" data-term="void missing must stock detection"><dt>Void</dt><dd>A must-stock product missing from the shelf — found by comparing assortment to the audited shelf; the highest-value insight CG Cloud produces.</dd></div>
+      </dl>
+      <p id="glossary-empty" style="display:none;color:var(--muted);">No terms match that search.</p>
+
+      <hr />
+      <div class="btn-row">
+        <a class="btn btn--outline" href="quiz.html">Take a quiz</a>
+        <a class="btn btn--text" href="index.html">Back to overview</a>
       </div>
-
-      <div id="gloss-host"></div>
-      <div class="glossary-empty u-hide" id="gloss-empty">No matches. Try a different term.</div>
-
-      <h2 style="margin-top:var(--sp-7);">Acronyms quick lookup</h2>
-      <table>
-        <thead><tr><th>Acronym</th><th>Stands for</th></tr></thead>
-        <tbody>
-          <tr><td><strong>CG / CPG</strong></td><td>Consumer Goods / Consumer Packaged Goods</td></tr>
-          <tr><td><strong>DSD</strong></td><td>Direct Store Delivery</td></tr>
-          <tr><td><strong>TPM</strong></td><td>Trade Promotion Management</td></tr>
-          <tr><td><strong>TPR</strong></td><td>Temporary Price Reduction</td></tr>
-          <tr><td><strong>OOS</strong></td><td>Out Of Stock</td></tr>
-          <tr><td><strong>SKU</strong></td><td>Stock Keeping Unit (a unique sellable item)</td></tr>
-          <tr><td><strong>KAM</strong></td><td>Key Account Manager</td></tr>
-          <tr><td><strong>KPI</strong></td><td>Key Performance Indicator</td></tr>
-          <tr><td><strong>OI</strong></td><td>Off-Invoice (a promotion mechanic)</td></tr>
-          <tr><td><strong>BOGO</strong></td><td>Buy One Get One (free)</td></tr>
-          <tr><td><strong>POS</strong></td><td>Point of Sale</td></tr>
-          <tr><td><strong>EDI</strong></td><td>Electronic Data Interchange</td></tr>
-          <tr><td><strong>ERP</strong></td><td>Enterprise Resource Planning</td></tr>
-          <tr><td><strong>OWD</strong></td><td>Organisation-Wide Defaults (Salesforce sharing)</td></tr>
-          <tr><td><strong>ETM</strong></td><td>Enterprise Territory Management</td></tr>
-          <tr><td><strong>FLS</strong></td><td>Field-Level Security</td></tr>
-          <tr><td><strong>LWC</strong></td><td>Lightning Web Component</td></tr>
-          <tr><td><strong>SOQL</strong></td><td>Salesforce Object Query Language</td></tr>
-        </tbody>
-      </table>
-
-      <div class="u-flex u-gap-2 u-mt-6" style="flex-wrap:wrap;">
-        <a class="btn btn--primary" href="quiz.html">Take a quiz</a>
-        <a class="btn btn--outline" href="data-model.html">Back to Data Model</a>
-        <a class="btn btn--text" href="trailhead.html">Trailhead resources</a>
-      </div>
-
     </main>
   </div>
-
   <footer class="footer">
-    <div>Built as a learning project · Material Design 3 · Works offline (PWA)</div>
-    <div class="footer__nav">
-      <a href="index.html">Home</a>
-      <a href="data-model.html">Data Model</a>
-      <a href="architect-guide.html">Architect Guide</a>
-      <a href="quiz.html">Quizzes</a>
-      <a href="glossary.html">Glossary</a>
-    </div>
+    <div>A hands-on learning project · Redesigned in the Apple visual system · Not affiliated with Salesforce, Inc.</div>
+    <div class="footer__nav"><a href="index.html">Overview</a><a href="foundations.html">Foundations</a><a href="mobile-offline-dev-guide.html">Developer Guide</a></div>
   </footer>
-
-  <script src="js/main.js"></script>
-  <script>
-  /* Glossary data — each entry: { term, def, link? } */
-  const GLOSSARY = [
-    { term: "Account", def: "Standard Salesforce object reused for retailers. In CG Cloud, often record-typed as 'Retail Store', 'Chain HQ', or 'Distributor'.", link: "data-model.html#layer-1" },
-    { term: "AccountProduct", def: "The list of products actually carried in a single store. Compare against AssortmentProduct to find voids.", link: "assortment.html" },
-    { term: "Action Plan", def: "An instance of a templated checklist of tasks attached to a Visit (or Account). Generated from an Action Plan Template.", link: "data-model.html#layer-4" },
-    { term: "Action Plan Item", def: "A single step inside an Action Plan instance — typically a task, survey, or photo capture.", link: "visit-management.html" },
-    { term: "Action Plan Template", def: "Reusable definition of the steps reps should take at a visit. Admins edit the template; future visits inherit changes.", link: "visit-management.html" },
-    { term: "Ad-hoc Visit", def: "A visit created on the fly (not from the recurring schedule). Used for emergencies, customer call-outs, or follow-ups.", link: "visit-management.html#types" },
-    { term: "Approval Process", def: "Declarative Salesforce feature for routing records (e.g., orders or promotions over a threshold) for sign-off. Built-in audit trail.", link: "architect-guide.html" },
-    { term: "Assessment", def: "Generic term for any survey, audit, or measurement performed at a visit. Implemented via AssessmentTask + AssessmentInd records.", link: "data-model.html#layer-3" },
-    { term: "AssessmentInd", def: "A single answer recorded during a visit — e.g., 'Coke facings = 6'. Created from an AssessmentIndDefinition.", link: "data-model.html#layer-3" },
-    { term: "AssessmentIndDefinition", def: "The reusable question template — e.g., 'Count Coke facings'. The 'Definition' suffix means template.", link: "data-model.html#layer-3" },
-    { term: "AssessmentTask", def: "A grouped survey instance during a visit (e.g., 'Cooler Audit @ Walmart #1234').", link: "data-model.html#layer-3" },
-    { term: "AssessmentTaskDefinition", def: "Template grouping multiple AssessmentIndDefinitions into a named survey (e.g., 'Cooler Audit').", link: "data-model.html#layer-3" },
-    { term: "Assortment", def: "The plan: 'these products should be available at this chain during this period'.", link: "assortment.html" },
-    { term: "Assortment Product", def: "A line in an assortment — links a Product to an Assortment, with a mandatory flag.", link: "assortment.html" },
-    { term: "Banner", def: "A retailer's brand or banner inside a corporate group (e.g., 'Stop & Shop' inside 'Ahold Delhaize').", link: "architect-guide.html#data-arch" },
-    { term: "Big Object", def: "Salesforce object type designed for billions of records — used for archived Visit history.", link: "architect-guide.html#scaling" },
-    { term: "Briefcase Builder", def: "Salesforce feature that defines what subset of data a mobile user downloads to their device for offline use.", link: "mobile-offline.html#briefcase" },
-    { term: "BOGO", def: "Buy-One-Get-One. A promotion mechanic where a free unit is given for a quantity threshold purchased.", link: "promotions.html#mechanics" },
-    { term: "Bill-Back", def: "Promotion mechanic where the retailer is invoiced lump-sum after the promotion period (e.g., display fees).", link: "promotions.html#mechanics" },
-    { term: "Cadence", def: "How often a store should be visited — Weekly, Bi-weekly, Monthly. A custom field on Account drives generation.", link: "visit-management.html#planning" },
-    { term: "Cannibalisation", def: "When a promoted SKU steals sales from another of your own SKUs without growing the category.", link: "promotions.html#lift" },
-    { term: "Chain HQ", def: "The corporate parent of stores — holds master agreements, assortments, and TPM negotiations.", link: "architect-guide.html#data-arch" },
-    { term: "Channel", def: "Type of retail outlet — supermarket, convenience, hypermarket, e-commerce. Different channels often need different KPI sets.", link: "retail-execution.html" },
-    { term: "Claim", def: "A retailer's submitted invoice for a promotional payment owed (e.g., scan-back rebates).", link: "promotions.html#claims" },
-    { term: "Compact Layout", def: "Salesforce layout that defines key fields shown in compact contexts like mobile cards and highlights.", link: "implementation.html#phase-9" },
-    { term: "Conflict Resolution", def: "Strategy for resolving simultaneous offline edits — last-write-wins, first-write-wins, field-level merge, or manual.", link: "mobile-offline.html#conflicts" },
-    { term: "Consumer Goods Cloud (CG Cloud)", def: "Salesforce industry product layered on Sales Cloud, for consumer goods manufacturers selling through retailers.", link: "introduction.html" },
-    { term: "DSD (Direct Store Delivery)", def: "Distribution model where a driver delivers product off the truck and the retailer pays on delivery. Common in beverages and snacks.", link: "order-management.html#order-types" },
-    { term: "Definition vs Instance", def: "Pattern in CG Cloud: objects ending in 'Definition' are templates; objects without it are real records from a visit.", link: "data-model.html#layer-3" },
-    { term: "Distribution", def: "The act of generating per-store AccountProduct rows from chain-level AssortmentProduct rows.", link: "assortment.html#distribution" },
-    { term: "Einstein for Consumer Goods", def: "AI bundle: image recognition, visit recommendations, and forecasting.", link: "einstein.html" },
-    { term: "Einstein Discovery", def: "Salesforce AutoML platform for building predictions (e.g., promotion lift, OOS likelihood).", link: "einstein.html#forecast" },
-    { term: "EDI (Electronic Data Interchange)", def: "Standardised file-based data exchange between supply-chain partners. Common in legacy retailer integrations.", link: "architect-guide.html#integration" },
-    { term: "Effective Dating", def: "Pattern of using StartDate / EndDate fields so multiple versions of an object (e.g., Assortment) can coexist for transitions.", link: "assortment.html#lifecycle" },
-    { term: "Enterprise Territory Management (ETM)", def: "Advanced Salesforce sharing feature for multi-territory rep coverage. Use only when standard sharing breaks down.", link: "architect-guide.html#security" },
-    { term: "ERP (Enterprise Resource Planning)", def: "Back-office finance/inventory system (SAP, Oracle, NetSuite, D365). System of record for orders, inventory, and finance — Salesforce integrates with it.", link: "order-management.html#erp" },
-    { term: "External ID", def: "Indexed Salesforce field used to match records to external systems (e.g., Account.SAP_Code__c). Critical for integrations.", link: "architect-guide.html#scaling" },
-    { term: "Field Service", def: "Separate Salesforce product for service technicians. Sometimes confused with CG Cloud — different use case.", link: "introduction.html#vs-other-clouds" },
-    { term: "FLS (Field-Level Security)", def: "Per-field read/edit access controlled via profiles or permission sets.", link: "architect-guide.html#security" },
-    { term: "Flow", def: "Salesforce's declarative automation tool. Default choice for KPI rollups, generators, and approvals before reaching for Apex.", link: "architect-guide.html#decision" },
-    { term: "Five Ps (Perfect Store)", def: "Universal CG measurement framework: Presence, Position, Price, Promotion, Pack/Stock.", link: "retail-execution.html#five-ps" },
-    { term: "Generator", def: "A pattern where one source object generates many child records (e.g., Visit generation from Account cadence).", link: "architect-guide.html#patterns" },
-    { term: "Geofence / Geolocation", def: "Using GPS to verify that a rep is actually at the store. Used as a flag, not a hard block.", link: "visit-management.html#checkin" },
-    { term: "InStoreLocation", def: "A named place inside a store — 'Front Cooler', 'Endcap', 'Aisle 3'. Used to locate audit findings precisely.", link: "data-model.html#layer-2" },
-    { term: "InventoryItem", def: "How much of a SKU is currently in a specific InStoreLocation.", link: "data-model.html#layer-7" },
-    { term: "KAM (Key Account Manager)", def: "Persona who handles HQ-level relationships with major retailers — negotiates promotions and assortments.", link: "introduction.html#who-uses-it" },
-    { term: "KPI (Key Performance Indicator)", def: "A measured indicator of execution quality — e.g., 'cooler facings'. Stored in RetailVisitKpi at instance level.", link: "retail-execution.html#kpi-anatomy" },
-    { term: "Last-Write-Wins", def: "Conflict resolution strategy where the most recent edit overwrites earlier ones. Default for most fields.", link: "mobile-offline.html#conflicts" },
-    { term: "Lift", def: "Sales increase attributable to a promotion, vs the baseline of normal weeks.", link: "promotions.html#lift" },
-    { term: "Lightning App Builder", def: "Drag-and-drop Salesforce tool for designing record pages and home pages.", link: "implementation.html" },
-    { term: "Lightning Web Component (LWC)", def: "Modern Salesforce front-end component framework. Used when standard Lightning components can't deliver the UX.", link: "architect-guide.html" },
-    { term: "Master Data", def: "The relatively stable reference data — Products, Pricebooks, store master, Promotions. Usually synced from ERP.", link: "implementation.html#phase-3" },
-    { term: "Mobile Offline (CG Cloud Offline)", def: "The dedicated CG Cloud mobile app with offline data, designed for field reps.", link: "mobile-offline.html#apps" },
-    { term: "Off-Invoice (OI)", def: "A promotion mechanic where the discount is applied directly at order entry, reducing the invoice total.", link: "promotions.html#mechanics" },
-    { term: "Order", def: "Standard Salesforce object reused for sales orders captured during/after a visit.", link: "order-management.html" },
-    { term: "OrderItem", def: "A single line on an Order — links to a Product2 and PricebookEntry.", link: "order-management.html" },
-    { term: "OWD (Organisation-Wide Defaults)", def: "Salesforce's baseline record-sharing setting per object — Public, Private, Public Read-Only, etc.", link: "architect-guide.html#security" },
-    { term: "Penny-Perfect Pricing", def: "Salesforce's CG Cloud pricing engine that produces exact totals across list price, contract, tier, promotion, tax, and fees.", link: "order-management.html#penny-perfect" },
-    { term: "Perfect Store", def: "The aspiration: a store fully compliant with all KPIs. The framework for measuring how close each store is.", link: "retail-execution.html" },
-    { term: "Permission Set", def: "Additive bundle of permissions assigned on top of a profile. The modern best-practice for granting access in CG Cloud.", link: "architect-guide.html#security" },
-    { term: "Platform Event", def: "Salesforce event message used for asynchronous, decoupled integrations (e.g., notifying ERP of a submitted order).", link: "architect-guide.html#integration" },
-    { term: "Pricebook2 / PricebookEntry", def: "Standard Salesforce objects holding a price list and per-product entries. Used by Penny-Perfect Pricing.", link: "data-model.html#layer-7" },
-    { term: "Product2", def: "Standard Salesforce object for a SKU.", link: "data-model.html#layer-1" },
-    { term: "Profile", def: "Baseline Salesforce permission container — kept minimal in modern designs; permission sets do the heavy lifting.", link: "architect-guide.html#security" },
-    { term: "Promotion", def: "A planned trade incentive offered to a retailer (discount, display, BOGO, etc.).", link: "promotions.html" },
-    { term: "PromotionAccount", def: "Junction record linking a Promotion to a target Account (chain or store).", link: "data-model.html#layer-6" },
-    { term: "PromotionChannel", def: "Sub-record of a Promotion specifying a channel (off-shelf, display, TV, digital) and its spend.", link: "data-model.html#layer-6" },
-    { term: "PromotionTier", def: "Discount tier on a Promotion — e.g., 'buy 100 cases, get 10% off'.", link: "promotions.html" },
-    { term: "Recommended Visit", def: "A Visit suggested by Einstein based on signals like out-of-stocks or KPI decline.", link: "einstein.html#visit-recs" },
-    { term: "Retail Execution", def: "The CG Cloud module covering KPI measurement and 'Perfect Store' scoring at every visit.", link: "retail-execution.html" },
-    { term: "Retail Store", def: "An Account record type representing a physical store visited by a rep.", link: "data-model.html#layer-1" },
-    { term: "RetailVisitKpi", def: "A computed KPI score on a specific visit (actual value, target value, score%).", link: "retail-execution.html#kpi-anatomy" },
-    { term: "RetailVisitKpiDefinition", def: "Reusable template for a KPI — name, target, weight, scoring formula.", link: "retail-execution.html#kpi-anatomy" },
-    { term: "ReturnOrder", def: "Standard Salesforce object representing a return shipment from a retailer.", link: "order-management.html#returns" },
-    { term: "ReturnOrderLineItem", def: "Individual returned item line on a ReturnOrder.", link: "order-management.html#returns" },
-    { term: "Route", def: "The order in which a rep visits stores during the day. Optimised by Salesforce Maps or similar tools.", link: "visit-management.html#planning" },
-    { term: "Salesforce Maps", def: "Salesforce add-on (formerly MapAnything) for territory and route optimisation. Recommended over custom routing.", link: "visit-management.html#planning" },
-    { term: "Scan-Back", def: "Promotion mechanic where the retailer pays full price up front and claims the rebate per unit sold.", link: "promotions.html#mechanics" },
-    { term: "Schedulable / Scheduled Flow", def: "Apex or Flow that runs on a defined schedule. Used for visit generation, distribution jobs, and accrual rebuilds.", link: "visit-management.html#planning" },
-    { term: "Sharing Rule", def: "Salesforce mechanism granting record-level access beyond ownership/role hierarchy.", link: "architect-guide.html#security" },
-    { term: "SKU (Stock Keeping Unit)", def: "Unique sellable product identifier — usually equals a single Product2 record.", link: "data-model.html#layer-1" },
-    { term: "Slotting Fee", def: "Fee paid by a manufacturer to a retailer for shelf space, especially for new SKUs. A bill-back type promotion.", link: "promotions.html#mechanics" },
-    { term: "Source of Truth", def: "The system that authoritatively owns a piece of data. Each field should have exactly one source of truth across Salesforce + ERP.", link: "architect-guide.html#integration" },
-    { term: "Strike Rate", def: "% of visits that result in an order. Key metric for measuring rep selling effectiveness.", link: "order-management.html#kpis" },
-    { term: "Survey", def: "Plain-English term for an AssessmentTask — a set of questions answered during a visit.", link: "data-model.html#layer-3" },
-    { term: "Territory", def: "A geographic or account-based assignment unit. Managed via standard role hierarchy or Enterprise Territory Management.", link: "architect-guide.html#security" },
-    { term: "TPM (Trade Promotion Management)", def: "The CG Cloud module covering planning, executing, claiming, and settling trade promotions.", link: "promotions.html" },
-    { term: "TPR (Temporary Price Reduction)", def: "Consumer-facing shelf-price drop during a promotion window.", link: "promotions.html#mechanics" },
-    { term: "Trail / Trailmix / Trailhead", def: "Salesforce's official learning platform with badges, projects, and certifications.", link: "trailhead.html" },
-    { term: "Visit", def: "A field rep's appointment at a single Retail Store. The heart of CG Cloud.", link: "visit-management.html" },
-    { term: "VisitTask", def: "An individual task to be performed during a visit — survey step, order task, photo capture, etc.", link: "data-model.html#layer-2" },
-    { term: "Void", def: "A mandatory product that should be in a store but is missing from its carried list. The rep's selling opportunity.", link: "assortment.html#voids" }
-  ];
-
-  /* Group by first letter and render */
-  (function () {
-    const host    = document.getElementById('gloss-host');
-    const letters = document.getElementById('gloss-letters');
-    const empty   = document.getElementById('gloss-empty');
-    const search  = document.getElementById('gloss-search');
-
-    const grouped = {};
-    GLOSSARY.sort((a,b) => a.term.localeCompare(b.term)).forEach(item => {
-      const L = item.term[0].toUpperCase();
-      (grouped[L] = grouped[L] || []).push(item);
-    });
-
-    Object.keys(grouped).sort().forEach(L => {
-      const a = document.createElement('a');
-      a.href = '#letter-' + L;
-      a.textContent = L;
-      letters.appendChild(a);
-
-      const sec = document.createElement('section');
-      sec.className = 'glossary-section';
-      sec.id = 'letter-' + L;
-      sec.innerHTML = `<h2>${L}</h2>`;
-      const dl = document.createElement('dl');
-      grouped[L].forEach(item => {
-        const wrap = document.createElement('div');
-        wrap.className = 'glossary-term';
-        wrap.dataset.search = (item.term + ' ' + item.def).toLowerCase();
-        wrap.innerHTML = `<dt>${item.term}</dt><dd>${item.def} ${item.link ? `<a href="${item.link}">→ chapter</a>` : ''}</dd>`;
-        dl.appendChild(wrap);
-      });
-      sec.appendChild(dl);
-      host.appendChild(sec);
-    });
-
-    /* Live search */
-    search.addEventListener('input', () => {
-      const q = search.value.trim().toLowerCase();
-      let any = false;
-      document.querySelectorAll('.glossary-term').forEach(el => {
-        const match = !q || el.dataset.search.includes(q);
-        el.classList.toggle('is-hidden', !match);
-        if (match) any = true;
-      });
-      // hide empty sections
-      document.querySelectorAll('.glossary-section').forEach(sec => {
-        const visible = sec.querySelectorAll('.glossary-term:not(.is-hidden)').length;
-        sec.classList.toggle('u-hide', visible === 0);
-      });
-      empty.classList.toggle('u-hide', any);
-    });
-  })();
-  </script>
+  <script src="js/app.js"></script>
 </body>
 </html>

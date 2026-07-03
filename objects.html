@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0071e3" />
+  <meta name="description" content="Verified Consumer Goods Cloud object reference — key fields and relationships for RetailStore, Visit, RetailVisitKpi, StoreProduct, Assortment and more, from the CG Cloud Developer Guide." />
+  <title>Object Reference — CG Cloud Academy</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-family='-apple-system,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ECG%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="appbar" data-od-id="appbar">
+    <button class="appbar__menu-btn" aria-label="Open navigation"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="index.html" class="appbar__brand"><span class="appbar__brand-mark">CG</span><span>Cloud Academy</span></a>
+    <div class="appbar__spacer"></div>
+    <label class="appbar__search"><svg class="icon icon--sm" viewBox="0 0 24 24" style="color:var(--meta)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" placeholder="Search topics… (press Enter)" aria-label="Search topics" /></label>
+    <div class="appbar__progress" data-progress-text><b>0%</b> complete</div>
+  </header>
+  <div class="drawer-scrim"></div>
+  <div class="layout">
+    <aside class="drawer" data-od-id="sidebar"></aside>
+    <main class="main">
+      <nav class="crumbs"><a href="index.html">Overview</a><span>›</span>Object Reference</nav>
+
+      <section class="page-hero">
+        <span class="page-hero__eyebrow">Reference · Verified</span>
+        <h1>Object reference &amp; relationships.</h1>
+        <p>Every field and relationship on this page is taken from the Salesforce Consumer Goods Cloud Developer Guide (Enhanced Data Model). Where a field couldn't be confirmed this pass, it's marked — not guessed.</p>
+      </section>
+
+      <div class="callout callout--note reveal" data-od-id="model-note">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <div class="callout__body">
+          <strong>Scope: the Enhanced Data Model (standard objects)</strong>
+          <p>These are the standard objects (API v47.0+). The classic base model adds managed-package custom objects in the <code>cgcloud__</code> namespace (a few appear on Visit below). Confirm the exact set for your org in the <a href="https://developer.salesforce.com/docs/atlas.en-us.retail_api.meta/retail_api/sforce_api_objects_retail_overview.htm" target="_blank" rel="noopener">CG Cloud Developer Guide</a>.</p>
+        </div>
+      </div>
+
+      <!-- ============ HOW CONNECTED ============ -->
+      <h2 id="map" class="reveal">How the objects connect</h2>
+      <p class="reveal">The core execution path runs store → visit → measured result:</p>
+      <div class="flow reveal" data-od-id="core-path">
+        <div class="flow__node flow__node--accent"><b>RetailStore</b><span>the store (→ Account)</span></div>
+        <div class="flow__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="flow__node"><b>Visit</b><span>rep at the store</span></div>
+        <div class="flow__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="flow__node"><b>AssessmentTask</b><span>survey answers</span></div>
+        <div class="flow__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="flow__node"><b>RetailVisitKpi</b><span>scored result</span></div>
+      </div>
+      <p class="reveal">And the assortment path defines what each store should carry:</p>
+      <div class="flow reveal" data-od-id="assortment-path">
+        <div class="flow__node"><b>Assortment</b><span>eligible products</span></div>
+        <div class="flow__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="flow__node"><b>AssortmentProduct</b><span>products in it</span></div>
+        <div class="flow__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="flow__node flow__node--accent"><b>StoreAssortment</b><span>links to a store</span></div>
+        <div class="flow__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="flow__node"><b>StoreProduct</b><span>per-store product</span></div>
+      </div>
+
+      <h3 class="reveal">Master relationship table</h3>
+      <p class="reveal">Every verified lookup, and the object it points to:</p>
+      <div class="table-wrap reveal" data-od-id="rel-table">
+        <table>
+          <thead><tr><th>From object · field</th><th>References</th></tr></thead>
+          <tbody>
+            <tr><td><code>RetailStore.AccountId</code></td><td>Account</td></tr>
+            <tr><td><code>RetailStore.LocationId</code></td><td>Location</td></tr>
+            <tr><td><code>RetailStore.OperatingHoursId</code></td><td>OperatingHours</td></tr>
+            <tr><td><code>RetailStore.RetailLocationGroupId</code></td><td>RetailLocationGroup</td></tr>
+            <tr><td><code>Visit.RetailStoreId</code></td><td>RetailStore</td></tr>
+            <tr><td><code>Visit.AccountId</code></td><td>Account</td></tr>
+            <tr><td><code>Visit.ContactId</code></td><td>Contact</td></tr>
+            <tr><td><code>Visit.PlaceId</code></td><td>Place</td></tr>
+            <tr><td><code>Visit.VisitorId</code></td><td>User</td></tr>
+            <tr><td><code>RetailVisitKpi.VisitId</code></td><td>Visit</td></tr>
+            <tr><td><code>RetailVisitKpi.AssessmentTaskId</code></td><td>AssessmentTask</td></tr>
+            <tr><td><code>RetailVisitKpi.AssessmentIndDefinitionId</code></td><td>AssessmentIndicatorDefinition</td></tr>
+            <tr><td><code>RetailVisitKpi.ProductId</code></td><td>Product2</td></tr>
+            <tr><td><code>RetailVisitKpi.ProductCategoryId</code></td><td>ProductCategory</td></tr>
+            <tr><td><code>RetailVisitKpi.PromotionId</code></td><td>Promotion</td></tr>
+            <tr><td><code>RetailVisitKpi.InStoreLocationId</code></td><td>InStoreLocation</td></tr>
+            <tr><td><code>RetailVisitKpi.PlanogramId</code></td><td>Planogram</td></tr>
+            <tr><td><code>StoreProduct.ProductId</code></td><td>Product2</td></tr>
+            <tr><td><code>StoreProduct.RetailStoreId</code></td><td>RetailStore</td></tr>
+            <tr><td><code>StoreProduct.InStoreLocationId</code></td><td>InStoreLocation</td></tr>
+            <tr><td><code>StoreProduct.AccountId</code></td><td>Account</td></tr>
+            <tr><td><code>AssortmentProduct.AssortmentId</code></td><td>Assortment</td></tr>
+            <tr><td><code>AssortmentProduct.ProductId</code></td><td>Product2</td></tr>
+            <tr><td><code>StoreAssortment.AssortmentId</code></td><td>Assortment</td></tr>
+            <tr><td><code>StoreAssortment.RetailStoreId</code></td><td>RetailStore</td></tr>
+            <tr><td><code>StoreAssortment.RetailLocationGroupId</code></td><td>RetailLocationGroup</td></tr>
+            <tr><td><code>StoreAssortment.AccountId</code></td><td>Account</td></tr>
+            <tr><td><code>InStoreLocation.RetailStoreId</code></td><td>RetailStore</td></tr>
+            <tr><td><code>InStoreLocation.LocationId</code></td><td>Location</td></tr>
+            <tr><td><code>InStoreLocation.PlanogramId</code></td><td>Planogram</td></tr>
+            <tr><td><code>AssessmentTask.ParentId</code></td><td>Visit</td></tr>
+            <tr><td><code>AssessmentTask.AssessmentTaskDefinitionId</code></td><td>AssessmentTaskDefinition</td></tr>
+            <tr><td><code>Assortment.cgcloud__Product_Assortment_Template__c</code></td><td>Product Assortment Template (classic)</td></tr>
+            <tr><td><code>cgcloud__Order__c.cgcloud__Order_Account__c</code></td><td>Account (classic)</td></tr>
+            <tr><td><code>cgcloud__Order__c.cgcloud__Visit__c</code></td><td>Visit (classic)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ============ STORE & LOCATION ============ -->
+      <h2 id="store" class="reveal">Store &amp; location</h2>
+
+      <div class="card reveal" data-od-id="obj-retailstore">
+        <h3 style="margin-top:0;"><code>RetailStore</code> <span class="chip chip--core" style="vertical-align:middle;">standard</span></h3>
+        <p>A physical retail store, tied to a business Account. API v47.0+.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Field</th><th>Type / references</th></tr></thead>
+          <tbody>
+            <tr><td><code>Name</code></td><td>Text — store name</td></tr>
+            <tr><td><code>AccountId</code></td><td>Lookup → Account (parent account)</td></tr>
+            <tr><td><code>LocationId</code></td><td>Lookup → Location</td></tr>
+            <tr><td><code>OperatingHoursId</code></td><td>Lookup → OperatingHours</td></tr>
+            <tr><td><code>RetailLocationGroupId</code></td><td>Lookup → RetailLocationGroup (store group)</td></tr>
+            <tr><td><code>OwnerId</code></td><td>Lookup → User</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="card reveal" data-od-id="obj-instorelocation">
+        <h3 style="margin-top:0;"><code>InStoreLocation</code> <span class="chip chip--core" style="vertical-align:middle;">standard</span></h3>
+        <p>A location within a store — aisle, shelf, endcap, or backroom.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Field</th><th>Type / references</th></tr></thead>
+          <tbody>
+            <tr><td><code>Name</code></td><td>Text — location name</td></tr>
+            <tr><td><code>Category</code></td><td>Picklist — Aisle, Backroom, Endcap</td></tr>
+            <tr><td><code>InStoreLocationType</code></td><td>Picklist — Assets, Backroom, Bin, Other, Shelf</td></tr>
+            <tr><td><code>Description</code></td><td>Text area</td></tr>
+            <tr><td><code>RetailStoreId</code></td><td>Lookup → RetailStore</td></tr>
+            <tr><td><code>LocationId</code></td><td>Lookup → Location</td></tr>
+            <tr><td><code>PlanogramId</code></td><td>Lookup → Planogram</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <!-- ============ VISIT & KPI ============ -->
+      <h2 id="visit" class="reveal">Visit &amp; results</h2>
+
+      <div class="card reveal" data-od-id="obj-visit">
+        <h3 style="margin-top:0;"><code>Visit</code> <span class="chip chip--core" style="vertical-align:middle;">standard</span></h3>
+        <p>A field rep's visit to a store. API v47.0+.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Field</th><th>Type / references</th></tr></thead>
+          <tbody>
+            <tr><td><code>Name</code></td><td>Auto-number</td></tr>
+            <tr><td><code>Status</code></td><td>Picklist — Planned, InProgress, Completed, Abandoned, Unscheduled</td></tr>
+            <tr><td><code>PlannedVisitStartTime</code> / <code>PlannedVisitEndTime</code></td><td>DateTime</td></tr>
+            <tr><td><code>ActualVisitStartTime</code> / <code>ActualVisitEndTime</code></td><td>DateTime</td></tr>
+            <tr><td><code>RetailStoreId</code></td><td>Lookup → RetailStore</td></tr>
+            <tr><td><code>AccountId</code></td><td>Lookup → Account</td></tr>
+            <tr><td><code>ContactId</code></td><td>Lookup → Contact</td></tr>
+            <tr><td><code>PlaceId</code></td><td>Lookup → Place</td></tr>
+            <tr><td><code>VisitorId</code></td><td>Lookup → User (the rep)</td></tr>
+            <tr><td><code>OwnerId</code></td><td>Lookup → User</td></tr>
+          </tbody>
+        </table></div>
+        <p style="margin-bottom:0;font-size:var(--text-sm);color:var(--muted);">Classic model adds <code>cgcloud__</code> custom fields (e.g. <code>cgcloud__Visit_Template__c</code>, <code>cgcloud__Reason_Code__c</code>).</p>
+      </div>
+
+      <div class="card reveal" data-od-id="obj-retailvisitkpi">
+        <h3 style="margin-top:0;"><code>RetailVisitKpi</code> <span class="chip chip--core" style="vertical-align:middle;">standard</span></h3>
+        <p>A measured KPI captured during a visit — the "Perfect Store" building block.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Field</th><th>Type / references</th></tr></thead>
+          <tbody>
+            <tr><td><code>Type</code></td><td>Picklist — Facing, Inventory, OutOfStock, Price, Revenue, ShareOfShelf</td></tr>
+            <tr><td><code>UnitOfMeasure</code></td><td>Picklist — Kilogram, Litre, Pack, Unit</td></tr>
+            <tr><td><code>Actual{Boolean,DateTime,Decimal,Integer,String}Value</code></td><td>Captured value (typed)</td></tr>
+            <tr><td><code>Target{Boolean,DateTime,Decimal,Integer,String}Value</code></td><td>Target value (typed)</td></tr>
+            <tr><td><code>VisitId</code></td><td>Lookup → Visit</td></tr>
+            <tr><td><code>AssessmentTaskId</code></td><td>Lookup → AssessmentTask</td></tr>
+            <tr><td><code>AssessmentIndDefinitionId</code></td><td>Lookup → AssessmentIndicatorDefinition</td></tr>
+            <tr><td><code>ProductId</code> / <code>ProductCategoryId</code></td><td>Lookup → Product2 / ProductCategory</td></tr>
+            <tr><td><code>PromotionId</code></td><td>Lookup → Promotion</td></tr>
+            <tr><td><code>InStoreLocationId</code> / <code>PlanogramId</code></td><td>Lookup → InStoreLocation / Planogram</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="card reveal" data-od-id="obj-assessmenttask">
+        <h3 style="margin-top:0;"><code>AssessmentTask</code> <span class="chip chip--core" style="vertical-align:middle;">standard</span></h3>
+        <p>A task performed during a visit — planogram / inventory / promotion check, in-store survey, place order, or custom. API v47.0+.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Field</th><th>Type / references</th></tr></thead>
+          <tbody>
+            <tr><td><code>Name</code></td><td>Text — task identifier</td></tr>
+            <tr><td><code>Status</code></td><td>Picklist — NotStarted, InProgress, Completed</td></tr>
+            <tr><td><code>TaskType</code></td><td>Picklist — PlanogramCheck, InventoryCheck, PromotionCheck, ConductInStoreSurveys, PlaceOrder, Other</td></tr>
+            <tr><td><code>IsRequired</code></td><td>Boolean — blocks visit close if incomplete</td></tr>
+            <tr><td><code>SequenceNumber</code></td><td>Integer — execution order</td></tr>
+            <tr><td><code>StartTime</code> / <code>EndTime</code></td><td>DateTime</td></tr>
+            <tr><td><code>ParentId</code></td><td>Lookup → Visit <span class="chip" style="vertical-align:middle;">note: not VisitId</span></td></tr>
+            <tr><td><code>AssessmentTaskDefinitionId</code></td><td>Lookup → AssessmentTaskDefinition</td></tr>
+            <tr><td><code>OwnerId</code></td><td>Lookup → User</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <!-- ============ ASSORTMENT ============ -->
+      <h2 id="assortment" class="reveal">Assortment</h2>
+
+      <div class="card reveal" data-od-id="obj-assortment">
+        <h3 style="margin-top:0;"><code>Assortment</code> <span class="chip chip--core" style="vertical-align:middle;">standard</span></h3>
+        <p>A list of products eligible for sale. Parent of <code>AssortmentProduct</code>; linked to stores via <code>StoreAssortment</code>. Note the validity dates use <code>cgcloud__</code> fields.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Field</th><th>Type / references</th></tr></thead>
+          <tbody>
+            <tr><td><code>Name</code></td><td>Text — assortment name</td></tr>
+            <tr><td><code>Description</code></td><td>Text area</td></tr>
+            <tr><td><code>cgcloud__Valid_From__c</code> / <code>cgcloud__Valid_Thru__c</code></td><td>Date — validity window</td></tr>
+            <tr><td><code>cgcloud__Product_Assortment_Template__c</code></td><td>Lookup → Product Assortment Template</td></tr>
+            <tr><td><code>OwnerId</code></td><td>Lookup → User</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="card reveal" data-od-id="obj-assortmentproduct">
+        <h3 style="margin-top:0;"><code>AssortmentProduct</code> <span class="chip chip--core" style="vertical-align:middle;">standard</span></h3>
+        <p>Associates a product to an assortment.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Field</th><th>Type / references</th></tr></thead>
+          <tbody>
+            <tr><td><code>Name</code></td><td>Auto-number</td></tr>
+            <tr><td><code>DefaultOrderQuantity</code></td><td>Integer</td></tr>
+            <tr><td><code>IsFavorite</code></td><td>Boolean — top-selling flag</td></tr>
+            <tr><td><code>AssortmentId</code></td><td>Lookup → Assortment</td></tr>
+            <tr><td><code>ProductId</code></td><td>Lookup → Product2</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="card reveal" data-od-id="obj-storeassortment">
+        <h3 style="margin-top:0;"><code>StoreAssortment</code> <span class="chip chip--core" style="vertical-align:middle;">standard</span></h3>
+        <p>Associates an assortment to a store, store group, or account.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Field</th><th>Type / references</th></tr></thead>
+          <tbody>
+            <tr><td><code>Name</code></td><td>Auto-number</td></tr>
+            <tr><td><code>StartDate</code> / <code>EndDate</code></td><td>Date — applicability window</td></tr>
+            <tr><td><code>AssortmentId</code></td><td>Lookup → Assortment</td></tr>
+            <tr><td><code>RetailStoreId</code></td><td>Lookup → RetailStore</td></tr>
+            <tr><td><code>RetailLocationGroupId</code></td><td>Lookup → RetailLocationGroup</td></tr>
+            <tr><td><code>AccountId</code></td><td>Lookup → Account</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="card reveal" data-od-id="obj-storeproduct">
+        <h3 style="margin-top:0;"><code>StoreProduct</code> <span class="chip chip--core" style="vertical-align:middle;">standard</span></h3>
+        <p>Associates a product to an in-store location, store, store group, or account — the per-store product list. API v52.0+ for <code>AccountId</code>.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Field</th><th>Type / references</th></tr></thead>
+          <tbody>
+            <tr><td><code>Name</code></td><td>Auto-number</td></tr>
+            <tr><td><code>StartDate</code> / <code>EndDate</code></td><td>Date</td></tr>
+            <tr><td><code>DefaultOrderQuantity</code></td><td>Integer</td></tr>
+            <tr><td><code>DisplayOrder</code></td><td>Integer (v53.0+)</td></tr>
+            <tr><td><code>IsFavorite</code></td><td>Boolean</td></tr>
+            <tr><td><code>ProductId</code></td><td>Lookup → Product2</td></tr>
+            <tr><td><code>RetailStoreId</code></td><td>Lookup → RetailStore</td></tr>
+            <tr><td><code>InStoreLocationId</code></td><td>Lookup → InStoreLocation</td></tr>
+            <tr><td><code>AccountId</code></td><td>Lookup → Account</td></tr>
+            <tr><td><code>OwnerId</code></td><td>Lookup → User</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <!-- ============ ORDERS ============ -->
+      <h2 id="orders" class="reveal">Orders</h2>
+      <div class="card reveal" data-od-id="obj-order">
+        <h3 style="margin-top:0;"><code>cgcloud__Order__c</code> <span class="chip chip--dev" style="vertical-align:middle;">classic</span></h3>
+        <p>Order header in the classic base model (API v54.0+). The Enhanced Data Model can use the standard <code>Order</code> / <code>OrderItem</code> instead — confirm which your org uses before coding.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Field</th><th>Type / references</th></tr></thead>
+          <tbody>
+            <tr><td><code>cgcloud__Order_Account__c</code></td><td>Lookup → Account (customer)</td></tr>
+            <tr><td><code>cgcloud__Bill_Recipient_Account__c</code> / <code>cgcloud__Delivery_Recipient__c</code> / <code>cgcloud__Payer__c</code></td><td>Lookup → Account</td></tr>
+            <tr><td><code>cgcloud__Visit__c</code></td><td>Lookup → Visit (the call it was created on)</td></tr>
+            <tr><td><code>cgcloud__Tour__c</code></td><td>Lookup → Tour</td></tr>
+            <tr><td><code>cgcloud__Order_Date__c</code> / <code>cgcloud__Delivery_Date__c</code> / <code>cgcloud__Pricing_Date__c</code></td><td>Date</td></tr>
+            <tr><td><code>cgcloud__Phase__c</code></td><td>Picklist — Initial, Released, Approved, Closed…</td></tr>
+            <tr><td><code>OwnerId</code></td><td>Lookup → User / Group</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <!-- ============ REFERENCED ============ -->
+      <h2 id="referenced" class="reveal">Referenced platform objects</h2>
+      <p class="reveal">These standard objects are pointed to by the lookups above. Their own fields live in the platform Object Reference — not re-listed here to avoid unverified detail.</p>
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>Object</th><th>Role in CG Cloud</th></tr></thead>
+          <tbody>
+            <tr><td><code>Account</code> / <code>Contact</code></td><td>The customer/business behind a store and its people.</td></tr>
+            <tr><td><code>Product2</code> / <code>ProductCategory</code></td><td>The SKU catalog and its hierarchy.</td></tr>
+            <tr><td><code>Promotion</code></td><td>Trade promotion referenced by KPIs.</td></tr>
+            <tr><td><code>AssessmentTask</code> / <code>AssessmentIndicatorDefinition</code></td><td>The survey instance and the measure it captures.</td></tr>
+            <tr><td><code>InStoreLocation</code> / <code>Planogram</code></td><td>Physical placement and the shelf plan.</td></tr>
+            <tr><td><code>Location</code> / <code>OperatingHours</code> / <code>RetailLocationGroup</code></td><td>Geography, hours, and store grouping.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout--warning reveal">
+        <svg class="icon callout__icon" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 9v5M12 17h.01"/></svg>
+        <div class="callout__body">
+          <strong>Orders &amp; pricing use standard commerce objects</strong>
+          <p>CG orders build on the standard <code>Order</code> / <code>OrderItem</code>, <code>ReturnOrder</code>, and <code>Pricebook2</code> / <code>PricebookEntry</code>. Their CG-specific lookups weren't re-verified this pass — check the Developer Guide before coding against them.</p>
+        </div>
+      </div>
+
+      <!-- ============ SOURCES ============ -->
+      <h2 id="sources" class="reveal">Sources</h2>
+      <ul class="reveal">
+        <li><a href="https://developer.salesforce.com/docs/atlas.en-us.retail_api.meta/retail_api/sforce_api_objects_retail_overview.htm" target="_blank" rel="noopener">Standard Objects for Retail Execution — CG Cloud Developer Guide</a></li>
+        <li><a href="https://developer.salesforce.com/docs/atlas.en-us.retail_api.meta/retail_api/sforce_api_objects_visits.htm" target="_blank" rel="noopener">Visit</a> · <a href="https://developer.salesforce.com/docs/atlas.en-us.retail_api.meta/retail_api/sforce_api_objects_retailstore.htm" target="_blank" rel="noopener">RetailStore</a> · <a href="https://developer.salesforce.com/docs/atlas.en-us.retail_api.meta/retail_api/sforce_api_objects_retailvisitkpi.htm" target="_blank" rel="noopener">RetailVisitKpi</a></li>
+        <li><a href="https://developer.salesforce.com/docs/atlas.en-us.retail_api.meta/retail_api/sforce_api_objects_storeproduct.htm" target="_blank" rel="noopener">StoreProduct</a> · <a href="https://developer.salesforce.com/docs/atlas.en-us.retail_api.meta/retail_api/sforce_api_objects_assortment.htm" target="_blank" rel="noopener">Assortment</a> · <a href="https://developer.salesforce.com/docs/atlas.en-us.retail_api.meta/retail_api/sforce_api_objects_assortment_product.htm" target="_blank" rel="noopener">AssortmentProduct</a> · <a href="https://developer.salesforce.com/docs/atlas.en-us.retail_api.meta/retail_api/sforce_api_objects_store_assortment.htm" target="_blank" rel="noopener">StoreAssortment</a></li>
+      </ul>
+
+      <hr />
+      <div class="btn-row">
+        <a class="btn btn--primary" href="data-model.html">Back to the Data Model
+          <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn--text" href="glossary.html">Open the glossary</a>
+      </div>
+    </main>
+  </div>
+  <footer class="footer">
+    <div>A hands-on learning project · Redesigned in the Apple visual system · Not affiliated with Salesforce, Inc. Object details from the CG Cloud Developer Guide — verify for your org's API version.</div>
+    <div class="footer__nav"><a href="index.html">Overview</a><a href="data-model.html">Data Model</a><a href="glossary.html">Glossary</a></div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>
